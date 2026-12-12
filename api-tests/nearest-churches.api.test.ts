@@ -6,10 +6,10 @@ import {
   NearestChurchesError,
   fetchNearestChurches,
   parseNearestChurches,
-} from '../src/util/nearestChurchesApi'
-import isErrorResponse from '../src/util/isErrorResponse'
-import { buildGoogleMapsUrl } from '../src/util/googleMapsUrl'
-import type { TravelMode } from '../src/util/travelMode'
+} from '../src/services/nearestChurches.service'
+import isErrorResponse from '../src/lib/isErrorResponse'
+import { buildGoogleMapsUrl } from '../src/lib/googleMapsUrl'
+import type { TravelMode } from '../src/lib/travelMode'
 
 const MAX_DISTANCE_KM: Record<TravelMode, number> = { pedestrian: 10, transport: 150 }
 

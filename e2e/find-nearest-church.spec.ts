@@ -39,7 +39,7 @@ const mockNetwork = async (page: Page, nearest: Handler = (route) => route.fulfi
 }
 
 const section = (page: Page) =>
-  page.locator('section', { has: page.getByRole('heading', { level: 1, name: 'Encontre uma igreja perto de você' }) })
+  page.locator('section#encontre-uma-igreja')
 
 const cards = (page: Page) => page.getByRole('region', { name: 'Igrejas mais próximas' }).getByRole('listitem')
 
@@ -133,7 +133,7 @@ test.describe('Find nearest church', () => {
     expect(leads[0]).toMatchObject({ email: 'maria@email.com', cep: '24020-085', igreja_mais_proxima: 'Igreja Batista Central' })
 
     await expect(page.getByRole('region', { name: 'Igrejas mais próximas' }).getByText('CEP 24020-085')).toBeVisible()
-    await expect(cards(page).getByRole('heading', { level: 3 })).toHaveText(churches.map((c) => c.name))
+    await expect(cards(page).getByRole('heading', { level: 4 })).toHaveText(churches.map((c) => c.name))
     await expect(cards(page).first().getByText('Mais próxima')).toBeVisible()
     await expect(page.getByText('Mais próxima', { exact: true })).toHaveCount(1)
     await expect(cards(page).first().getByText('450 m a pé')).toBeVisible()
@@ -159,10 +159,10 @@ test.describe('Find nearest church', () => {
     const region = page.getByRole('region', { name: 'Igrejas mais próximas' })
     await expect(cards(page)).toHaveCount(5)
     // Smooth scrolling settles on its own; wait for the heading to stop moving below the navbar.
-    await expect(region.getByRole('heading', { level: 2 })).toBeInViewport()
+    await expect(region.getByRole('heading', { level: 3 })).toBeInViewport()
     await expect.poll(async () => {
-      const navBottom = await page.locator('nav').evaluate((nav) => nav.getBoundingClientRect().bottom)
-      const headingTop = await region.getByRole('heading', { level: 2 }).evaluate((h) => h.getBoundingClientRect().top)
+      const navBottom = await page.locator('header').evaluate((header) => header.getBoundingClientRect().bottom)
+      const headingTop = await region.getByRole('heading', { level: 3 }).evaluate((h) => h.getBoundingClientRect().top)
       return headingTop >= navBottom && headingTop < 400
     }).toBe(true)
     // The list replaces the illustration: beside the form on desktop, under the search button on smaller screens.
@@ -190,7 +190,7 @@ test.describe('Find nearest church', () => {
 
     // The heading is covered by the stretched directions link; force a real click at its position.
     const popupPromise = page.waitForEvent('popup')
-    await tapThrough(page, cards(page).first().getByRole('heading', { level: 3 }))
+    await tapThrough(page, cards(page).first().getByRole('heading', { level: 4 }))
     const popup = await popupPromise
 
     // The route starts at the origin the backend sent for the CEP, not wherever the device happens to be.

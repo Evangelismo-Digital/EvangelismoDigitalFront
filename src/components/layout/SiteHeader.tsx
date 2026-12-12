@@ -1,0 +1,105 @@
+'use client'
+
+import { Menu } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { useState } from 'react'
+import { AccessibilityPreferences } from '@/components/a11y/AccessibilityPreferences'
+import { ReadAloud } from '@/components/a11y/ReadAloud'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { scrollToSection } from '@/lib/scrollToSection'
+import { NAV_SECTIONS, activeSection, sectionHref, type SectionId } from '@/lib/navigation'
+import { cn } from '@/lib/utils'
+
+/** Header with the current section read from the URL (needs a Suspense boundary: see SiteHeaderFallback). */
+export function SiteHeader() {
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  return <SiteHeaderView pathname={pathname} current={activeSection(pathname, searchParams.get('section'))} />
+}
+
+/** The same header, with no section marked, for the static HTML before the URL's query is known. */
+export function SiteHeaderFallback() {
+  return <SiteHeaderView pathname={null} current={null} />
+}
+
+interface SiteHeaderViewProps {
+  pathname: string | null
+  current: SectionId | null
+}
+
+function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // Following a link to a section of the page already open scrolls to it even when the URL does not change.
+  const onSectionClick = (id: SectionId) => {
+    setMenuOpen(false)
+    if (pathname === '/') scrollToSection(id)
+  }
+
+  const links = (variant: 'bar' | 'sheet') =>
+    NAV_SECTIONS.map(({ id, label }) => {
+      const isCurrent = current === id
+      return (
+        <li key={id}>
+          <Link
+            href={sectionHref(id)}
+            scroll={false}
+            aria-current={isCurrent ? 'page' : undefined}
+            onClick={() => onSectionClick(id)}
+            className={cn(
+              'relative inline-flex items-center rounded-md font-medium text-muted-foreground transition-colors hover:text-primary',
+              variant === 'bar'
+                ? 'h-10 px-3 text-sm after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-transparent aria-[current=page]:text-primary aria-[current=page]:after:bg-brand'
+                : 'h-12 w-full px-3 text-base aria-[current=page]:bg-accent aria-[current=page]:text-primary',
+            )}
+          >
+            {label}
+          </Link>
+        </li>
+      )
+    })
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
+      <div className="mx-auto flex h-full max-w-6xl items-center gap-2 px-4 sm:px-6">
+        <Link
+          href={sectionHref('artigos')}
+          scroll={false}
+          onClick={() => onSectionClick('artigos')}
+          className="mr-auto flex items-center gap-2.5 rounded-md py-1 lg:mr-0"
+        >
+          <Image src="/logo.png" alt="" width={32} height={28} priority className="h-7 w-auto" />
+          <span className="text-base font-bold tracking-tight whitespace-nowrap text-primary max-[359px]:sr-only">Evangelismo Digital</span>
+        </Link>
+
+        <nav aria-label="Seções da página inicial" className="mx-auto hidden lg:block">
+          <ul className="flex items-center gap-1">{links('bar')}</ul>
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <ReadAloud />
+          <AccessibilityPreferences />
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Abrir menu de navegação">
+                <Menu className="size-5" aria-hidden="true" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[min(20rem,85vw)]">
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+                <SheetDescription className="sr-only">Seções da página inicial</SheetDescription>
+              </SheetHeader>
+              <nav aria-label="Seções da página inicial" className="px-2">
+                <ul className="flex flex-col gap-1">{links('sheet')}</ul>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  )
+}

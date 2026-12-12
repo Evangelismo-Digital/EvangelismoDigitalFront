@@ -12,7 +12,7 @@ test.describe('Contact Form Component & Section', () => {
   test('renders the enhanced contact form with proper layout, icons, and inputs', async ({ page }, testInfo) => {
     await page.goto('/');
 
-    const section = page.locator('#contatosRef');
+    const section = page.locator('#contato');
     await section.scrollIntoViewIfNeeded();
 
     await expect(section.getByRole('heading', { name: 'Gostaria de entrar em contato conosco?' })).toBeVisible();

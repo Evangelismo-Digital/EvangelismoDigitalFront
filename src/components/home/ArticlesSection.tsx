@@ -1,0 +1,74 @@
+'use client'
+
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useState } from 'react'
+import { ArticleCard } from '@/components/home/ArticleCard'
+import { Section, SectionHeader } from '@/components/home/Section'
+import { Button } from '@/components/ui/button'
+import { articlesIndex, type ArticleSummary } from '@/content/articlesIndex'
+import { cn } from '@/lib/utils'
+
+export const ARTICLES_PER_PAGE = 3
+
+export function ArticlesSection({ articles = articlesIndex }: { articles?: ArticleSummary[] }) {
+  const [page, setPage] = useState(1)
+  const totalPages = Math.max(1, Math.ceil(articles.length / ARTICLES_PER_PAGE))
+  const start = (page - 1) * ARTICLES_PER_PAGE
+  const visible = articles.slice(start, start + ARTICLES_PER_PAGE)
+
+  const goTo = (target: number) => setPage(Math.min(Math.max(1, target), totalPages))
+
+  return (
+    <Section id="artigos" labelledBy="artigos-title">
+      <SectionHeader
+        id="artigos-title"
+        eyebrow="Leia e reflita"
+        title="Artigos"
+        description="Reflexões curtas e claras sobre fé, razão e o sentido da vida. Clique para ler!"
+      />
+
+      <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((article, index) => (
+          <li key={article.id} className="flex">
+            <div className="flex w-full">
+              <ArticleCard article={article} priority={page === 1 && index === 0} />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {totalPages > 1 && (
+        <nav aria-label="Páginas de artigos" className="mt-10 flex justify-center">
+          <ul className="flex items-center gap-1">
+            <li>
+              <Button variant="ghost" onClick={() => goTo(page - 1)} disabled={page === 1}>
+                <ChevronLeft aria-hidden="true" />
+                Anterior
+              </Button>
+            </li>
+            {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
+              <li key={number}>
+                <Button
+                  variant={number === page ? 'default' : 'ghost'}
+                  size="icon"
+                  aria-current={number === page ? 'page' : undefined}
+                  aria-label={`Página ${number}`}
+                  onClick={() => goTo(number)}
+                  className={cn(number === page && 'pointer-events-none')}
+                >
+                  {number}
+                </Button>
+              </li>
+            ))}
+            <li>
+              <Button variant="ghost" onClick={() => goTo(page + 1)} disabled={page === totalPages}>
+                Próxima
+                <ChevronRight aria-hidden="true" />
+              </Button>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </Section>
+  )
+}

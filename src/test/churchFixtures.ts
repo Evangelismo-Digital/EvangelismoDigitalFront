@@ -1,4 +1,4 @@
-import type { PublicNearbyChurch } from '../util/googleMapsUrl'
+import type { PublicNearbyChurch } from '@/lib/googleMapsUrl'
 
 export const backendChurch = (overrides: Partial<PublicNearbyChurch> = {}): PublicNearbyChurch => ({
   publicId: 'church-1',

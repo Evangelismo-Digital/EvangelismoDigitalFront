@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
 import { REAL_API_URL } from '../playwright.real.config'
-import { buildGoogleMapsUrl, formatDistancePtBr, toChurchItem, type PublicNearbyChurch } from '../src/util/googleMapsUrl'
+import { buildGoogleMapsUrl, formatDistancePtBr, toChurchItem, type PublicNearbyChurch } from '../src/lib/googleMapsUrl'
 import { tapThrough } from '../e2e/tapThrough'
 
 type Mode = 'pedestrian' | 'transport'

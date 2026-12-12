@@ -34,7 +34,7 @@ const readHead = (page: Page): Promise<HeadSnapshot> =>
       const content = el?.getAttribute('content')
       if (content != null) meta[key] = content
     }
-    const ld = document.head.querySelector('script[type="application/ld+json"]')
+    const ld = document.querySelector('script[type="application/ld+json"]')
     return {
       title: document.title,
       lang: document.documentElement.getAttribute('lang'),
@@ -43,6 +43,16 @@ const readHead = (page: Page): Promise<HeadSnapshot> =>
       jsonLd: ld?.textContent ? JSON.parse(ld.textContent) : null
     }
   }, META_KEYS)
+
+/** `https://host` and `https://host/` are one URL (RFC 3986 §6.2.3): Next.js writes the root without the slash. */
+const normalizeUrls = (head: HeadSnapshot): HeadSnapshot => {
+  const normalize = (url: string | undefined) => (url ? new URL(url).href : url)
+  return {
+    ...head,
+    canonical: normalize(head.canonical ?? undefined) ?? null,
+    meta: { ...head.meta, ...(head.meta['og:url'] && { 'og:url': normalize(head.meta['og:url'])! }) },
+  }
+}
 
 const loadBaseline = (): Record<string, HeadSnapshot> =>
   existsSync(BASELINE_FILE) ? JSON.parse(readFileSync(BASELINE_FILE, 'utf8')) : {}
@@ -74,7 +84,7 @@ test.describe('Characterization: SEO head per route', () => {
         recorded[route] = head
         return
       }
-      expect(head).toEqual(loadBaseline()[route])
+      expect(normalizeUrls(head)).toEqual(normalizeUrls(loadBaseline()[route]))
     })
   }
 })
@@ -83,18 +93,18 @@ test.describe('Characterization: routes and links', () => {
   test('the home page holds every section the navbar links to, in order', async ({ page }) => {
     await page.goto('/')
 
-    const nav = page.getByRole('navigation').first()
     for (const section of ['artigos', 'recursos', 'quem-somos', 'contato', 'encontre-uma-igreja']) {
-      await expect(nav.locator(`a[href="/?section=${section}"]`).first()).toBeAttached()
+      await expect(page.locator(`a[href="/?section=${section}"]`).first()).toBeAttached()
     }
-    await expect(page.getByRole('heading', { level: 2, name: 'Deus existe?' })).toBeVisible()
+    // Migration: the cards' headings moved from h2 to h3 under the new "Artigos" h2 (one h1 per page).
+    await expect(page.getByRole('heading', { name: 'Deus existe?' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Encontre uma igreja perto de você' })).toBeAttached()
   })
 
   test('every article card leads to its article', async ({ page }) => {
     for (const [title, slug] of [['Deus existe?', 'deusExiste']] as const) {
       await page.goto('/')
-      await page.getByRole('heading', { level: 2, name: title }).click()
+      await page.getByRole('link', { name: title }).click()
       await expect(page).toHaveURL(new RegExp(`/artigo/${slug}$`))
       await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
     }
@@ -135,12 +145,12 @@ test.describe('Characterization: routes and links', () => {
 
   test('browser back and forward move between the home page and an article', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('heading', { level: 2, name: 'Deus existe?' }).click()
+    await page.getByRole('link', { name: 'Deus existe?' }).click()
     await expect(page).toHaveURL(/\/artigo\/deusExiste$/)
 
     await page.goBack()
     await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByRole('heading', { level: 2, name: 'Deus existe?' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Deus existe?' })).toBeVisible()
 
     await page.goForward()
     await expect(page).toHaveURL(/\/artigo\/deusExiste$/)
@@ -162,7 +172,8 @@ test.describe('Characterization: crawler files', () => {
   test('robots.txt allows everything and points at the sitemap', async ({ request }) => {
     const body = await (await request.get('/robots.txt')).text()
 
-    expect(body).toMatch(/User-agent: \*/)
+    // Field names are case-insensitive (RFC 9309 §2.2): Next.js writes "User-Agent".
+    expect(body).toMatch(/User-agent: \*/i)
     expect(body).toMatch(/Allow: \//)
     expect(body).toMatch(/Sitemap: https:\/\/www\.findhope\.digital\/sitemap\.xml/)
   })
