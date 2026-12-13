@@ -75,7 +75,7 @@ export function AccessibilityPreferences() {
               <ToggleGroupItem
                 key={scale}
                 value={String(scale)}
-                className="h-11 flex-1"
+                className="h-11 flex-1 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-hover"
                 aria-label={`${FONT_SCALE_LABELS[scale]} (${scale}%)`}
               >
                 {FONT_SCALE_LABELS[scale]}

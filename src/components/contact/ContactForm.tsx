@@ -15,8 +15,6 @@ import { maskPhone } from '@/lib/phone'
 import { contactFormSchema, type ContactFormData, type ContactFormInput } from '@/schemas/contactForm.schema'
 import type { FormSubmissionData } from '@/types/FormSubmissionData'
 
-export const SUCCESS_AUTO_DISMISS_MS = 5000
-export const ERROR_AUTO_DISMISS_MS = 6000
 export const DEFAULT_ERROR_MESSAGE = 'Erro ao enviar formulário. Tente novamente mais tarde.'
 
 const FIELD_ID = 'form-contato'
@@ -178,7 +176,6 @@ export function ContactForm() {
       <ResultDialog
         open={successData !== null}
         onClose={() => setSuccessData(null)}
-        autoDismissMs={SUCCESS_AUTO_DISMISS_MS}
         tone="success"
         icon={<CircleCheck />}
         title="Formulário enviado!"
@@ -198,7 +195,6 @@ export function ContactForm() {
       <ResultDialog
         open={errorMessage !== null}
         onClose={() => setErrorMessage(null)}
-        autoDismissMs={ERROR_AUTO_DISMISS_MS}
         tone="error"
         icon={<CircleAlert />}
         title="Erro no envio"

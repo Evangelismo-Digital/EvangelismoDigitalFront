@@ -1,0 +1,88 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { SiteHeader, SiteHeaderFallback } from '@/components/layout/SiteHeader'
+import { SkipLink } from '@/components/layout/SkipLink'
+import { setUrl } from '@/test/nextNavigation'
+
+vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).nextNavigationMock)
+
+const sectionsNav = () => screen.getAllByRole('navigation', { name: 'Seções da página inicial' })[0]
+
+beforeEach(() => setUrl('/'))
+afterEach(() => vi.restoreAllMocks())
+
+describe('SiteHeader', () => {
+  it('links the logo and every section to the home page sections', () => {
+    render(<SiteHeader />)
+
+    expect(screen.getByRole('link', { name: 'Evangelismo Digital' })).toHaveAttribute('href', '/?section=artigos')
+    expect(within(sectionsNav()).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['Artigos', '/?section=artigos'],
+      ['Recursos', '/?section=recursos'],
+      ['Quem somos', '/?section=quem-somos'],
+      ['Contato', '/?section=contato'],
+      ['Encontre uma igreja', '/?section=encontre-uma-igreja'],
+    ])
+  })
+
+  it.each([
+    ['/', 'Artigos'],
+    ['/?section=contato', 'Contato'],
+  ])('marks the current section on %s', (url, current) => {
+    setUrl(url)
+    render(<SiteHeader />)
+
+    const links = within(sectionsNav()).getAllByRole('link')
+    expect(links.filter((link) => link.getAttribute('aria-current') === 'page').map((link) => link.textContent)).toEqual([current])
+  })
+
+  it('marks no section away from the home page, nor in the static fallback', () => {
+    setUrl('/artigo/oMal')
+    const { unmount } = render(<SiteHeader />)
+    expect(within(sectionsNav()).getAllByRole('link').some((link) => link.hasAttribute('aria-current'))).toBe(false)
+    unmount()
+
+    render(<SiteHeaderFallback />)
+    expect(within(sectionsNav()).getAllByRole('link').some((link) => link.hasAttribute('aria-current'))).toBe(false)
+  })
+
+  it('scrolls to a section of the page already open and moves focus there', async () => {
+    const user = userEvent.setup()
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})
+    document.body.insertAdjacentHTML('beforeend', '<section id="recursos" tabindex="-1"></section>')
+    render(<SiteHeader />)
+
+    await user.click(within(sectionsNav()).getByRole('link', { name: 'Recursos' }))
+
+    expect(scroll).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' })
+    expect(document.activeElement).toBe(document.getElementById('recursos'))
+    document.getElementById('recursos')!.remove()
+  })
+
+  it('opens the mobile menu, which closes after a choice', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})
+    render(<SiteHeader />)
+
+    await user.click(screen.getByRole('button', { name: 'Abrir menu de navegação' }))
+    const menu = screen.getByRole('dialog', { name: 'Menu' })
+    await user.click(within(menu).getByRole('link', { name: 'Contato' }))
+
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument()
+  })
+
+  it('offers the accessibility preferences', () => {
+    render(<SiteHeader />)
+
+    expect(screen.getByRole('button', { name: 'Preferências de acessibilidade' })).toBeInTheDocument()
+  })
+})
+
+describe('SkipLink', () => {
+  it('jumps to the main content', () => {
+    render(<SkipLink />)
+
+    expect(screen.getByRole('link', { name: 'Pular para o conteúdo' })).toHaveAttribute('href', '#conteudo')
+  })
+})

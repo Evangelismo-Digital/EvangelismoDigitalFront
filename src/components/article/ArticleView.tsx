@@ -13,7 +13,7 @@ export function ArticleView({ article }: { article: Article }) {
     <article data-analytics-article className="mx-auto max-w-3xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
       <SectionLink
         section="artigos"
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-muted-foreground hover:text-primary sm:min-h-8"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-muted-foreground hover:text-primary pointer-fine:min-h-8"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Todos os artigos

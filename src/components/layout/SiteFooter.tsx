@@ -12,7 +12,7 @@ const SOCIAL_LINKS: Array<{ network: SocialNetwork; label: string; href: string;
 ]
 
 const linkClass =
-  'inline-flex min-h-11 items-center rounded-sm text-sm text-on-navy-muted underline-offset-4 transition-colors hover:text-white hover:underline sm:min-h-8'
+  'inline-flex min-h-11 items-center rounded-sm text-sm text-on-navy-muted underline-offset-4 transition-colors hover:text-white hover:underline pointer-fine:min-h-8'
 
 export function SiteFooter() {
   return (

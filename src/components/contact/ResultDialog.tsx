@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
@@ -8,8 +8,6 @@ import { cn } from '@/lib/utils'
 interface ResultDialogProps {
   open: boolean
   onClose: () => void
-  /** Closes by itself after this long, as the form's result messages always have. */
-  autoDismissMs: number
   tone: 'success' | 'error'
   icon: ReactNode
   title: string
@@ -18,19 +16,11 @@ interface ResultDialogProps {
   children?: ReactNode
 }
 
-/** The outcome of a form submission, in a modal dialog (focus moves into it and returns afterwards). */
-export function ResultDialog({ open, onClose, autoDismissMs, tone, icon, title, description, closeLabel, children }: ResultDialogProps) {
-  const onCloseRef = useRef(onClose)
-  useEffect(() => {
-    onCloseRef.current = onClose
-  }, [onClose])
-
-  useEffect(() => {
-    if (!open) return
-    const timer = setTimeout(() => onCloseRef.current(), autoDismissMs)
-    return () => clearTimeout(timer)
-  }, [open, autoDismissMs])
-
+/**
+ * The outcome of a form submission, in a modal dialog (focus moves into it and returns afterwards).
+ * It stays until the visitor closes it: no timer (WCAG 2.2.1), so nobody misses it.
+ */
+export function ResultDialog({ open, onClose, tone, icon, title, description, closeLabel, children }: ResultDialogProps) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent showCloseButton={false} className="sm:max-w-sm">

@@ -21,7 +21,7 @@ export function ArticleCard({ article, priority = false }: { article: ArticleSum
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg leading-snug font-semibold text-primary">
           {/* The stretched link makes the whole card clickable while the link's name stays the title. */}
-          <Link href={`/artigo/${article.id}`} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none">
+          <Link href={`/artigo/${article.id}`} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring">
             {article.title}
           </Link>
         </h3>

@@ -69,7 +69,7 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
           href={sectionHref('artigos')}
           scroll={false}
           onClick={() => onSectionClick('artigos')}
-          className="mr-auto flex items-center gap-2.5 rounded-md py-1 lg:mr-0"
+          className="mr-auto flex min-h-11 items-center gap-2.5 rounded-md lg:mr-0"
         >
           <Image src="/logo.png" alt="" width={32} height={28} priority className="h-7 w-auto" />
           <span className="text-base font-bold tracking-tight whitespace-nowrap text-primary max-[359px]:sr-only">Evangelismo Digital</span>

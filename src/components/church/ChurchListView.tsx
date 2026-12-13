@@ -69,7 +69,7 @@ function ChurchListView({ userCep, mode, churches, origin = null }: ChurchListVi
                     <span>{address}</span>
                   </p>
                   <a
-                    className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-primary underline-offset-4 after:absolute after:inset-0 after:rounded-xl hover:text-brand hover:underline"
+                    className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-primary underline-offset-4 after:absolute after:inset-0 after:rounded-xl hover:text-brand hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
                     href={buildGoogleMapsUrl(church, 'directions', travel.googleTravelMode, origin)}
                     data-analytics="maps-directions"
                     target="_blank"

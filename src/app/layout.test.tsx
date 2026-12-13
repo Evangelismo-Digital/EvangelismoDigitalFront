@@ -1,0 +1,46 @@
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it, vi } from 'vitest'
+import RootLayout, { metadata, viewport } from '@/app/layout'
+
+// next/font only works inside Next's compiler; here each font is just its CSS variable class.
+vi.mock('next/font/google', () => ({
+  DM_Sans: () => ({ variable: 'font-dm-sans' }),
+  Atkinson_Hyperlegible: () => ({ variable: 'font-readable' }),
+}))
+vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).nextNavigationMock)
+
+describe('RootLayout', () => {
+  const html = renderToString(
+    <RootLayout>
+      <p>conteúdo</p>
+    </RootLayout>,
+  )
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+
+  it('declares the page language and both font variables', () => {
+    expect(doc.documentElement.getAttribute('lang')).toBe('pt-BR')
+    expect(doc.documentElement.className).toBe('font-dm-sans font-readable')
+  })
+
+  it('applies saved accessibility preferences in <head>, before anything is painted', () => {
+    const script = doc.head.querySelector('script')
+    expect(script?.textContent).toContain('ed_a11y_preferences')
+  })
+
+  it('puts the skip link first, then the header, the focusable main content and the footer', () => {
+    const skip = doc.body.querySelector('a')
+    expect(skip?.getAttribute('href')).toBe('#conteudo')
+    expect(skip?.textContent).toBe('Pular para o conteúdo')
+    expect(doc.querySelector('header')).not.toBeNull()
+    const main = doc.querySelector('main#conteudo')
+    expect(main?.getAttribute('tabindex')).toBe('-1')
+    expect(main?.textContent).toBe('conteúdo')
+    expect(doc.querySelector('footer')).not.toBeNull()
+  })
+
+  it('has the site defaults for pages without their own metadata', () => {
+    expect(metadata.title).toBe('Evangelismo Digital')
+    expect(String(metadata.metadataBase)).toBe('https://www.findhope.digital/')
+    expect(viewport.themeColor).toBe('#0d2b5c')
+  })
+})

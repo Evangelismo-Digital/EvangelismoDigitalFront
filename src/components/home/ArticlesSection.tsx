@@ -27,7 +27,7 @@ export function ArticlesSection({ articles = articlesIndex }: { articles?: Artic
         description="Reflexões curtas e claras sobre fé, razão e o sentido da vida. Clique para ler!"
       />
 
-      <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         {visible.map((article, index) => (
           <li key={article.id} className="flex">
             <div className="flex w-full">

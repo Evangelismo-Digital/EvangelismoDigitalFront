@@ -36,7 +36,7 @@ export function Hero() {
             height={600}
             priority
             sizes="(min-width: 1024px) 480px, 100vw"
-            className="aspect-[3/2] w-full rounded-2xl object-cover shadow-raised"
+            className="aspect-[16/9] w-full rounded-2xl object-cover shadow-raised lg:aspect-[3/2]"
           />
         </div>
       </div>
