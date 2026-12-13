@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { type Page, type Route } from '@playwright/test'
+import { expect, test } from './support/test'
 import { E2E_API_URL, E2E_WEB3FORMS_KEY } from '../playwright.config'
 import { churches, nearestResponse } from './fixtures/churches'
 import { tapThrough } from './tapThrough'

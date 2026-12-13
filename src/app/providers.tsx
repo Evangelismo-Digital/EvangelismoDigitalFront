@@ -2,7 +2,7 @@
 
 import { QueryClient } from '@tanstack/react-query'
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import AnalyticsConsentProvider from '@/lib/analytics/AnalyticsConsentProvider'
 import AnalyticsRouteTracker from '@/lib/analytics/AnalyticsRouteTracker'
 import { createPersistOptions } from '@/lib/query/persistence'
@@ -12,6 +12,11 @@ export function Providers({ children }: { children: ReactNode }) {
   // One client and one persister per browser tab, never shared between server renders.
   const [queryClient] = useState(() => new QueryClient())
   const [persistOptions] = useState(() => createPersistOptions())
+
+  // Marks the page interactive (React has hydrated): E2E specs wait for it before clicking.
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = 'true'
+  }, [])
 
   return (
     <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>

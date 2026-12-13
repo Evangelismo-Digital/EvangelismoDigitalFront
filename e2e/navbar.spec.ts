@@ -1,4 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { type Locator, type Page } from '@playwright/test'
+import { expect, test } from './support/test'
 
 const menuButton = (page: Page) => page.getByRole('button', { name: 'Abrir menu de navegação' })
 const sectionsNav = (page: Page) => page.getByRole('navigation', { name: 'Seções da página inicial' })

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './support/test'
 import { mockNetwork } from './support/network'
 import { openPage } from './support/page'
 

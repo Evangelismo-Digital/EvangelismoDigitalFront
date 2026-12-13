@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { type Page } from '@playwright/test'
+import { expect, test } from './support/test'
 import { GRANTED_CONSENT, REFUSED_CONSENT, noConsentState } from './consentState'
 
 // These specs are about the banner itself: start without any stored choice.
@@ -73,6 +74,8 @@ test.describe('Cookie consent', () => {
     expect(session.query).toBe('?utm_source=instagram&utm_campaign=natal')
     expect(session.body).toEqual({ landingPath: '/', referrer: null })
 
+    // The view is recorded on the next animation frame after consent: leave only once it has been.
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     await leavePage(page)
     await expect.poll(() => analytics.events().map((e) => e.eventType)).toEqual(['page_view', 'page_exit'])
     expect(analytics.events()[0]).toMatchObject({ path: '/' })

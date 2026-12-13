@@ -15,9 +15,15 @@ export async function loadAllImages(page: Page) {
   })
 }
 
-/** Opens a page in its final state: fonts and every image loaded, at the top. */
+/** React has hydrated (set by Providers): before it, a click on a link reloads the page instead. */
+export async function waitForHydration(page: Page) {
+  await page.locator('html[data-hydrated="true"]').waitFor({ state: 'attached' })
+}
+
+/** Opens a page in its final state: interactive, fonts and every image loaded, at the top. */
 export async function openPage(page: Page, path: string) {
   await page.goto(path)
+  await waitForHydration(page)
   await loadAllImages(page)
   await page.evaluate(() => window.scrollTo(0, 0))
 }

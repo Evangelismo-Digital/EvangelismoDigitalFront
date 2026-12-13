@@ -21,5 +21,6 @@ describe('Providers', () => {
     )
 
     expect(screen.getByText(/query-client/)).toHaveTextContent(/query-client (unset|denied|granted)/)
+    expect(document.documentElement).toHaveAttribute('data-hydrated', 'true')
   })
 })

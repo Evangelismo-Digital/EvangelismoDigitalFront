@@ -54,7 +54,7 @@ Folder layout follows `~/MissionAppFrontend` (`app/`, `components/<feature>`, `c
 | API contract vs. real backend (`api-tests/`) | 24 | 24 | 24 | 0 | 0 |
 | Playwright vs. real backend (`e2e-real/`, 3 projects) | 48 | 48 | 48 | 0 | 0 |
 
-The full Playwright matrix (33 projects, `CI=true`, in `mcr.microsoft.com/playwright:v1.64.1-noble`) ran 912 tests in 12.5 min: 870 passed, 0 failed, 0 flaky, 42 skipped. The skips are by design: keyboard journeys run on desktop projects only, viewport-independent checks (SEO head, crawler files) once per engine, the mobile-menu scan only where the menu exists. Characterization alone: 69 passed on 6 projects.
+The full Playwright matrix (33 projects, in `mcr.microsoft.com/playwright:v1.64.1-noble`) ran 912 tests: 870 passed, 0 failed, 0 flaky, 42 skipped, both with CI settings (12.5 min) and in the pre-push gate without retries (11.9 min, after the three timing fixes below). The skips are by design: keyboard journeys run on desktop projects only, viewport-independent checks (SEO head, crawler files) once per engine, the mobile-menu scan only where the menu exists. Characterization alone: 69 passed on 6 projects.
 
 **Coverage** (`npm run test:coverage`, thresholds 90/90/90/85): statements **99.70%**, branches **97.61%**, functions **99.68%**, lines **99.78%**. Exclusions are justified in `docs/testing.md`.
 
@@ -81,6 +81,9 @@ The full Playwright matrix (33 projects, `CI=true`, in `mcr.microsoft.com/playwr
 | Hero image too tall and an orphan article card on tablets | screenshot review | 16:9 hero below 1024 px, 3 cards per row from 768 px |
 | Result dialogs disappearing after 5–6 s (WCAG 2.2.1) | a11y review | stay open until closed (approved) |
 | `e2e-real` specs still used pre-`b7b179c` copy and links | real-backend run | updated to the current UI |
+| E2E clicks could land before hydration on a loaded machine (link reloads, focus lost) | pre-push gate (WebKit, no retries) | `page.goto` waits for `html[data-hydrated]` (`e2e/support/test.ts`) |
+| Buttons faded opacity when leaving `disabled` (`transition-all`), making contrast scans timing-dependent | pre-push gate (WebKit) | buttons transition colors only |
+| Consent spec left the page in the same frame the view was recorded | pre-push gate (WebKit) | waits for the tracker's animation frame |
 
 ## Remaining limitations and follow-ups
 
