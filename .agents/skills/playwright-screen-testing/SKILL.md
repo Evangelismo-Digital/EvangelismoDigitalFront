@@ -1,37 +1,18 @@
 ---
 name: playwright-screen-testing
 description: >-
-  Verify newly built screens of this site with Playwright: full-page and element
-  screenshots, responsive checks across mobile/tablet/desktop, horizontal-overflow and
-  accessibility checks, and interactive flows. Use after building or changing any page or
-  component, via the Playwright test suite or the Playwright MCP browser tools.
+  Verify new or changed screens of this site with Playwright: the 9-viewport × 3-engine screen
+  sweep, visual regression baselines, axe accessibility scans and screenshot review. Use after
+  building or changing any page or component.
 ---
 
-# Playwright Screen Verification
+# Screen Verification
 
-Every new or changed screen gets checked on all three projects (`desktop`, `tablet`, `mobile`) before it is called done.
+Full reference: `docs/testing.md`. A screen is done when, on every screen project (`screen-<engine>-<viewport>`, 320×568 to 2560×1440):
 
-## Two ways to look at a screen
+1. `e2e/screens.spec.ts` passes: no horizontal overflow, h1 clear of the fixed header, nothing clipped or outside the screen, no broken visible image. Add a test there for any new page or state.
+2. `npm run test:a11y` passes (axe WCAG 2.2 AA plus keyboard, focus, target size, text spacing); add the new state to `e2e/accessibility.spec.ts`.
+3. You have looked at the screenshots, not just the assertions: the sweep attaches full-page screenshots to `playwright-report/`; for a quick look, `npm run build && npm start` and screenshot with Playwright at 320, 768 and 1440 wide.
+4. Visual baselines are regenerated in Docker when the design changed on purpose: `npm run test:visual:update -- --project='screen-*'`, then review every changed PNG in `e2e/__screenshots__` before committing.
 
-1. **Interactive (Playwright MCP)** — start `npm run dev`, then use the browser tools to navigate to `http://localhost:5173/...`, resize to 390x844 / 768x1024 / 1280x800, take screenshots and read them. Use for quick visual review while building.
-2. **Saved tests** — add a spec in `e2e/` so the check is repeatable. `e2e/screens.spec.ts` is the reference.
-
-## Checklist per screen
-
-- Landmarks visible: `navigation`, one `h1`, footer.
-- No horizontal overflow: `document.documentElement.scrollWidth <= clientWidth` (helper `expectNoHorizontalOverflow` in `e2e/screens.spec.ts`).
-- Fixed-top navbar does not cover the target section after `/?section=...` scrolling.
-- Images have meaningful `alt` (pt-BR); `.webp` assets load (no 404 in `page.on('response')`).
-- Forms: labels present, Zod error messages appear on invalid submit, success/error modals open with network mocked.
-- Full-page screenshot via `page.screenshot({ path: testInfo.outputPath('<name>.png'), fullPage: true })`, then inspect it.
-- Accessibility: run the axe-accessibility skill/MCP on the page.
-
-## Locators
-
-`getByRole` > `getByLabel` > `getByText` > `getByPlaceholder`. No CSS-module class selectors (they are hashed). Assert on real Portuguese copy.
-
-## Pitfalls
-
-- Never `waitForTimeout`; rely on web-first `expect(...).toBeVisible()`.
-- `ArticlePage` loads MDX lazily — wait for content, not `networkidle`.
-- Google Maps in `FindNearestChurch` is disabled by `SHOW_STATIC_MAP`; don't depend on it.
+Run Firefox/WebKit projects through `scripts/playwright-docker.sh`. Use `openPage()` (`e2e/support/page.ts`) so lazy images and fonts are loaded before measuring.

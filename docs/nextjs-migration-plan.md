@@ -30,6 +30,10 @@ Migration of the Vite + React 19 SPA (Bootstrap 5, Puppeteer prerender) to Next.
 7. E2E, axe, screen sweep (9 viewports × 3 browsers), visual baselines.
 8. Remove Bootstrap, Vite, the prerender and legacy files; CI workflow; final validation and report.
 
+## Status
+
+All eight phases are done; results, copy changes and follow-ups are in `docs/nextjs-migration-report.md`. Later decisions: all 27 visual projects committed to git, result dialogs stay open until closed (WCAG 2.2.1), footer Instagram/YouTube links kept as `#`.
+
 ## Baseline (pre-migration, `b7b179c`)
 
 - Vitest: 37 files, 563 tests passing.
