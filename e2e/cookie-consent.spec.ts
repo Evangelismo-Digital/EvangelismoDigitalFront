@@ -130,7 +130,8 @@ test.describe('Cookie consent', () => {
     await expect(page.locator('[data-analytics-article]')).toBeVisible()
 
     for (let step = 0; step < 12; step++) {
-      await page.mouse.wheel(0, 600)
+      // A plain scroll (mobile WebKit has no wheel): the tracker listens to scroll events either way.
+      await page.evaluate(() => window.scrollBy(0, 600))
       await page.waitForTimeout(150)
     }
     await leavePage(page)

@@ -1,0 +1,4 @@
+/* Element screenshots are stitched while scrolling: the fixed header would be painted over them midway. */
+body > header {
+  visibility: hidden !important;
+}

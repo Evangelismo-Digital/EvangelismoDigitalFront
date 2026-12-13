@@ -32,7 +32,7 @@ const functionalProjects: Project[] = [
 /** Screen sweep and visual regression: 9 viewports × 3 engines. Firefox has no mobile emulation. */
 const screenProjects: Project[] = BROWSERS.flatMap((browser) =>
   VIEWPORTS.map(({ name, width, height, mobile }) => ({
-    name: `${browser}-${name}`,
+    name: `screen-${browser}-${name}`,
     testMatch: SCREEN_SPECS,
     use: {
       ...DESKTOP_DEVICES[browser],

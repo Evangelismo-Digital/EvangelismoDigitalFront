@@ -23,7 +23,7 @@ const expectMenuFolded = async (page: Page) => {
 const expectBelowNavbar = async (page: Page, heading: Locator) => {
   await expect(heading).toBeInViewport()
   await expect.poll(async () => {
-    const navBottom = await page.locator('header').evaluate((header) => header.getBoundingClientRect().bottom)
+    const navBottom = await page.getByRole('banner').evaluate((header) => header.getBoundingClientRect().bottom)
     const headingTop = await heading.evaluate((h) => h.getBoundingClientRect().top)
     return headingTop >= navBottom - 1 && headingTop < 300
   }).toBe(true)

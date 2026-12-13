@@ -161,7 +161,7 @@ test.describe('Find nearest church', () => {
     // Smooth scrolling settles on its own; wait for the heading to stop moving below the navbar.
     await expect(region.getByRole('heading', { level: 3 })).toBeInViewport()
     await expect.poll(async () => {
-      const navBottom = await page.locator('header').evaluate((header) => header.getBoundingClientRect().bottom)
+      const navBottom = await page.getByRole('banner').evaluate((header) => header.getBoundingClientRect().bottom)
       const headingTop = await region.getByRole('heading', { level: 3 }).evaluate((h) => h.getBoundingClientRect().top)
       return headingTop >= navBottom && headingTop < 400
     }).toBe(true)
@@ -173,7 +173,8 @@ test.describe('Find nearest church', () => {
       const buttons = [...document.querySelectorAll('button')].filter((b) => b.textContent?.includes('Buscar igrejas'))
       return [box(buttons[0]), box(document.querySelector('[aria-labelledby="church-list-heading"]'))]
     })
-    if (testInfo.project.name === 'desktop') {
+    // Side by side from the lg breakpoint (1024px), stacked below it.
+    if ((page.viewportSize()?.width ?? 0) >= 1024) {
       expect(list.x + list.width).toBeLessThanOrEqual(button.x)
     } else {
       expect(list.y).toBeGreaterThanOrEqual(button.y + button.height)
@@ -218,7 +219,8 @@ test.describe('Find nearest church', () => {
 
     for (const link of await cards(page).getByRole('link').all()) {
       const box = await link.boundingBox()
-      expect(box?.height).toBeGreaterThanOrEqual(44)
+      // 44px, give or take sub-pixel rounding (Firefox reports 43.99997).
+      expect(box?.height).toBeGreaterThanOrEqual(43.9)
     }
   })
 
