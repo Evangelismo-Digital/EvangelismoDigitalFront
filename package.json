@@ -21,7 +21,8 @@
     "test:e2e:real": "playwright test --config playwright.real.config.ts",
     "test:mutation": "stryker run --incremental",
     "validate": "npm run typecheck && npm run lint && npm run test:coverage && npm run build && npm run test:e2e",
-    "prepush": "bash scripts/prepush.sh"
+    "prepush": "bash scripts/prepush.sh",
+    "test:keyboard": "playwright test --grep @keyboard"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

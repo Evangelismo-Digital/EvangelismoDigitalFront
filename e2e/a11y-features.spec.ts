@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe('accessibility preferences @a11y', () => {
-  test('a larger text size and high contrast are kept across pages and reloads, from the first paint', async ({ page }) => {
+  test('a larger text size and high contrast are kept across pages and reloads, from the first paint @keyboard', async ({ page }) => {
     await openPage(page, '/')
     await page.getByRole('button', { name: 'Preferências de acessibilidade' }).click()
     const dialog = page.getByRole('dialog', { name: 'Acessibilidade' })
@@ -31,7 +31,7 @@ test.describe('accessibility preferences @a11y', () => {
     await expect(page.locator('main a').first()).toHaveCSS('text-decoration-line', 'underline')
   })
 
-  test('the readable font switches the page to Atkinson Hyperlegible', async ({ page }) => {
+  test('the readable font switches the page to Atkinson Hyperlegible @keyboard', async ({ page }) => {
     await openPage(page, '/')
     await page.getByRole('button', { name: 'Preferências de acessibilidade' }).click()
     await page.getByRole('switch', { name: 'Fonte mais legível' }).click()

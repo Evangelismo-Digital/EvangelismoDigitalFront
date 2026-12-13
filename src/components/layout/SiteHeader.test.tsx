@@ -60,9 +60,10 @@ describe('SiteHeader', () => {
     document.getElementById('recursos')!.remove()
   })
 
-  it('opens the mobile menu, which closes after a choice', async () => {
+  it('opens the mobile menu, which closes after a choice and moves focus to that section', async () => {
     const user = userEvent.setup()
-    vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})
+    document.body.insertAdjacentHTML('beforeend', '<section id="contato" tabindex="-1"></section>')
     render(<SiteHeader />)
 
     await user.click(screen.getByRole('button', { name: 'Abrir menu de navegação' }))
@@ -70,6 +71,21 @@ describe('SiteHeader', () => {
     await user.click(within(menu).getByRole('link', { name: 'Contato' }))
 
     expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument()
+    expect(document.activeElement).toBe(document.getElementById('contato'))
+    expect(scroll.mock.contexts.at(-1)).toBe(document.getElementById('contato'))
+    document.getElementById('contato')!.remove()
+  })
+
+  it('returns focus to the menu button when the menu is closed without a choice', async () => {
+    const user = userEvent.setup()
+    render(<SiteHeader />)
+    const menuButton = screen.getByRole('button', { name: 'Abrir menu de navegação' })
+
+    await user.click(menuButton)
+    await user.keyboard('{Escape}')
+
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument()
+    expect(menuButton).toHaveFocus()
   })
 
   it('offers the accessibility preferences', () => {

@@ -48,6 +48,8 @@ Firefox and WebKit need system libraries the host may lack: run them in the CI's
 
 `npm run test:a11y`. `e2e/accessibility.spec.ts` runs axe-core with the WCAG 2.0/2.1/2.2 A and AA rules on every page and on each interactive state (cookie banner, menu, preferences dialog, validation errors, search results in high contrast, search error, success dialog), and checks what axe cannot: skip link, visible focus, focus moved to a section, dialog focus trap and return, arrow keys in the travel-mode radios, a keyboard-only contact submission, target sizes (24 px, 44 px on touch), WCAG 1.4.12 text spacing, the largest text size and reduced motion. `e2e/a11y-features.spec.ts` covers the preferences (persisted, applied before first paint) and read-aloud (speech is recorded through a stub: headless browsers have no voices).
 
+Keyboard tests (`@keyboard`, `npm run test:keyboard`) use Playwright's emulated keyboard and run on every functional project, touch devices included (tablet, Pixel 7, iPhone 15): phones and tablets are used with external keyboards too. Below 1024 px they open the side menu with the keyboard, as a keyboard user would. No test is skipped on any project.
+
 Passing these is evidence, not proof of WCAG conformance: screen-reader walkthroughs (NVDA, VoiceOver, TalkBack) remain a manual step.
 
 ### Screen sweep and visual regression

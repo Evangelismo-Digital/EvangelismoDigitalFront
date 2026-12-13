@@ -38,13 +38,19 @@ test.describe('axe-core WCAG 2.2 AA @a11y', () => {
     await expectNoAxeViolations(page)
   })
 
-  test('the mobile menu has no violations', async ({ page }) => {
+  test('the section navigation has no violations, as a side menu or as a bar', async ({ page }) => {
     await openPage(page, '/')
     const menuButton = page.getByRole('button', { name: 'Abrir menu de navegação' })
-    test.skip(!(await menuButton.isVisible()), 'the menu is a bar on wide screens')
-    await menuButton.click()
-    await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible()
-    await expectNoAxeViolations(page)
+
+    if (await menuButton.isVisible()) {
+      await menuButton.click()
+      await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible()
+      await expectNoAxeViolations(page)
+    } else {
+      // From 1024px the sections are a bar in the header.
+      await expect(page.getByRole('navigation', { name: 'Seções da página inicial' })).toBeVisible()
+      await expectNoAxeViolations(page, 'body > header')
+    }
   })
 
   test('the forms with validation errors have no violations', async ({ page }) => {
@@ -94,9 +100,19 @@ async function tabTo(page: Page, id: string, max = 60) {
   throw new Error(`focus never reached #${id}`)
 }
 
-test.describe('keyboard and focus @a11y', () => {
-  test.skip(({ isMobile }) => isMobile, 'keyboard journeys are checked on desktop')
+/** Below 1024px the section links live in the side menu: open it with the keyboard, as a keyboard user would. */
+async function sectionLink(page: Page, name: string) {
+  const menuButton = page.getByRole('button', { name: 'Abrir menu de navegação' })
+  if (await menuButton.isVisible()) {
+    await menuButton.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible()
+  }
+  return page.getByRole('navigation', { name: 'Seções da página inicial' }).getByRole('link', { name })
+}
 
+// Every project, touch devices included: tablets and phones are used with external keyboards too.
+test.describe('keyboard and focus @a11y @keyboard', () => {
   test('the first Tab reaches "Pular para o conteúdo", which moves focus to the content', async ({ page }) => {
     await openPage(page, '/')
 
@@ -130,7 +146,7 @@ test.describe('keyboard and focus @a11y', () => {
 
   test('a section link moves focus to that section', async ({ page }) => {
     await openPage(page, '/')
-    const link = page.getByRole('navigation', { name: 'Seções da página inicial' }).getByRole('link', { name: 'Contato' })
+    const link = await sectionLink(page, 'Contato')
 
     await link.focus()
     await page.keyboard.press('Enter')

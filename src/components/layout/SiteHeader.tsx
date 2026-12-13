@@ -4,7 +4,7 @@ import { Menu } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AccessibilityPreferences } from '@/components/a11y/AccessibilityPreferences'
 import { ReadAloud } from '@/components/a11y/ReadAloud'
 import { Button } from '@/components/ui/button'
@@ -32,11 +32,26 @@ interface SiteHeaderViewProps {
 
 function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  // A section chosen in the side menu: focus moves there once the menu has closed, not back to its button.
+  const pendingSection = useRef<SectionId | null>(null)
 
   // Following a link to a section of the page already open scrolls to it even when the URL does not change.
   const onSectionClick = (id: SectionId) => {
-    setMenuOpen(false)
+    if (menuOpen) {
+      pendingSection.current = id
+      setMenuOpen(false)
+      return
+    }
     if (pathname === '/') scrollToSection(id)
+  }
+
+  const onMenuCloseAutoFocus = (event: Event) => {
+    const id = pendingSection.current
+    if (id === null) return
+    pendingSection.current = null
+    event.preventDefault()
+    // Away from the home page, SectionScroller scrolls and focuses once the home page has loaded.
+    scrollToSection(id)
   }
 
   const links = (variant: 'bar' | 'sheet') =>
@@ -88,7 +103,7 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
                 <Menu className="size-5" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[min(20rem,85vw)]">
+            <SheetContent side="right" className="w-[min(20rem,85vw)]" onCloseAutoFocus={onMenuCloseAutoFocus}>
               <SheetHeader>
                 <SheetTitle>Menu</SheetTitle>
                 <SheetDescription className="sr-only">Seções da página inicial</SheetDescription>

@@ -59,8 +59,7 @@ const loadBaseline = (): Record<string, HeadSnapshot> =>
   existsSync(BASELINE_FILE) ? JSON.parse(readFileSync(BASELINE_FILE, 'utf8')) : {}
 
 test.describe('Characterization: SEO head per route', () => {
-  // One browser is enough: the head does not depend on the viewport.
-  test.skip(({ isMobile }) => isMobile, 'viewport-independent')
+  // The head does not depend on the viewport; checked on every project anyway, as each one is a separate client.
 
   const recorded: Record<string, HeadSnapshot> = {}
 
@@ -168,7 +167,6 @@ test.describe('Characterization: routes and links', () => {
 })
 
 test.describe('Characterization: crawler files', () => {
-  test.skip(({ isMobile }) => isMobile, 'viewport-independent')
 
   test('robots.txt allows everything and points at the sitemap', async ({ request }) => {
     const body = await (await request.get('/robots.txt')).text()

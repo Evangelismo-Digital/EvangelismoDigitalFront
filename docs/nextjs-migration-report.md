@@ -47,16 +47,16 @@ Folder layout follows `~/MissionAppFrontend` (`app/`, `components/<feature>`, `c
 | Suite | Implemented | Executed | Passed | Failed | Skipped |
 |---|---:|---:|---:|---:|---:|
 | Vitest: unit (lib, services, schemas, content, scripts) | 417 | 417 | 417 | 0 | 0 |
-| Vitest: integration (components, hooks, pages, route handler, layout) | 191 | 191 | 191 | 0 | 0 |
-| Playwright: functional, characterization, a11y (6 projects) | 426 runs | 384 | 384 | 0 | 42 |
+| Vitest: integration (components, hooks, pages, route handler, layout) | 192 | 192 | 192 | 0 | 0 |
+| Playwright: functional, characterization, a11y (6 projects) | 426 | 426 | 426 | 0 | 0 |
 | Playwright: screen sweep (27 projects) | 243 | 243 | 243 | 0 | 0 |
 | Playwright: visual regression (27 projects, 270 baselines) | 243 | 243 | 243 | 0 | 0 |
 | API contract vs. real backend (`api-tests/`) | 24 | 24 | 24 | 0 | 0 |
 | Playwright vs. real backend (`e2e-real/`, 3 projects) | 48 | 48 | 48 | 0 | 0 |
 
-The full Playwright matrix (33 projects, in `mcr.microsoft.com/playwright:v1.64.1-noble`) ran 912 tests: 870 passed, 0 failed, 0 flaky, 42 skipped, both with CI settings (12.5 min) and in the pre-push gate without retries (11.9 min, after the three timing fixes below). The skips are by design: keyboard journeys run on desktop projects only, viewport-independent checks (SEO head, crawler files) once per engine, the mobile-menu scan only where the menu exists. Characterization alone: 69 passed on 6 projects.
+The full Playwright matrix (33 projects, in `mcr.microsoft.com/playwright:v1.64.1-noble`, without retries) ran 912 tests in 11.6 min: **912 passed, 0 failed, 0 flaky, 0 skipped**. (An earlier version skipped 42 runs: keyboard tests on touch devices, viewport-independent checks on touch devices and the mobile-menu scan on wide screens; all of them now run on every project.) Keyboard tests on the 6 emulated devices (desktop Chromium/Firefox/WebKit, Chromium tablet, Pixel 7, iPhone 15): 48/48 passed.
 
-**Coverage** (`npm run test:coverage`, thresholds 90/90/90/85): statements **99.70%**, branches **97.61%**, functions **99.68%**, lines **99.78%**. Exclusions are justified in `docs/testing.md`.
+**Coverage** (`npm run test:coverage`, thresholds 90/90/90/85): statements **99.61%**, branches **97.45%**, functions **99.68%**, lines **99.79%**. Exclusions are justified in `docs/testing.md`.
 
 **Screen sweep:** every page (home, 3 articles, privacy, 404) plus church results, navigation and cookie banner, at 320×568, 375×812, 430×932, 768×1024, 1024×768, 1280×800, 1440×900, 1920×1080 and 2560×1440, on Chromium, Firefox and WebKit: no horizontal overflow, h1 clear of the header, no clipped or off-screen text, no broken images. All 243 passed; screenshots were also reviewed by eye.
 
@@ -84,6 +84,7 @@ The full Playwright matrix (33 projects, in `mcr.microsoft.com/playwright:v1.64.
 | E2E clicks could land before hydration on a loaded machine (link reloads, focus lost) | pre-push gate (WebKit, no retries) | `page.goto` waits for `html[data-hydrated]` (`e2e/support/test.ts`) |
 | Buttons faded opacity when leaving `disabled` (`transition-all`), making contrast scans timing-dependent | pre-push gate (WebKit) | buttons transition colors only |
 | Consent spec left the page in the same frame the view was recorded | pre-push gate (WebKit) | waits for the tracker's animation frame |
+| Choosing a section in the mobile side menu returned focus to the menu button, not the section | keyboard tests on touch devices (previously skipped) | focus moves to the section once the menu has closed |
 
 ## Remaining limitations and follow-ups
 
