@@ -62,7 +62,7 @@ The full Playwright matrix (33 projects, in `mcr.microsoft.com/playwright:v1.64.
 
 **Accessibility:** axe-core (WCAG 2.0/2.1/2.2 A + AA) on 6 pages and 7 interactive states, on all 6 functional projects: 0 violations. Keyboard, focus, target size, text spacing (1.4.12), 130% text and reduced motion checks pass. Manual screen-reader passes (NVDA, VoiceOver, TalkBack) were not performed.
 
-**Build, types, lint:** `npm run build` succeeds (all pages static), `npm run typecheck` and `eslint --max-warnings 0` clean. `actionlint` passes on the CI workflow. The workflow itself has not run on GitHub yet (it runs on the PR).
+**Build, types, lint:** `npm run build` succeeds (all pages static), `npm run typecheck` and `eslint --max-warnings 0` clean. `actionlint` passes on the CI workflow, and its first run on PR #6 succeeded (quality job and the four E2E jobs green); the Vercel preview of the PR built and deployed as Next.js.
 
 ## Defects found and fixed
 
@@ -88,7 +88,7 @@ The full Playwright matrix (33 projects, in `mcr.microsoft.com/playwright:v1.64.
 ## Remaining limitations and follow-ups
 
 - Instagram and YouTube in the footer still link to `#` (kept by decision until the real profiles exist).
-- The Vercel project must build as Next.js: `vercel.json` now sets `"framework": "nextjs"`; check the dashboard has no Vite-era overrides (output directory `dist`, build command) and that `ANALYTICS_API_URL`/`ANALYTICS_PROXY_SECRET` are set for the route handler. Not verifiable from here (Vercel CLI not installed).
+- The PR's Vercel preview builds and deploys as Next.js. Still to check on that preview: that `ANALYTICS_API_URL`/`ANALYTICS_PROXY_SECRET` reach the route handler (accept cookies, then `/analytics/session` answers 2xx), the church search and the contact form.
 - Mutation testing was out of scope; the Stryker step is suspended on this branch only and runs again on every other branch.
 - Visual baselines (270 PNGs, ~100 MB) live in git, as decided; regenerate them in Docker after intentional design changes.
 - Firefox/WebKit cannot run on this machine's host (missing system libraries, no passwordless sudo); they run in Docker locally and natively in CI.
