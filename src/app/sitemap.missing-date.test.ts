@@ -10,6 +10,8 @@ describe('sitemap.xml', () => {
   it('leaves out an article without a modification date (as the old generator did)', () => {
     expect(sitemap().map((entry) => entry.url)).toEqual([
       'https://www.findhope.digital',
+      'https://www.findhope.digital/artigos',
+      'https://www.findhope.digital/encontre-uma-igreja',
       'https://www.findhope.digital/privacidade',
       'https://www.findhope.digital/artigo/publicado',
     ])

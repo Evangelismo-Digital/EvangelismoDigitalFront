@@ -23,6 +23,20 @@ describe('the article registry', () => {
     }
   })
 
+  it('titles every home page card exactly like its article (one name per article everywhere)', () => {
+    for (const card of articlesIndex) {
+      expect(card.title).toBe(getArticle(card.id)!.frontmatter.title)
+    }
+  })
+
+  it('credits every article to a known author and gives it an answer-first summary', () => {
+    for (const slug of articleSlugs()) {
+      const { frontmatter } = getArticle(slug)!
+      expect(frontmatter.author).toBe('Pr. Moacir Amaro')
+      expect(frontmatter.summary?.length).toBeGreaterThan(80)
+    }
+  })
+
   it('returns nothing for an unknown slug', () => {
     expect(getArticle('inexistente')).toBeUndefined()
   })
@@ -34,6 +48,9 @@ describe('the article registry', () => {
     ).toThrow(/YYYY-MM-DD/)
     expect(() => loadArticles({ x: { default: Content, frontmatter: { title: 'T', slug: 'y', description: 'd' } } })).toThrow(
       'Article "x.mdx" declares slug "y"',
+    )
+    expect(() => loadArticles({ x: { default: Content, frontmatter: { title: 'T', slug: 'x', description: 'd', author: 'Fulano' } } })).toThrow(
+      'unknown author',
     )
   })
 })

@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArticleView } from '@/components/article/ArticleView'
+import { RelatedArticles } from '@/components/article/RelatedArticles'
 import { CallToAction } from '@/components/article/CallToAction'
 import { FindNearestChurch } from '@/components/church/FindNearestChurch'
 import { ContactSection } from '@/components/contact/ContactSection'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { articlesIndex } from '@/content/articlesIndex'
 import { getCallToActionContent } from '@/content/callToAction'
+import { articleOutline } from '@/lib/articleOutline'
 import { articleSlugs, getArticle, type Article } from '@/lib/articles'
-import { buildJsonLd, buildMetadata, type PageSeo } from '@/lib/seo'
+import { buildMetadata, type PageSeo } from '@/lib/seo'
+import { articlePageGraph } from '@/lib/structuredData'
 
 interface ArticlePageProps {
   params: Promise<{ artigoId: string }>
@@ -26,7 +30,6 @@ function articleSeo({ slug, frontmatter }: Article): PageSeo {
     image: frontmatter.imgMainCoverPage ?? frontmatter.imgArticle,
     imageAlt: frontmatter.imgAlt ?? frontmatter.title,
     ogType: 'article',
-    schemaType: 'Article',
     datePublished: frontmatter.datePublished,
     dateModified: frontmatter.dateModified,
     author: frontmatter.author,
@@ -49,8 +52,20 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
-      <JsonLd data={buildJsonLd(articleSeo(article))} />
-      <ArticleView article={article} />
+      <JsonLd
+        data={articlePageGraph({
+          slug: article.slug,
+          title: article.frontmatter.title,
+          description: article.frontmatter.description,
+          image: article.frontmatter.imgMainCoverPage ?? article.frontmatter.imgArticle,
+          imageAlt: article.frontmatter.imgAlt ?? article.frontmatter.title,
+          datePublished: article.frontmatter.datePublished,
+          dateModified: article.frontmatter.dateModified,
+          author: article.frontmatter.author,
+        })}
+      />
+      <ArticleView article={article} outline={articleOutline(article.slug)} />
+      <RelatedArticles articles={articlesIndex.filter((card) => card.id !== article.slug)} />
       <CallToAction title={callToAction.title} content={callToAction.content} />
       <ContactSection variant="article" />
       <FindNearestChurch />

@@ -15,13 +15,13 @@ export const articlesIndex: ArticleSummary[] = [
   },
   {
     id: 'todos-os-caminhos-levam-a-deus',
-    title: 'Todos os Caminhos levam a Deus?',
+    title: 'Todos os caminhos levam a Deus?',
     imgpath: 'caminhos.webp',
     pre: 'Nem todos os caminhos levam aonde você pensa...',
   },
   {
     id: 'se-deus-e-bom-por-que-existe-o-mal',
-    title: 'Se Deus é bom, por que existe o mal?',
+    title: 'Se Deus é bom, por que o mal existe?',
     imgpath: 'o-mal.webp',
     pre: 'Uma resposta para a dor e o sofrimento no mundo',
   },

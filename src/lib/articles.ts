@@ -1,5 +1,6 @@
 import type { MDXContent } from 'mdx/types'
 import { z } from 'zod'
+import { findAuthor } from '@/content/authors'
 import * as deusExiste from '@/content/articles/deus-existe.mdx'
 import * as oMal from '@/content/articles/se-deus-e-bom-por-que-existe-o-mal.mdx'
 import * as caminhos from '@/content/articles/todos-os-caminhos-levam-a-deus.mdx'
@@ -12,7 +13,13 @@ export const articleFrontmatterSchema = z.object({
   description: z.string().min(1),
   datePublished: isoDate.optional(),
   dateModified: isoDate.optional(),
-  author: z.string().min(1).optional(),
+  author: z
+    .string()
+    .min(1)
+    .refine((name) => findAuthor(name) !== undefined, 'unknown author (add them to src/content/authors.ts)')
+    .optional(),
+  /** Answer-first summary shown under the title: the article's answer in two or three sentences. */
+  summary: z.string().min(1).optional(),
   imgMainCoverPage: z.string().startsWith('/').optional(),
   imgArticle: z.string().startsWith('/').optional(),
   imgAlt: z.string().optional(),

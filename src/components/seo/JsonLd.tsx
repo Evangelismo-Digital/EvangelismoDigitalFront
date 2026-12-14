@@ -1,6 +1,6 @@
-import { serializeJsonLd } from '@/lib/seo'
+import { serializeJsonLd, type JsonLdGraph } from '@/lib/structuredData'
 
-/** schema.org data for search engines, rendered into the static HTML. */
-export function JsonLd({ data }: { data: Record<string, unknown> }) {
+/** The page's schema.org graph, rendered into the static HTML. */
+export function JsonLd({ data }: { data: JsonLdGraph }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />
 }

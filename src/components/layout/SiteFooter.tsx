@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CookiePreferencesButton } from '@/components/consent/CookiePreferencesButton'
 import { SocialIcon, type SocialNetwork } from '@/components/layout/SocialIcons'
-import { NAV_SECTIONS, sectionHref } from '@/lib/navigation'
+import { NAV_ITEMS } from '@/lib/navigation'
 import { SITE_NAME } from '@/lib/site'
 
 const SOCIAL_LINKS: Array<{ network: SocialNetwork; label: string; href: string; analytics?: string }> = [
@@ -45,9 +45,9 @@ export function SiteFooter() {
         <nav aria-label="Rodapé">
           <h2 className="text-sm font-semibold text-white">Navegação</h2>
           <ul className="mt-3 space-y-1">
-            {NAV_SECTIONS.map(({ id, label }) => (
+            {NAV_ITEMS.map(({ id, label, href }) => (
               <li key={id}>
-                <Link href={sectionHref(id)} className={linkClass}>
+                <Link href={href} className={linkClass}>
                   {label}
                 </Link>
               </li>

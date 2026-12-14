@@ -5,7 +5,8 @@ import { CookiePreferencesButton } from '@/components/consent/CookiePreferencesB
 import { SectionLink } from '@/components/home/SectionLink'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { buttonVariants } from '@/components/ui/button'
-import { buildJsonLd, buildMetadata, type PageSeo } from '@/lib/seo'
+import { buildMetadata, type PageSeo } from '@/lib/seo'
+import { pageGraph } from '@/lib/structuredData'
 
 const PRIVACY_POLICY_UPDATED = '12 de dezembro de 2026'
 
@@ -14,7 +15,6 @@ const SEO: PageSeo = {
   description: 'Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.',
   path: '/privacidade',
   ogType: 'website',
-  schemaType: 'WebPage',
 }
 
 export const metadata: Metadata = buildMetadata(SEO)
@@ -43,7 +43,7 @@ const COOKIES = [
 export default function PrivacyPage() {
   return (
     <>
-      <JsonLd data={buildJsonLd(SEO)} />
+      <JsonLd data={pageGraph({ path: SEO.path, name: SEO.title, description: SEO.description, breadcrumb: SEO.title })} />
       <article className="mx-auto max-w-3xl px-4 pt-10 pb-20 sm:px-6 sm:pt-14">
         <header className="border-b pb-6">
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Privacidade</p>

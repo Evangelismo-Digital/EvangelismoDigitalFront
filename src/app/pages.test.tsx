@@ -39,7 +39,7 @@ describe('not-found page', () => {
     render(<NotFound />)
 
     expect(screen.getByRole('heading', { level: 1, name: 'Página não encontrada' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Ver os artigos/ })).toHaveAttribute('href', '/?section=artigos')
+    expect(screen.getByRole('link', { name: /Ver os artigos/ })).toHaveAttribute('href', '/artigos')
     expect(screen.getByRole('link', { name: 'Ir para o início' })).toHaveAttribute('href', '/')
     expect(notFoundMetadata.robots).toEqual({ index: false, follow: true })
   })

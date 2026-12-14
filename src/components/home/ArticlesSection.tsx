@@ -1,6 +1,7 @@
 'use client'
 
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import Link from 'next/link'
 import { useState } from 'react'
 import { ArticleCard } from '@/components/home/ArticleCard'
 import { Section, SectionHeader } from '@/components/home/Section'
@@ -36,6 +37,13 @@ export function ArticlesSection({ articles = articlesIndex }: { articles?: Artic
           </li>
         ))}
       </ul>
+
+      <p className="mt-8">
+        <Link href="/artigos" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:text-brand hover:underline">
+          Ver todos os artigos
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </p>
 
       {totalPages > 1 && (
         <nav aria-label="Páginas de artigos" className="mt-10 flex justify-center">

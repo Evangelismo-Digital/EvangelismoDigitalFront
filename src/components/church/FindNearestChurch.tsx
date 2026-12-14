@@ -39,7 +39,16 @@ const MODE_ICONS: Record<TravelMode, ComponentType<{ className?: string }>> = { 
 
 const FIELD_ID = 'find-church'
 
-export function FindNearestChurch() {
+interface FindNearestChurchProps {
+  /** The section heading (h2); the church finder page uses its own h1 above it. */
+  title?: string
+  description?: string
+}
+
+export function FindNearestChurch({
+  title = 'Encontre uma igreja perto de você',
+  description = 'digite seu CEP para se conectar com nossa equipe de voluntários e com igrejas perto de você.',
+}: FindNearestChurchProps = {}) {
   const queryClient = useQueryClient()
   const cepHintId = `${FIELD_ID}-cep-hint`
   const cepErrorId = `${FIELD_ID}-cep-error`
@@ -200,8 +209,8 @@ export function FindNearestChurch() {
       <SectionHeader
         id="find-church-title"
         eyebrow="Comunidade"
-        title="Encontre uma igreja perto de você"
-        description="digite seu CEP para se conectar com nossa equipe de voluntários e com igrejas perto de você."
+        title={title}
+        description={description}
       />
 
       {/* After a search the results take the illustration's place: beside the form, or under it on small screens. */}

@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import HomePage, { metadata } from '@/app/page'
+import { BRAND_DESCRIPTION } from '@/content/brand'
 import { renderWithProviders } from '@/test/render'
 import { setUrl } from '@/test/nextNavigation'
 
@@ -9,28 +10,45 @@ vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).n
 beforeEach(() => setUrl('/'))
 
 describe('home page', () => {
-  it('has one h1 and every section the navigation links to, in order', () => {
-    const { container } = renderWithProviders(<HomePage />)
+  it('says in its h1 and first paragraph what the site is and who it is for', () => {
+    renderWithProviders(<HomePage />)
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Respostas honestas para as grandes perguntas da vida')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Respostas sobre Deus e a fé, e uma igreja perto de você')
+    // The same definition is reused (intro, FAQ): the first one comes right after the h1.
+    const intro = screen.getAllByText(BRAND_DESCRIPTION)[0]
+    expect(screen.getByRole('heading', { level: 1 }).compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('has every section, each a focusable scroll target with its h2, ending with the FAQ', () => {
+    const { container } = renderWithProviders(<HomePage />)
+
     const ids = [...container.querySelectorAll('section[id]')].map((section) => section.id)
-    expect(ids).toEqual(['artigos', 'recursos', 'quem-somos', 'contato', 'encontre-uma-igreja'])
+    expect(ids).toEqual(['artigos', 'recursos', 'quem-somos', 'contato', 'encontre-uma-igreja', 'perguntas-frequentes'])
     for (const id of ids) {
       const section = container.querySelector(`#${id}`)!
       expect(section).toHaveAttribute('tabindex', '-1')
-      expect(within(section as HTMLElement).getByRole('heading', { level: 2 })).toBeInTheDocument()
+      expect(within(section as HTMLElement).getAllByRole('heading', { level: 2 })[0]).toBeInTheDocument()
     }
   })
 
-  it('links every article card to its article and the hero to the two main journeys', () => {
+  it('leads to the two main journeys: the articles and the church finder pages', () => {
+    const { container } = renderWithProviders(<HomePage />)
+
+    expect(screen.getByRole('link', { name: /Ler os artigos/ })).toHaveAttribute('href', '/artigos')
+    expect(within(container.querySelector('#artigos') as HTMLElement).getByRole('link', { name: /Ver todos os artigos/ })).toHaveAttribute('href', '/artigos')
+    const finder = container.querySelector('#encontre-uma-igreja') as HTMLElement
+    expect(within(finder).getByRole('link', { name: /Buscar igrejas pelo CEP/ })).toHaveAttribute('href', '/encontre-uma-igreja')
+    // The search itself lives on its own page now.
+    expect(within(finder).queryByLabelText('CEP')).not.toBeInTheDocument()
+  })
+
+  it('links every article card to its article, under the article’s own title', () => {
     renderWithProviders(<HomePage />)
 
     expect(screen.getByRole('link', { name: 'Deus existe?' })).toHaveAttribute('href', '/artigo/deus-existe')
-    expect(screen.getByRole('link', { name: 'Todos os Caminhos levam a Deus?' })).toHaveAttribute('href', '/artigo/todos-os-caminhos-levam-a-deus')
-    expect(screen.getByRole('link', { name: 'Se Deus é bom, por que existe o mal?' })).toHaveAttribute('href', '/artigo/se-deus-e-bom-por-que-existe-o-mal')
-    expect(screen.getByRole('link', { name: /Ler os artigos/ })).toHaveAttribute('href', '/?section=artigos')
-    expect(screen.getAllByRole('link', { name: /Encontre uma igreja/ })[0]).toHaveAttribute('href', '/?section=encontre-uma-igreja')
+    expect(screen.getByRole('link', { name: 'Todos os caminhos levam a Deus?' })).toHaveAttribute('href', '/artigo/todos-os-caminhos-levam-a-deus')
+    expect(screen.getByRole('link', { name: 'Se Deus é bom, por que o mal existe?' })).toHaveAttribute('href', '/artigo/se-deus-e-bom-por-que-existe-o-mal')
   })
 
   it('opens the external resources in a new tab and says so', () => {
@@ -43,12 +61,24 @@ describe('home page', () => {
     expect(resource).toHaveTextContent('(abre em uma nova aba)')
   })
 
-  it('renders the WebPage JSON-LD and the recorded metadata', () => {
+  it('answers the common questions about the project and publishes the site, its organization and the FAQ', () => {
     const { container } = renderWithProviders(<HomePage />)
 
-    const jsonLd = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!)
-    expect(jsonLd).toMatchObject({ '@type': 'WebPage', headline: 'Razão & Fé | Evangelismo Digital', url: 'https://www.findhope.digital/' })
-    expect(metadata.title).toEqual({ absolute: 'Razão & Fé | Evangelismo Digital' })
+    const faq = within(container.querySelector('#perguntas-frequentes') as HTMLElement)
+    const questions = faq.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)
+    expect(questions).toContain('O que é o Evangelismo Digital?')
+    expect(questions).toContain('Quem escreve os artigos?')
+
+    const scripts = container.querySelectorAll('script[type="application/ld+json"]')
+    expect(scripts).toHaveLength(1)
+    const graph = JSON.parse(scripts[0].textContent!)['@graph'] as Array<Record<string, unknown>>
+    expect(graph.map((node) => node['@type'])).toEqual(['Organization', 'WebSite', ['WebPage', 'FAQPage']])
+    expect((graph[2].mainEntity as Array<{ name: string }>).map((question) => question.name)).toEqual(questions)
+  })
+
+  it('has a title and description that say what the site offers', () => {
+    expect(metadata.title).toEqual({ absolute: 'Respostas sobre fé e uma igreja perto de você | Evangelismo Digital' })
+    expect(metadata.description).toMatch(/^Artigos que respondem/)
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/')
   })
 })

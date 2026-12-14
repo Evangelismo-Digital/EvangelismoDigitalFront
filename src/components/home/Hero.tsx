@@ -1,7 +1,8 @@
 import { ArrowRight, MapPin } from 'lucide-react'
 import Image from 'next/image'
-import { SectionLink } from '@/components/home/SectionLink'
+import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
+import { BRAND_DESCRIPTION } from '@/content/brand'
 import { cn } from '@/lib/utils'
 
 export function Hero() {
@@ -11,21 +12,20 @@ export function Hero() {
         <div>
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Razão & Fé</p>
           <h1 id="hero-title" className="mt-3 text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-            Respostas honestas para as grandes perguntas da vida
+            Respostas sobre Deus e a fé, e uma igreja perto de você
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Artigos curtos e acolhedores sobre Deus, a fé e o sentido da vida, e uma equipe pronta para conversar com você e ajudar a
-            encontrar uma igreja perto de casa.
+            {BRAND_DESCRIPTION}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <SectionLink section="artigos" className={cn(buttonVariants({ size: 'lg' }))}>
+            <Link href="/artigos" className={cn(buttonVariants({ size: 'lg' }))}>
               Ler os artigos
               <ArrowRight aria-hidden="true" />
-            </SectionLink>
-            <SectionLink section="encontre-uma-igreja" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}>
+            </Link>
+            <Link href="/encontre-uma-igreja" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}>
               <MapPin aria-hidden="true" />
               Encontre uma igreja
-            </SectionLink>
+            </Link>
           </div>
         </div>
         <div className="relative">

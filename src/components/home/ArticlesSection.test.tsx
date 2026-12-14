@@ -19,7 +19,7 @@ describe('ArticlesSection', () => {
     render(<ArticlesSection />)
 
     expect(screen.getByRole('heading', { level: 2, name: 'Artigos' })).toBeInTheDocument()
-    expect(titles()).toEqual(['Deus existe?', 'Todos os Caminhos levam a Deus?', 'Se Deus é bom, por que existe o mal?'])
+    expect(titles()).toEqual(['Deus existe?', 'Todos os caminhos levam a Deus?', 'Se Deus é bom, por que o mal existe?'])
     expect(screen.queryByRole('navigation', { name: 'Páginas de artigos' })).not.toBeInTheDocument()
   })
 

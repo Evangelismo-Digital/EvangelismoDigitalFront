@@ -22,16 +22,18 @@ describe('robots.txt', () => {
 })
 
 describe('sitemap.xml', () => {
-  it('lists the home page, the privacy page and every article with its frontmatter date', () => {
+  it('lists every public page: home, articles (listing dated by its newest article), church finder, privacy and each article', () => {
     const entries = sitemap()
     const today = new Date().toISOString().split('T')[0]
 
     expect(entries).toEqual([
       { url: 'https://www.findhope.digital', lastModified: today, changeFrequency: 'weekly', priority: 1 },
+      { url: 'https://www.findhope.digital/artigos', lastModified: '2026-12-13', changeFrequency: 'weekly', priority: 0.9 },
+      { url: 'https://www.findhope.digital/encontre-uma-igreja', lastModified: today, changeFrequency: 'monthly', priority: 0.9 },
       { url: 'https://www.findhope.digital/privacidade', lastModified: today, changeFrequency: 'yearly', priority: 0.3 },
-      { url: 'https://www.findhope.digital/artigo/deus-existe', lastModified: '2025-12-06', changeFrequency: 'monthly', priority: 0.8 },
-      { url: 'https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus', lastModified: '2025-12-06', changeFrequency: 'monthly', priority: 0.8 },
-      { url: 'https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal', lastModified: '2025-12-06', changeFrequency: 'monthly', priority: 0.8 },
+      { url: 'https://www.findhope.digital/artigo/deus-existe', lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 0.8 },
+      { url: 'https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus', lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 0.8 },
+      { url: 'https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal', lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 0.8 },
     ])
   })
 })

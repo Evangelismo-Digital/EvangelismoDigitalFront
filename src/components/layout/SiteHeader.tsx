@@ -10,14 +10,14 @@ import { ReadAloud } from '@/components/a11y/ReadAloud'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { scrollToSection } from '@/lib/scrollToSection'
-import { NAV_SECTIONS, activeSection, sectionHref, type SectionId } from '@/lib/navigation'
+import { NAV_ITEMS, activeNavItem, isSectionId, type NavItemId, type SectionId } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 
 /** Header with the current section read from the URL (needs a Suspense boundary: see SiteHeaderFallback). */
 export function SiteHeader() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  return <SiteHeaderView pathname={pathname} current={activeSection(pathname, searchParams.get('section'))} />
+  return <SiteHeaderView pathname={pathname} current={activeNavItem(pathname, searchParams.get('section'))} />
 }
 
 /** The same header, with no section marked, for the static HTML before the URL's query is known. */
@@ -27,7 +27,7 @@ export function SiteHeaderFallback() {
 
 interface SiteHeaderViewProps {
   pathname: string | null
-  current: SectionId | null
+  current: NavItemId | null
 }
 
 function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
@@ -36,13 +36,14 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
   const pendingSection = useRef<SectionId | null>(null)
 
   // Following a link to a section of the page already open scrolls to it even when the URL does not change.
-  const onSectionClick = (id: SectionId) => {
+  const onItemClick = (id: NavItemId) => {
+    const section = isSectionId(id) ? id : null
     if (menuOpen) {
-      pendingSection.current = id
+      pendingSection.current = section
       setMenuOpen(false)
       return
     }
-    if (pathname === '/') scrollToSection(id)
+    if (section && pathname === '/') scrollToSection(section)
   }
 
   const onMenuCloseAutoFocus = (event: Event) => {
@@ -55,15 +56,16 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
   }
 
   const links = (variant: 'bar' | 'sheet') =>
-    NAV_SECTIONS.map(({ id, label }) => {
+    NAV_ITEMS.map(({ id, label, href }) => {
       const isCurrent = current === id
       return (
         <li key={id}>
           <Link
-            href={sectionHref(id)}
-            scroll={false}
+            href={href}
+            // Sections scroll themselves (SectionScroller); pages open at the top as usual.
+            scroll={isSectionId(id) ? false : undefined}
             aria-current={isCurrent ? 'page' : undefined}
-            onClick={() => onSectionClick(id)}
+            onClick={() => onItemClick(id)}
             className={cn(
               'relative inline-flex items-center rounded-md font-medium text-muted-foreground transition-colors hover:text-primary',
               variant === 'bar'
@@ -80,17 +82,12 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <div className="mx-auto flex h-full max-w-6xl items-center gap-2 px-4 sm:px-6">
-        <Link
-          href={sectionHref('artigos')}
-          scroll={false}
-          onClick={() => onSectionClick('artigos')}
-          className="mr-auto flex min-h-11 items-center gap-2.5 rounded-md lg:mr-0"
-        >
+        <Link href="/" aria-label="Evangelismo Digital, página inicial" className="mr-auto flex min-h-11 items-center gap-2.5 rounded-md lg:mr-0">
           <Image src="/logo.png" alt="" width={32} height={28} priority className="h-7 w-auto" />
           <span className="text-base font-bold tracking-tight whitespace-nowrap text-primary max-[359px]:sr-only">Evangelismo Digital</span>
         </Link>
 
-        <nav aria-label="Seções da página inicial" className="mx-auto hidden lg:block">
+        <nav aria-label="Navegação principal" className="mx-auto hidden lg:block">
           <ul className="flex items-center gap-1">{links('bar')}</ul>
         </nav>
 
@@ -106,9 +103,9 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
             <SheetContent side="right" className="w-[min(20rem,85vw)]" onCloseAutoFocus={onMenuCloseAutoFocus}>
               <SheetHeader>
                 <SheetTitle>Menu</SheetTitle>
-                <SheetDescription className="sr-only">Seções da página inicial</SheetDescription>
+                <SheetDescription className="sr-only">Navegação principal</SheetDescription>
               </SheetHeader>
-              <nav aria-label="Seções da página inicial" className="px-2">
+              <nav aria-label="Navegação principal" className="px-2">
                 <ul className="flex flex-col gap-1">{links('sheet')}</ul>
               </nav>
             </SheetContent>
