@@ -47,7 +47,7 @@ export default function ArticlesPage() {
         </header>
 
         <ul aria-label="Todos os artigos" className="mt-10 space-y-6">
-          {articles.map(({ card, article }) => {
+          {articles.map(({ card, article }, index) => {
             const { title, summary, description, author, dateModified, datePublished } = article.frontmatter
             const updated = dateModified ?? datePublished
             const href = `/artigo/${article.slug}`
@@ -60,6 +60,8 @@ export default function ArticlesPage() {
                     width={448}
                     height={336}
                     sizes="(min-width: 640px) 224px, 100vw"
+                    // The first card's image is this page's largest paint on phones.
+                    {...(index === 0 ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {})}
                     className="aspect-[16/10] h-full w-full object-cover sm:aspect-auto"
                   />
                   <div className="flex flex-col p-5 sm:p-6">

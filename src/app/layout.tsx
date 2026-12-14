@@ -6,6 +6,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader, SiteHeaderFallback } from '@/components/layout/SiteHeader'
 import { MAIN_CONTENT_ID, SkipLink } from '@/components/layout/SkipLink'
 import { A11Y_BOOT_SCRIPT } from '@/lib/a11y/preferences'
+import { FEED_LINK } from '@/lib/seo'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 import { Providers } from './providers'
 import './globals.css'
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     "Somos um projeto de evangelismo digital que busca responder, com respeito e clareza, perguntas sobre fé e questões existenciais. Nosso objetivo é apresentar a mensagem de Jesus de forma acolhedora e convidativa, ajudando pessoas a encontrarem esperança e sentido n'Ele.",
   authors: [{ name: SITE_NAME }],
   icons: { icon: '/FaithTech%20Logo%20Image%20Cross%20-%20Orange.webp' },
-  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Evangelismo Digital: artigos' }] } },
+  alternates: { types: FEED_LINK },
 }
 
 export const viewport: Viewport = {

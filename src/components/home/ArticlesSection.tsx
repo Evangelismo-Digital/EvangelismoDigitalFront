@@ -29,10 +29,10 @@ export function ArticlesSection({ articles = articlesIndex }: { articles?: Artic
       />
 
       <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {visible.map((article, index) => (
+        {visible.map((article) => (
           <li key={article.id} className="flex">
             <div className="flex w-full">
-              <ArticleCard article={article} priority={page === 1 && index === 0} />
+              <ArticleCard article={article} />
             </div>
           </li>
         ))}

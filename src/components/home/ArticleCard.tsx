@@ -4,7 +4,7 @@ import Link from 'next/link'
 import type { ArticleSummary } from '@/content/articlesIndex'
 
 /** A whole-card link to an article: image, question and teaser. */
-export function ArticleCard({ article, priority = false }: { article: ArticleSummary; priority?: boolean }) {
+export function ArticleCard({ article }: { article: ArticleSummary }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-shadow focus-within:shadow-raised hover:shadow-raised">
       <div className="aspect-[16/10] overflow-hidden bg-muted">
@@ -13,8 +13,7 @@ export function ArticleCard({ article, priority = false }: { article: ArticleSum
           alt=""
           width={640}
           height={400}
-          priority={priority}
-          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </div>

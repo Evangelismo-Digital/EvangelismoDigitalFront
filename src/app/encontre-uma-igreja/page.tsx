@@ -31,7 +31,7 @@ export default function FindChurchPage() {
       <JsonLd
         data={pageGraph({ path: SEO.path, name: SEO.title, description: SEO.description, breadcrumb: 'Encontre uma igreja', faq: CHURCH_FINDER_FAQ })}
       />
-      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
+      <div className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-14">
         <Breadcrumbs
           trail={[
             { name: 'Início', path: '/' },
@@ -48,7 +48,7 @@ export default function FindChurchPage() {
         </header>
       </div>
 
-      <FindNearestChurch title="Buscar igrejas pelo CEP" description="Leva menos de um minuto: CEP, e-mail e, se quiser, telefone." />
+      <FindNearestChurch eyebrow={null} title="Buscar igrejas pelo CEP" description="Leva menos de um minuto: CEP, e-mail e, se quiser, telefone." />
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <section aria-labelledby="how-it-works-title">

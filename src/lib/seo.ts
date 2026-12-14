@@ -17,6 +17,9 @@ export interface PageSeo {
 
 const fullTitle = (title: string) => `${title} | ${SITE_NAME}`
 
+/** The articles feed, linked from every page (repeated here: a page's `alternates` replaces the layout's). */
+export const FEED_LINK = { 'application/rss+xml': [{ url: '/feed.xml', title: `${SITE_NAME}: artigos` }] }
+
 /** Title, description, canonical, Open Graph and Twitter tags for a page (the same set the SPA wrote). */
 const toIso = (date?: string) => (date ? new Date(`${date}T00:00:00Z`).toISOString() : undefined)
 
@@ -40,7 +43,7 @@ export function buildMetadata({
     description,
     authors: [{ name: author }],
     robots: { index: true, follow: true },
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: FEED_LINK },
     openGraph: {
       type: ogType,
       title: titleText,

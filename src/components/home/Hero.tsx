@@ -34,7 +34,8 @@ export function Hero() {
             alt="Pessoa lendo a Bíblia"
             width={902}
             height={600}
-            priority
+            preload
+            fetchPriority="high"
             sizes="(min-width: 1024px) 480px, 100vw"
             className="aspect-[16/9] w-full rounded-2xl object-cover shadow-raised lg:aspect-[3/2]"
           />

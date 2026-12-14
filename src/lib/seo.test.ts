@@ -30,7 +30,10 @@ describe('buildMetadata', () => {
       description: 'Argumentos.',
       authors: [{ name: 'Equipe' }],
       robots: { index: true, follow: true },
-      alternates: { canonical: 'https://www.findhope.digital/artigo/deusExiste' },
+      alternates: {
+        canonical: 'https://www.findhope.digital/artigo/deusExiste',
+        types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Evangelismo Digital: artigos' }] },
+      },
       openGraph: {
         type: 'article',
         title: 'Deus existe? | Evangelismo Digital',

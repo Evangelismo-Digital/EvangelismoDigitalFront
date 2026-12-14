@@ -66,7 +66,6 @@ export function ArticleView({ article, outline }: ArticleViewProps) {
           alt={imgAlt ?? title}
           width={1200}
           height={800}
-          priority
           sizes="(min-width: 768px) 720px, 100vw"
           className="mt-8 aspect-[3/2] w-full rounded-2xl object-cover shadow-card"
         />

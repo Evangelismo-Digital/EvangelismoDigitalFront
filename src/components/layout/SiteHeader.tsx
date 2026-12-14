@@ -83,7 +83,7 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
     <header className="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <div className="mx-auto flex h-full max-w-6xl items-center gap-2 px-4 sm:px-6">
         <Link href="/" aria-label="Evangelismo Digital, página inicial" className="mr-auto flex min-h-11 items-center gap-2.5 rounded-md lg:mr-0">
-          <Image src="/logo.png" alt="" width={32} height={28} priority className="h-7 w-auto" />
+          <Image src="/logo.png" alt="" width={32} height={28} loading="eager" className="h-7 w-auto" />
           <span className="text-base font-bold tracking-tight whitespace-nowrap text-primary max-[359px]:sr-only">Evangelismo Digital</span>
         </Link>
 
