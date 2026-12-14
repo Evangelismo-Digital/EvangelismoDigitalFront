@@ -17,5 +17,15 @@ describe('/feed.xml with an article missing optional data', () => {
     expect(item.querySelector('description')?.textContent).toBe('A descrição.')
     expect(item.querySelector('pubDate')).toBeNull()
     expect(item.getElementsByTagName('dc:creator')).toHaveLength(0)
+    expect(xml).toContain(
+      [
+        '    <item>',
+        '      <title>Fé &amp; razão</title>',
+        '      <link>https://www.findhope.digital/artigo/sem-data</link>',
+        '      <guid isPermaLink="true">https://www.findhope.digital/artigo/sem-data</guid>',
+        '      <description>A descrição.</description>',
+        '    </item>',
+      ].join('\n'),
+    )
   })
 })

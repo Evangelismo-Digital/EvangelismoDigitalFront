@@ -202,7 +202,7 @@ describe('ids and optional parts', () => {
   it('gives a page without a breadcrumb name no trail', () => {
     const graph = pageGraph({ path: '/x', name: 'X', description: 'd' })
 
-    expect(ofType(graph, 'BreadcrumbList')).toEqual([])
+    expect(nodes(graph).map((node) => node['@type'])).toEqual(['Organization', 'WebSite', 'WebPage'])
     expect(one(graph, 'WebPage')).not.toHaveProperty('breadcrumb')
   })
 
@@ -215,7 +215,7 @@ describe('ids and optional parts', () => {
   it('names no person for an article without an author', () => {
     const graph = articlePageGraph({ ...article, author: undefined })
 
-    expect(ofType(graph, 'Person')).toEqual([])
+    expect(nodes(graph).map((node) => node['@type'])).toEqual(['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Article'])
     expect(one(graph, 'Article')).not.toHaveProperty('author')
     expectReferencesResolve(graph)
   })

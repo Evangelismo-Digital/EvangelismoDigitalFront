@@ -1,12 +1,12 @@
 import type { MDXComponents } from 'mdx/types'
-import type { ReactNode } from 'react'
+import { isValidElement, type ReactNode } from 'react'
 import { slugify } from '@/lib/slugify'
 
 /** The text of a heading's children (strings, or `<strong>` and friends around strings). */
 function textOf(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node)
   if (Array.isArray(node)) return node.map(textOf).join('')
-  if (node && typeof node === 'object' && 'props' in node) return textOf((node.props as { children?: ReactNode }).children)
+  if (isValidElement(node)) return textOf((node.props as { children?: ReactNode }).children)
   return ''
 }
 
