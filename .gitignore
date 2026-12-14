@@ -38,3 +38,9 @@ reports
 .stryker-tmp
 test-results-real
 playwright-report-real
+
+# Next.js
+.next
+.next-e2e
+next-env.d.ts
+*.tsbuildinfo

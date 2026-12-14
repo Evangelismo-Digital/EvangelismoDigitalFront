@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test'
+import { expect, test } from './support/test';
 
 const expectNoHorizontalOverflow = async (page: Page) => {
   const { scrollWidth, clientWidth } = await page.evaluate(() => ({
@@ -12,7 +13,7 @@ test.describe('Contact Form Component & Section', () => {
   test('renders the enhanced contact form with proper layout, icons, and inputs', async ({ page }, testInfo) => {
     await page.goto('/');
 
-    const section = page.locator('#contatosRef');
+    const section = page.locator('#contato');
     await section.scrollIntoViewIfNeeded();
 
     await expect(section.getByRole('heading', { name: 'Gostaria de entrar em contato conosco?' })).toBeVisible();

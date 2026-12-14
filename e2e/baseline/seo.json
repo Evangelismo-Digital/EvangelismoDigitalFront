@@ -1,0 +1,233 @@
+{
+  "/": {
+    "title": "Razão & Fé | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/",
+    "meta": {
+      "description": "Somos um projeto de evangelismo digital que busca responder perguntas sobre ciência, fé e questões existenciais.  Explore mais artigos e conheça nossas redes sociais para continuar essa jornada conosco.",
+      "robots": "index, follow",
+      "author": "Evangelismo Digital",
+      "og:type": "website",
+      "og:title": "Razão & Fé | Evangelismo Digital",
+      "og:description": "Somos um projeto de evangelismo digital que busca responder perguntas sobre ciência, fé e questões existenciais.  Explore mais artigos e conheça nossas redes sociais para continuar essa jornada conosco.",
+      "og:image": "https://www.findhope.digital/seo-social-media-cover-img.webp",
+      "og:url": "https://www.findhope.digital/",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Razão & Fé | Evangelismo Digital",
+      "twitter:description": "Somos um projeto de evangelismo digital que busca responder perguntas sobre ciência, fé e questões existenciais.  Explore mais artigos e conheça nossas redes sociais para continuar essa jornada conosco.",
+      "twitter:image": "https://www.findhope.digital/seo-social-media-cover-img.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "headline": "Razão & Fé | Evangelismo Digital",
+      "description": "Somos um projeto de evangelismo digital que busca responder perguntas sobre ciência, fé e questões existenciais.  Explore mais artigos e conheça nossas redes sociais para continuar essa jornada conosco.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.findhope.digital/seo-social-media-cover-img.webp",
+        "caption": "Evangelismo Digital - Compartilhando a mensagem da esperança pela internet"
+      },
+      "url": "https://www.findhope.digital/",
+      "inLanguage": "pt-BR",
+      "author": {
+        "@type": "Organization",
+        "name": "Evangelismo Digital"
+      }
+    }
+  },
+  "/artigo/caminhos": {
+    "title": "Todos os Caminhos Levam a Deus? | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/artigo/caminhos",
+    "meta": {
+      "description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+      "robots": "index, follow",
+      "author": "Evangelismo Digital",
+      "og:type": "article",
+      "og:title": "Todos os Caminhos Levam a Deus? | Evangelismo Digital",
+      "og:description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+      "og:image": "https://www.findhope.digital/caminhos.webp",
+      "og:url": "https://www.findhope.digital/artigo/caminhos",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Todos os Caminhos Levam a Deus? | Evangelismo Digital",
+      "twitter:description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+      "twitter:image": "https://www.findhope.digital/caminhos.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Todos os Caminhos Levam a Deus? | Evangelismo Digital",
+      "description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.findhope.digital/caminhos.webp",
+        "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
+      },
+      "url": "https://www.findhope.digital/artigo/caminhos",
+      "inLanguage": "pt-BR",
+      "author": {
+        "@type": "Organization",
+        "name": "Evangelismo Digital"
+      },
+      "datePublished": "2025-11-01T00:00:00.000Z",
+      "dateModified": "2025-12-06T00:00:00.000Z",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Evangelismo Digital",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.findhope.digital/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.findhope.digital/artigo/caminhos"
+      }
+    }
+  },
+  "/artigo/deusExiste": {
+    "title": "Deus existe? | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/artigo/deusExiste",
+    "meta": {
+      "description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+      "robots": "index, follow",
+      "author": "Evangelismo Digital",
+      "og:type": "article",
+      "og:title": "Deus existe? | Evangelismo Digital",
+      "og:description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+      "og:image": "https://www.findhope.digital/deus-existe.webp",
+      "og:url": "https://www.findhope.digital/artigo/deusExiste",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Deus existe? | Evangelismo Digital",
+      "twitter:description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+      "twitter:image": "https://www.findhope.digital/deus-existe.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Deus existe? | Evangelismo Digital",
+      "description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.findhope.digital/deus-existe.webp",
+        "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
+      },
+      "url": "https://www.findhope.digital/artigo/deusExiste",
+      "inLanguage": "pt-BR",
+      "author": {
+        "@type": "Organization",
+        "name": "Evangelismo Digital"
+      },
+      "datePublished": "2025-11-01T00:00:00.000Z",
+      "dateModified": "2025-12-06T00:00:00.000Z",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Evangelismo Digital",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.findhope.digital/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.findhope.digital/artigo/deusExiste"
+      }
+    }
+  },
+  "/artigo/oMal": {
+    "title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/artigo/oMal",
+    "meta": {
+      "description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+      "robots": "index, follow",
+      "author": "Evangelismo Digital",
+      "og:type": "article",
+      "og:title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+      "og:description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+      "og:image": "https://www.findhope.digital/o-mal.webp",
+      "og:url": "https://www.findhope.digital/artigo/oMal",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+      "twitter:description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+      "twitter:image": "https://www.findhope.digital/o-mal.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+      "description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.findhope.digital/o-mal.webp",
+        "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
+      },
+      "url": "https://www.findhope.digital/artigo/oMal",
+      "inLanguage": "pt-BR",
+      "author": {
+        "@type": "Organization",
+        "name": "Evangelismo Digital"
+      },
+      "datePublished": "2025-11-01T00:00:00.000Z",
+      "dateModified": "2025-12-06T00:00:00.000Z",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Evangelismo Digital",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.findhope.digital/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.findhope.digital/artigo/oMal"
+      }
+    }
+  },
+  "/privacidade": {
+    "title": "Política de privacidade | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/privacidade",
+    "meta": {
+      "description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+      "robots": "index, follow",
+      "author": "Evangelismo Digital",
+      "og:type": "website",
+      "og:title": "Política de privacidade | Evangelismo Digital",
+      "og:description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+      "og:image": "https://www.findhope.digital/default-article-image.webp",
+      "og:url": "https://www.findhope.digital/privacidade",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Política de privacidade | Evangelismo Digital",
+      "twitter:description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+      "twitter:image": "https://www.findhope.digital/default-article-image.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "headline": "Política de privacidade | Evangelismo Digital",
+      "description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.findhope.digital/default-article-image.webp"
+      },
+      "url": "https://www.findhope.digital/privacidade",
+      "inLanguage": "pt-BR",
+      "author": {
+        "@type": "Organization",
+        "name": "Evangelismo Digital"
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# One run per branch: a new push cancels the one in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: the jobs only read the repository.
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  quality:
+    name: Typecheck, lint, unit + integration (coverage), build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies (lockfile)
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Unit and integration tests, with the coverage gate
+        run: npx vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=test-results/vitest-junit.xml
+
+      - name: Production build
+        run: npm run build
+        env:
+          CONFIG_API_URL: https://api.example.invalid
+          CONFIG_WEB3FORMS_ACCESS_KEY: ci-placeholder
+
+      - name: Keep coverage and unit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-and-unit-report
+          path: |
+            coverage/
+            test-results/vitest-junit.xml
+          retention-days: 14
+
+  e2e:
+    name: E2E ${{ matrix.suite }}
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # The image the visual baselines were generated in: same browsers, fonts and rendering.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Functional journeys, accessibility (axe + keyboard) and characterization on every engine.
+          - suite: functional
+            projects: --project=desktop --project=tablet --project=mobile --project=firefox-desktop --project=webkit-desktop --project=webkit-mobile
+          # Screen sweep and visual regression: 9 viewports per engine.
+          - suite: screens-chromium
+            projects: --project='screen-chromium-*'
+          - suite: screens-firefox
+            projects: --project='screen-firefox-*'
+          - suite: screens-webkit
+            projects: --project='screen-webkit-*'
+    env:
+      HOME: /tmp
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies (lockfile)
+        run: npm ci
+
+      - name: Build for E2E (fake backend URLs, mocked in the specs)
+        run: npm run build
+        env:
+          NEXT_DIST_DIR: .next-e2e
+          CONFIG_API_URL: http://api.e2e.test
+          CONFIG_WEB3FORMS_ACCESS_KEY: e2e-web3forms-key
+
+      - name: Playwright (${{ matrix.suite }})
+        run: npx playwright test ${{ matrix.projects }}
+        env:
+          CI: 'true'
+          E2E_SKIP_BUILD: '1'
+
+      - name: Keep the report, traces, screenshots and visual diffs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ matrix.suite }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

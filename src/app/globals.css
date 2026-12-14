@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin '@tailwindcss/typography';
+
+/*
+ * Design tokens, ported from ~/MissionAppFrontend's identity (navy + orange, DM Sans, 10px radius)
+ * into shadcn/ui's variable names. Every text pair is WCAG AA; ratios are against the surface it sits on:
+ *   foreground #081C3A on background 16.1:1 · muted-foreground #475569 on card 7.6:1
+ *   primary #0D2B5C with white 13.8:1 · brand #C2410C on card 5.2:1 · input border #64748B 4.8:1 (≥ 3:1, 1.4.11)
+ */
+:root {
+  --radius: 0.625rem;
+
+  --background: #f7f9fc;
+  --foreground: #081c3a;
+  --card: #ffffff;
+  --card-foreground: #081c3a;
+  --popover: #ffffff;
+  --popover-foreground: #081c3a;
+
+  --primary: #0d2b5c;
+  --primary-hover: #1a3d6e;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf1fa;
+  --secondary-foreground: #0d2b5c;
+  --muted: #eaf1fa;
+  --muted-foreground: #475569;
+  --accent: #eaf1fa;
+  --accent-foreground: #0d2b5c;
+
+  /* Brand orange (FaithTech): highlights, eyebrows, the active navigation mark. */
+  --brand: #c2410c;
+  --brand-soft: #fff7ed;
+  --brand-strong: #9a3412;
+
+  --destructive: #b91c1c;
+  --destructive-soft: #fef2f2;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+
+  --border: #cbd5e1;
+  --input: #64748b;
+  --ring: #2563eb;
+
+  --navy-deep: #081c3a;
+  --on-navy: #e2e8f0;
+  --on-navy-muted: #a5b4cc;
+
+  --shadow-card: 0 1px 2px rgb(13 43 92 / 0.06), 0 4px 16px rgb(13 43 92 / 0.06);
+  --shadow-raised: 0 2px 6px rgb(13 43 92 / 0.08), 0 12px 32px rgb(13 43 92 / 0.12);
+
+  --font-active: var(--font-dm-sans);
+  --header-height: 4rem;
+}
+
+/* Accessibility preferences (src/lib/a11y/preferences.ts), applied to <html> before first paint. */
+html[data-a11y-font-scale='115'] {
+  font-size: 115%;
+}
+html[data-a11y-font-scale='130'] {
+  font-size: 130%;
+}
+html[data-a11y-readable-font='true'] {
+  --font-active: var(--font-readable), var(--font-dm-sans);
+}
+html[data-a11y-contrast='high'] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card-foreground: #000000;
+  --muted: #f1f5f9;
+  --muted-foreground: #1e293b;
+  --primary: #061a3a;
+  --primary-hover: #000000;
+  --secondary-foreground: #061a3a;
+  --accent-foreground: #061a3a;
+  --brand: #9a3412;
+  --brand-strong: #7c2d12;
+  --border: #334155;
+  --input: #0f172a;
+  --ring: #1d4ed8;
+  --on-navy: #ffffff;
+  --on-navy-muted: #e2e8f0;
+}
+html[data-a11y-contrast='high'] a:not([data-slot='button']) {
+  text-decoration-line: underline;
+}
+html[data-a11y-reduce-motion='true'] *,
+html[data-a11y-reduce-motion='true'] *::before,
+html[data-a11y-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-active), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-strong: var(--brand-strong);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy-deep: var(--navy-deep);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* The block being read aloud ("Ouvir página"), so the reader can follow along. */
+[data-read-aloud-current] {
+  background-color: var(--brand-soft);
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: 4px;
+}

@@ -28,14 +28,14 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } }
   ],
   webServer: {
-    command: `npm run dev -- --port ${PORT} --strictPort`,
+    command: `npx next dev --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 120_000,
     env: {
       CONFIG_API_URL: REAL_API_URL,
       CONFIG_WEB3FORMS_ACCESS_KEY: 'e2e-real-web3forms-key',
-      // The dev server proxies /analytics to the same backend; the secret comes from .env (ANALYTICS_PROXY_SECRET).
+      // The /analytics route handler proxies to the same backend; the secret comes from .env (ANALYTICS_PROXY_SECRET).
       ANALYTICS_API_URL: REAL_API_URL
     }
   }

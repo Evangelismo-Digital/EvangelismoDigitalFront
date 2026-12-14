@@ -1,47 +1,23 @@
 ---
 name: e2e-chrome-testing
 description: >-
-  Playwright + Chromium end-to-end testing runbook for this Vite SPA. Use when writing,
-  running, or debugging E2E tests, user journeys across routes, mobile/tablet viewport
-  emulation, network mocking of the backend and Web3Forms, or prerender/hydration checks.
+  Playwright end-to-end testing runbook for this Next.js site. Use when writing, running or
+  debugging E2E tests, user journeys across routes, cross-browser (Chromium, Firefox, WebKit)
+  or touch-device projects, or network mocking of the backend, Web3Forms and analytics.
 ---
 
-# End-to-End Testing (Playwright + Chromium)
+# End-to-End Testing (Playwright)
 
-## Setup
+Full reference: `docs/testing.md`. Essentials:
 
-- Config: `playwright.config.ts`; specs in `e2e/*.spec.ts`; types via `tsconfig.test.json`.
-- Projects: `desktop` (1280x800), `tablet` (768x1024 touch), `mobile` (Pixel 7). All Chromium.
-- Every spec starts with a stored cookie refusal (`use.storageState` = `e2e/consentState.ts`), so the cookie banner stays closed; consent specs override it with `test.use({ storageState: noConsentState })` and set `window.__ANALYTICS_E2E__` via `addInitScript` to be tracked. Route analytics with a URL predicate on `pathname.startsWith('/analytics/')`: a `**/analytics/**` glob also swallows Vite's `/src/analytics/*` modules.
-- `webServer` starts its own `npm run dev` on port 5199 with fake `CONFIG_*` values (never reuses a running server, which may point at a real backend).
-- Artifacts: `test-results/` (screenshots, traces), `playwright-report/` (HTML). Both gitignored.
-- First time on WSL/Linux: `npx playwright install chromium` and `sudo npx playwright install-deps chromium`.
-
-## Routes under test
-
-- `/` — home (Artigos, Quem somos, Contato, FindNearestChurch). Nav links use `/?section=artigos|quem-somos|contato` and scroll to the section.
-- `/artigo/:slug` — MDX article (`deusExiste`, `caminhos`, `oMal`); unknown slug shows "Página não encontrada".
-
-## Pattern
-
-```ts
-import { expect, test } from '@playwright/test'
-
-test('contact form submits', async ({ page }) => {
-  await page.route('**/forms/submit-form', route => route.fulfill({ status: 200, json: {} }))
-  await page.route('https://api.web3forms.com/**', route => route.fulfill({ status: 200, json: { success: true } }))
-  await page.goto('/?section=contato')
-  // fill by label, submit by role, assert on the success modal text
-})
-```
-
-- Always mock `POST /forms/submit-form`, `POST /churches/find-nearest` and Web3Forms — never hit real services.
-- Mobile nav is a Bootstrap collapse: click the toggler (`aria-label="Toggle navigation"`) before clicking nav links.
-- To check prerender/hydration, run against the production build: `npm run build && npx playwright test --config` with `webServer.command` set to `npm run preview` (port 4173).
+- `npm run test:e2e` builds the production app into `.next-e2e` (fake `CONFIG_*`) and serves it with `next start` on 5199; nothing else may hold that port. `E2E_SKIP_BUILD=1` reuses the last build.
+- Functional projects: `desktop`, `tablet`, `mobile` (Chromium), `firefox-desktop`, `webkit-desktop`, `webkit-mobile`. Firefox/WebKit need host libraries: run them with `scripts/playwright-docker.sh --project=...`.
+- Mock every outside call: `mockNetwork(page)` (`e2e/support/network.ts`) answers the backend (`http://api.e2e.test`), Web3Forms, `/analytics/*` and Google Maps. Specs start with a stored cookie refusal (`e2e/consentState.ts`); consent specs use `noConsentState` and set `window.__ANALYTICS_E2E__`.
+- Below 1024px the sections are in a side menu: click "Abrir menu de navegação", then the link inside the "Menu" dialog. Target the page header with `getByRole('banner')` (articles have their own `<header>`).
+- `openPage(page, path)` (`e2e/support/page.ts`) loads every image and the fonts first; use it before measuring layout.
+- Characterization of the pre-migration site (SEO head per route, links, crawler files): `e2e/characterization.spec.ts`; it must stay green.
 
 ## Commands
 
-- `npm run test:e2e` — all projects
-- `npx playwright test e2e/screens.spec.ts --project=mobile`
-- `npm run test:e2e:ui` / `npx playwright test --headed --debug`
-- `npx playwright show-report`
+- `npm run test:e2e` — every project; `npx playwright test e2e/<file> --project=desktop` for one.
+- `npm run test:e2e:ui` / `npx playwright test --headed --debug`; `npx playwright show-report`.
