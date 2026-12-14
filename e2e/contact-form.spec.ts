@@ -51,7 +51,7 @@ test.describe('Contact Form Component & Section', () => {
   });
 
   test('renders the contact form properly on the article page', async ({ page }, testInfo) => {
-    await page.goto('/artigo/deusExiste');
+    await page.goto('/artigo/deus-existe');
 
     const formSection = page.locator('section[aria-labelledby="form-contato-article-heading"]');
     await formSection.scrollIntoViewIfNeeded();

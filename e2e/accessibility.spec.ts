@@ -48,7 +48,7 @@ test.describe('axe-core WCAG 2.2 AA @a11y', () => {
       await expectNoAxeViolations(page)
     } else {
       // From 1024px the sections are a bar in the header.
-      await expect(page.getByRole('navigation', { name: 'Seções da página inicial' })).toBeVisible()
+      await expect(page.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible()
       await expectNoAxeViolations(page, 'body > header')
     }
   })
@@ -56,14 +56,18 @@ test.describe('axe-core WCAG 2.2 AA @a11y', () => {
   test('the forms with validation errors have no violations', async ({ page }) => {
     await openPage(page, '/')
     await page.locator('#contato').getByRole('button', { name: 'Enviar' }).click()
+    // Name, surname and email (Next's route announcer is a role="alert" outside <main>).
+    await expect(page.locator('main').getByRole('alert')).toHaveCount(3)
+    await expectNoAxeViolations(page)
+
+    await openPage(page, '/encontre-uma-igreja')
     await page.locator('#encontre-uma-igreja').getByRole('button', { name: 'Buscar igrejas' }).click()
-    // 3 contact fields + CEP and email (Next's route announcer is a role="alert" outside <main>).
-    await expect(page.locator('main').getByRole('alert')).toHaveCount(5)
+    await expect(page.locator('main').getByRole('alert')).toHaveCount(2)
     await expectNoAxeViolations(page)
   })
 
   test('the church results, in high contrast, have no violations', async ({ page }) => {
-    await openPage(page, '/')
+    await openPage(page, '/encontre-uma-igreja')
     await page.evaluate(() => document.documentElement.setAttribute('data-a11y-contrast', 'high'))
     await searchChurches(page)
     await expectNoAxeViolations(page)
@@ -71,7 +75,7 @@ test.describe('axe-core WCAG 2.2 AA @a11y', () => {
 
   test('the church search error has no violations', async ({ page }) => {
     await page.route('http://api.e2e.test/**', (route) => route.fulfill(json({ message: 'x', code: 'NO_NEARBY_CHURCHES_FOUND' }, 404)))
-    await openPage(page, '/')
+    await openPage(page, '/encontre-uma-igreja')
     await page.locator('#encontre-uma-igreja').getByLabel('CEP').fill('24020085')
     await page.locator('#encontre-uma-igreja').getByLabel('Email').fill('maria@email.com')
     await page.getByRole('button', { name: 'Buscar igrejas' }).click()
@@ -108,7 +112,7 @@ async function sectionLink(page: Page, name: string) {
     await page.keyboard.press('Enter')
     await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible()
   }
-  return page.getByRole('navigation', { name: 'Seções da página inicial' }).getByRole('link', { name })
+  return page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name })
 }
 
 // Every project, touch devices included: tablets and phones are used with external keyboards too.
@@ -174,7 +178,7 @@ test.describe('keyboard and focus @a11y @keyboard', () => {
   })
 
   test('the travel mode is a radio group operated with the arrow keys', async ({ page }) => {
-    await openPage(page, '/')
+    await openPage(page, '/encontre-uma-igreja')
     const walking = page.getByRole('radio', { name: 'A pé' })
     await walking.focus()
 
@@ -207,7 +211,7 @@ test.describe('keyboard and focus @a11y @keyboard', () => {
 
 test.describe('layout robustness @a11y', () => {
   test('controls are at least 24×24 px (WCAG 2.5.8), and 44 px tall on touch screens', async ({ page, isMobile }) => {
-    await openPage(page, '/')
+    await openPage(page, '/encontre-uma-igreja')
     await searchChurches(page)
 
     const small = await page.evaluate((touch) => {
@@ -230,7 +234,7 @@ test.describe('layout robustness @a11y', () => {
   })
 
   test('nothing is cut off with the WCAG 1.4.12 text spacing', async ({ page }) => {
-    for (const path of ['/', '/artigo/caminhos', '/privacidade']) {
+    for (const path of ['/', '/artigo/todos-os-caminhos-levam-a-deus', '/privacidade']) {
       await openPage(page, path)
       await page.addStyleTag({
         content: '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }',
@@ -240,7 +244,7 @@ test.describe('layout robustness @a11y', () => {
   })
 
   test('the largest text size keeps every page within the screen', async ({ page }) => {
-    for (const path of ['/', '/artigo/oMal', '/privacidade']) {
+    for (const path of ['/', '/artigo/se-deus-e-bom-por-que-existe-o-mal', '/privacidade']) {
       await openPage(page, path)
       await page.evaluate(() => document.documentElement.setAttribute('data-a11y-font-scale', '130'))
       await expectNoHorizontalOverflow(page)

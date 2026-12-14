@@ -2,7 +2,7 @@ import { type Locator, type Page } from '@playwright/test'
 import { expect, test } from './support/test'
 
 const menuButton = (page: Page) => page.getByRole('button', { name: 'Abrir menu de navegação' })
-const sectionsNav = (page: Page) => page.getByRole('navigation', { name: 'Seções da página inicial' })
+const sectionsNav = (page: Page) => page.getByRole('navigation', { name: 'Navegação principal' })
 
 /** Below 1024px the sections are in a side menu: open it, as a person would. */
 const openMenu = async (page: Page) => {
@@ -44,23 +44,35 @@ test.describe('Navbar sections', () => {
     await expect(sectionsNav(page).getByRole('link', { name: 'Recursos' })).toHaveAttribute('aria-current', 'page')
   })
 
-  test('"Encontre uma igreja" scrolls to the church search, below the fixed menu', async ({ page }, testInfo) => {
+  test('"Encontre uma igreja" opens the church finder page and marks itself current', async ({ page }, testInfo) => {
     await page.goto('/')
     await openMenu(page)
 
     await sectionsNav(page).getByRole('link', { name: 'Encontre uma igreja' }).click()
 
-    await expect(page).toHaveURL(/\?section=encontre-uma-igreja$/)
+    await expect(page).toHaveURL(/\/encontre-uma-igreja$/)
     await expectMenuFolded(page)
-    await expectBelowNavbar(page, page.getByRole('heading', { level: 2, name: 'Encontre uma igreja perto de você' }))
+    await expectBelowNavbar(page, page.getByRole('heading', { level: 1, name: 'Encontre uma igreja perto de você' }))
     await openMenu(page)
     await expect(sectionsNav(page).getByRole('link', { name: 'Encontre uma igreja' })).toHaveAttribute('aria-current', 'page')
     await page.screenshot({ path: testInfo.outputPath('navbar-encontre-uma-igreja.png') })
   })
 
-  test('opening /?section=encontre-uma-igreja directly lands on the church search', async ({ page }) => {
+  test('"Artigos" opens the articles page', async ({ page }) => {
+    await page.goto('/artigo/deus-existe')
+    await openMenu(page)
+
+    await sectionsNav(page).getByRole('link', { name: 'Artigos' }).click()
+
+    await expect(page).toHaveURL(/\/artigos$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Artigos sobre fé, Deus e o sentido da vida' })).toBeVisible()
+  })
+
+  test('an old /?section=encontre-uma-igreja link still lands on the church search', async ({ page }) => {
     await page.goto('/?section=encontre-uma-igreja')
 
-    await expectBelowNavbar(page, page.getByRole('heading', { level: 2, name: 'Encontre uma igreja perto de você' }))
+    // Next.js carries the query over on redirects; the page's canonical URL has none.
+    expect(new URL(page.url()).pathname).toBe('/encontre-uma-igreja')
+    await expect(page.getByLabel('CEP', { exact: true })).toBeVisible()
   })
 })

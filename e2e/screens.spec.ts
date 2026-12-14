@@ -56,8 +56,8 @@ for (const { name, path } of PAGES) {
   })
 }
 
-test('home with church results: the list fits and is scrolled clear of the header', async ({ page }, testInfo) => {
-  await openPage(page, '/')
+test('church finder with results: the list fits and is scrolled clear of the header', async ({ page }, testInfo) => {
+  await openPage(page, '/encontre-uma-igreja')
 
   await searchChurches(page)
 
@@ -65,7 +65,7 @@ test('home with church results: the list fits and is scrolled clear of the heade
   expect(await layoutProblems(page)).toEqual([])
   const headerBottom = await page.getByRole('banner').evaluate((el) => el.getBoundingClientRect().bottom)
   await expect.poll(() => page.locator('[data-search-results]').evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(headerBottom - 1)
-  await testInfo.attach('home-church-results.png', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' })
+  await testInfo.attach('church-results.png', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' })
 })
 
 test('navigation: a bar on wide screens, a side menu on narrow ones', async ({ page }, testInfo) => {
@@ -80,7 +80,7 @@ test('navigation: a bar on wide screens, a side menu on narrow ones', async ({ p
     await expect(menu.getByRole('link')).toHaveCount(5)
     await testInfo.attach('menu.png', { body: await page.screenshot(), contentType: 'image/png' })
   } else {
-    await expect(page.getByRole('navigation', { name: 'Seções da página inicial' }).getByRole('link')).toHaveCount(5)
+    await expect(page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link')).toHaveCount(5)
   }
 })
 

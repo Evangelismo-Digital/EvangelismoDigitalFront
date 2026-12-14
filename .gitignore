@@ -45,3 +45,6 @@ playwright-report-real
 next-env.d.ts
 *.tsbuildinfo
 .next-lh
+
+# Stray Chrome temp dirs (Windows-style TEMP leaking into WSL)
+/C:*

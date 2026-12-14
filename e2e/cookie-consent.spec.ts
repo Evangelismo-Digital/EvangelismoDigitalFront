@@ -128,7 +128,7 @@ test.describe('Cookie consent', () => {
 
   test('reading an article: view, depth milestones and the time actually spent', async ({ page }) => {
     const analytics = await recordAnalytics(page)
-    await page.goto('/artigo/oMal')
+    await page.goto('/artigo/se-deus-e-bom-por-que-existe-o-mal')
     await banner(page).getByRole('button', { name: 'Aceitar' }).click()
     await expect(page.locator('[data-analytics-article]')).toBeVisible()
 
@@ -140,14 +140,14 @@ test.describe('Cookie consent', () => {
     await leavePage(page)
 
     await expect.poll(() => analytics.events().some((e) => e.eventType === 'page_exit')).toBe(true)
-    const article = { kind: 'article', slug: 'oMal' }
+    const article = { kind: 'article', slug: 'se-deus-e-bom-por-que-existe-o-mal' }
     const events = analytics.events()
-    expect(events.find((e) => e.eventType === 'page_view')).toMatchObject({ path: '/artigo/oMal', payload: article })
+    expect(events.find((e) => e.eventType === 'page_view')).toMatchObject({ path: '/artigo/se-deus-e-bom-por-que-existe-o-mal', payload: article })
     const milestones = events.filter((e) => e.eventType === 'scroll_depth').map((e) => e.scrollDepth)
     expect(milestones.slice(0, 2)).toEqual([25, 50])
     expect(new Set(milestones).size).toBe(milestones.length)
     const exit = events.find((e) => e.eventType === 'page_exit')!
-    expect(exit).toMatchObject({ path: '/artigo/oMal', payload: article })
+    expect(exit).toMatchObject({ path: '/artigo/se-deus-e-bom-por-que-existe-o-mal', payload: article })
     expect(exit.durationMs as number).toBeGreaterThan(1000)
     expect(exit.scrollDepth as number).toBeGreaterThanOrEqual(50)
   })

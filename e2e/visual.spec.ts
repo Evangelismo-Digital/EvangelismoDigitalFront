@@ -28,15 +28,25 @@ test.describe('visual regression @visual', () => {
   })
 
   test('article', async ({ page }) => {
-    await openPage(page, '/artigo/caminhos')
+    await openPage(page, '/artigo/todos-os-caminhos-levam-a-deus')
     await snap(page, 'artigo-caminhos')
   })
 
   test('articles above the fold', async ({ page }) => {
-    for (const slug of ['deusExiste', 'oMal']) {
+    for (const slug of ['deus-existe', 'se-deus-e-bom-por-que-existe-o-mal']) {
       await openPage(page, `/artigo/${slug}`)
       await snap(page, `artigo-${slug}-topo`, false)
     }
+  })
+
+  test('articles listing', async ({ page }) => {
+    await openPage(page, '/artigos')
+    await snap(page, 'artigos')
+  })
+
+  test('church finder', async ({ page }) => {
+    await openPage(page, '/encontre-uma-igreja')
+    await snap(page, 'encontre-uma-igreja')
   })
 
   test('privacy', async ({ page }) => {
@@ -50,7 +60,7 @@ test.describe('visual regression @visual', () => {
   })
 
   test('church search results', async ({ page }) => {
-    await openPage(page, '/')
+    await openPage(page, '/encontre-uma-igreja')
     await searchChurches(page)
     await page.locator('section#encontre-uma-igreja').scrollIntoViewIfNeeded()
     await expect(page.locator('section#encontre-uma-igreja')).toHaveScreenshot('igrejas-resultados.png', { stylePath: WITHOUT_FIXED_HEADER })

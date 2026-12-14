@@ -50,7 +50,7 @@ test.describe('Cookie consent — real backend', () => {
 
   test('events are accepted (204) and slide the session cookie', async ({ page }) => {
     const statuses = await prepare(page)
-    await page.goto('/artigo/oMal')
+    await page.goto('/artigo/se-deus-e-bom-por-que-existe-o-mal')
     await banner(page).getByRole('button', { name: 'Aceitar' }).click()
     await expect.poll(() => statuses).toContainEqual(['/analytics/session', 204])
     await page.mouse.wheel(0, 2000)
