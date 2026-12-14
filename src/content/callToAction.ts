@@ -8,7 +8,7 @@ interface CallToActionConfig {
 }
 
 export const callToActionContent: CallToActionConfig = {
-    caminhos: {
+    'todos-os-caminhos-levam-a-deus': {
         title: "Chega de andar perdido!",
         content: `
         O mundo oferece dezenas de luzes falsas que te levam para a confusão e o desastre. Mas hoje, o Farol verdadeiro está brilhando para você! 
@@ -22,7 +22,7 @@ export const callToActionContent: CallToActionConfig = {
         Ao fazer isso, você não estará mais à deriva. Você encontrou o caminho para Deus.
         `
     },
-    deusExiste: {
+    'deus-existe': {
         title: "Sua vida pode mudar hoje!",
         content: `
             Meu amigo, minha amiga, esses argumentos não são apenas para a mente, mas para o coração. 
@@ -40,7 +40,7 @@ export const callToActionContent: CallToActionConfig = {
             Se você fez essa oração, sua vida nunca mais será a mesma! Você nasceu de novo!
         `
     },
-    oMal: {
+    'se-deus-e-bom-por-que-existe-o-mal': {
         title: "Escolha a vida, escolha Jesus!",
         content: `
             Essa mensagem que tocou seu coração é o Espírito Santo te chamando para perto. 

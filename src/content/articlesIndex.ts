@@ -8,19 +8,19 @@ export interface ArticleSummary {
 
 export const articlesIndex: ArticleSummary[] = [
   {
-    id: 'deusExiste',
+    id: 'deus-existe',
     title: 'Deus existe?',
     imgpath: 'deus-existe.webp',
     pre: 'A razão pode nos levar a Deus?',
   },
   {
-    id: 'caminhos',
+    id: 'todos-os-caminhos-levam-a-deus',
     title: 'Todos os Caminhos levam a Deus?',
     imgpath: 'caminhos.webp',
     pre: 'Nem todos os caminhos levam aonde você pensa...',
   },
   {
-    id: 'oMal',
+    id: 'se-deus-e-bom-por-que-existe-o-mal',
     title: 'Se Deus é bom, por que existe o mal?',
     imgpath: 'o-mal.webp',
     pre: 'Uma resposta para a dor e o sofrimento no mundo',

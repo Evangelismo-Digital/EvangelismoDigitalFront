@@ -26,9 +26,9 @@ describe('home page', () => {
   it('links every article card to its article and the hero to the two main journeys', () => {
     renderWithProviders(<HomePage />)
 
-    expect(screen.getByRole('link', { name: 'Deus existe?' })).toHaveAttribute('href', '/artigo/deusExiste')
-    expect(screen.getByRole('link', { name: 'Todos os Caminhos levam a Deus?' })).toHaveAttribute('href', '/artigo/caminhos')
-    expect(screen.getByRole('link', { name: 'Se Deus é bom, por que existe o mal?' })).toHaveAttribute('href', '/artigo/oMal')
+    expect(screen.getByRole('link', { name: 'Deus existe?' })).toHaveAttribute('href', '/artigo/deus-existe')
+    expect(screen.getByRole('link', { name: 'Todos os Caminhos levam a Deus?' })).toHaveAttribute('href', '/artigo/todos-os-caminhos-levam-a-deus')
+    expect(screen.getByRole('link', { name: 'Se Deus é bom, por que existe o mal?' })).toHaveAttribute('href', '/artigo/se-deus-e-bom-por-que-existe-o-mal')
     expect(screen.getByRole('link', { name: /Ler os artigos/ })).toHaveAttribute('href', '/?section=artigos')
     expect(screen.getAllByRole('link', { name: /Encontre uma igreja/ })[0]).toHaveAttribute('href', '/?section=encontre-uma-igreja')
   })

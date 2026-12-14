@@ -7,7 +7,7 @@ const Content = () => null
 
 describe('the article registry', () => {
   it('holds every published article, its slug matching the file name', () => {
-    expect(articleSlugs().sort()).toEqual(['caminhos', 'deusExiste', 'oMal'])
+    expect(articleSlugs().sort()).toEqual(['deus-existe', 'se-deus-e-bom-por-que-existe-o-mal', 'todos-os-caminhos-levam-a-deus'])
     for (const slug of articleSlugs()) {
       const article = getArticle(slug)!
       expect(article.frontmatter.slug).toBe(slug)

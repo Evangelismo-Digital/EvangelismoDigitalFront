@@ -1,8 +1,8 @@
 import type { MDXContent } from 'mdx/types'
 import { z } from 'zod'
-import * as caminhos from '@/content/articles/caminhos.mdx'
-import * as deusExiste from '@/content/articles/deusExiste.mdx'
-import * as oMal from '@/content/articles/oMal.mdx'
+import * as deusExiste from '@/content/articles/deus-existe.mdx'
+import * as oMal from '@/content/articles/se-deus-e-bom-por-que-existe-o-mal.mdx'
+import * as caminhos from '@/content/articles/todos-os-caminhos-levam-a-deus.mdx'
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD')
 
@@ -32,7 +32,11 @@ interface ArticleModule {
 }
 
 /** Every published article, keyed by its URL slug (`/artigo/<slug>`), which is also the file name. */
-const MODULES: Record<string, ArticleModule> = { caminhos, deusExiste, oMal }
+const MODULES: Record<string, ArticleModule> = {
+  'deus-existe': deusExiste,
+  'todos-os-caminhos-levam-a-deus': caminhos,
+  'se-deus-e-bom-por-que-existe-o-mal': oMal,
+}
 
 /** Builds the registry, failing loudly (at build time) on a malformed or mismatched frontmatter. */
 export function loadArticles(modules: Record<string, ArticleModule>): Map<string, Article> {

@@ -44,3 +44,4 @@ playwright-report-real
 .next-e2e
 next-env.d.ts
 *.tsbuildinfo
+.next-lh

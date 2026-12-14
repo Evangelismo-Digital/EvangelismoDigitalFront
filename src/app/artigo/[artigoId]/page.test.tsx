@@ -10,11 +10,11 @@ const params = (artigoId: string) => ({ params: Promise.resolve({ artigoId }) })
 
 describe('article page', () => {
   it('is generated at build time for every article', () => {
-    expect(generateStaticParams()).toEqual([{ artigoId: 'caminhos' }, { artigoId: 'deusExiste' }, { artigoId: 'oMal' }])
+    expect(generateStaticParams()).toEqual([{ artigoId: 'deus-existe' }, { artigoId: 'todos-os-caminhos-levam-a-deus' }, { artigoId: 'se-deus-e-bom-por-que-existe-o-mal' }])
   })
 
   it('renders the article, its call to action, the contact form and the church search', async () => {
-    const { container } = renderWithProviders(await ArticlePage(params('caminhos')))
+    const { container } = renderWithProviders(await ArticlePage(params('todos-os-caminhos-levam-a-deus')))
 
     expect(screen.getByRole('heading', { level: 1, name: 'Todos os Caminhos Levam a Deus?' })).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
@@ -29,12 +29,12 @@ describe('article page', () => {
   })
 
   it('renders the Article JSON-LD and metadata from the frontmatter', async () => {
-    const { container } = renderWithProviders(await ArticlePage(params('oMal')))
+    const { container } = renderWithProviders(await ArticlePage(params('se-deus-e-bom-por-que-existe-o-mal')))
 
     const jsonLd = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!)
-    expect(jsonLd).toMatchObject({ '@type': 'Article', url: 'https://www.findhope.digital/artigo/oMal', datePublished: '2025-11-01T00:00:00.000Z' })
-    const metadata = await generateMetadata(params('oMal'))
-    expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/artigo/oMal')
+    expect(jsonLd).toMatchObject({ '@type': 'Article', url: 'https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal', datePublished: '2025-11-01T00:00:00.000Z' })
+    const metadata = await generateMetadata(params('se-deus-e-bom-por-que-existe-o-mal'))
+    expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal')
     expect(metadata.openGraph).toMatchObject({ type: 'article' })
   })
 
