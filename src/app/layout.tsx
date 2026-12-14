@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "Somos um projeto de evangelismo digital que busca responder, com respeito e clareza, perguntas sobre fé e questões existenciais. Nosso objetivo é apresentar a mensagem de Jesus de forma acolhedora e convidativa, ajudando pessoas a encontrarem esperança e sentido n'Ele.",
   authors: [{ name: SITE_NAME }],
   icons: { icon: '/FaithTech%20Logo%20Image%20Cross%20-%20Orange.webp' },
+  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Evangelismo Digital: artigos' }] } },
 }
 
 export const viewport: Viewport = {

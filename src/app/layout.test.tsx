@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import RootLayout, { metadata, viewport } from '@/app/layout'
+import { BRAND_DESCRIPTION } from '@/content/brand'
 
 // next/font only works inside Next's compiler; here each font is just its CSS variable class.
 vi.mock('next/font/google', () => ({
@@ -36,6 +37,11 @@ describe('RootLayout', () => {
     expect(main?.getAttribute('tabindex')).toBe('-1')
     expect(main?.textContent).toBe('conteúdo')
     expect(doc.querySelector('footer')).not.toBeNull()
+  })
+
+  it('advertises the articles feed and repeats the brand definition in the footer', () => {
+    expect(metadata.alternates?.types).toEqual({ 'application/rss+xml': [{ url: '/feed.xml', title: 'Evangelismo Digital: artigos' }] })
+    expect(doc.querySelector('footer')?.textContent).toContain(BRAND_DESCRIPTION)
   })
 
   it('has the site defaults for pages without their own metadata', () => {
