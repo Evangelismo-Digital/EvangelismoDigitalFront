@@ -29,7 +29,7 @@ Only what already exists was optimized: no church pages, no geographic pages, no
 | Structured data | `src/lib/structuredData.ts` (typed with `schema-dts`): one `@graph` per page with stable ids (`/#organization`, `/#website`, `/#autor-moacir-amaro`, `<url>#webpage`, `#article`, `#breadcrumb`, `#itemlist`); references resolve inside each graph; FAQ pages are `["WebPage","FAQPage"]` with the visible questions |
 | Pages | `/artigos` (CollectionPage + ItemList), `/encontre-uma-igreja` (answer-first intro, the CEP search, how it works, FAQ); navigation points at both |
 | Articles | Author **Pr. Moacir Amaro** (Person) with the organization as publisher; "Em resumo" answer-first summary; table of contents with stable heading anchors; breadcrumbs; "Leia também"; consistent titles |
-| Home | Descriptive h1, the brand definition as the first paragraph, teaser to the finder page, visible FAQ |
+| Home | Descriptive h1, the brand definition as the first paragraph, visible FAQ, then the full CEP search at the bottom (the hero and the header link to the finder page) |
 | Entity | One brand definition (`src/content/brand.ts`) reused by home, footer, Organization data and `llms.txt`; `sameAs` lists only real profiles (TikTok) |
 | AI files | `/llms.txt` (llmstxt.org format, generated from the articles; experimental) and `/feed.xml` (RSS 2.0 with `dc:creator`) |
 

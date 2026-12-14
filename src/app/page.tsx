@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import { FindNearestChurch } from '@/components/church/FindNearestChurch'
 import { ContactSection } from '@/components/contact/ContactSection'
 import { AboutSection } from '@/components/home/AboutSection'
 import { ArticlesSection } from '@/components/home/ArticlesSection'
-import { ChurchFinderTeaser } from '@/components/home/ChurchFinderTeaser'
 import { Hero } from '@/components/home/Hero'
 import { ResourcesSection } from '@/components/home/ResourcesSection'
 import { Section } from '@/components/home/Section'
@@ -39,12 +39,13 @@ export default function HomePage() {
       <ResourcesSection />
       <AboutSection />
       <ContactSection variant="home" />
-      <ChurchFinderTeaser />
       <Section id="perguntas-frequentes" labelledBy="faq-title">
         <div className="mx-auto max-w-3xl">
           <Faq items={HOME_FAQ} asSection={false} />
         </div>
       </Section>
+      {/* The church search itself, at the end of the page; it also has its own page (/encontre-uma-igreja). */}
+      <FindNearestChurch />
     </>
   )
 }

@@ -101,6 +101,20 @@ test.describe('Find nearest church', () => {
     await section(page).screenshot({ path: testInfo.outputPath('church-search-form.png') })
   })
 
+  test('also works at the bottom of the home page, in place, sending one lead', async ({ page }) => {
+    const { backendUrls, leads } = await mockNetwork(page)
+
+    await page.goto('/')
+    await expect(page.locator('main section[id]').last()).toHaveAttribute('id', 'encontre-uma-igreja')
+    await section(page).scrollIntoViewIfNeeded()
+    await search(page, '24020-085')
+
+    await expect(cards(page)).toHaveCount(5)
+    expect(new URL(page.url()).pathname).toBe('/')
+    expect(backendUrls).toEqual([NEAREST_URL])
+    await expect.poll(() => leads.length).toBe(1)
+  })
+
   test('masks the CEP while typing', async ({ page }) => {
     await mockNetwork(page)
     await page.goto('/encontre-uma-igreja')
