@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GET } from '@/app/llms.txt/route'
+import { GET, dynamic } from '@/app/llms.txt/route'
 import { BRAND_DESCRIPTION } from '@/content/brand'
 
 const read = async () => {
@@ -26,6 +26,13 @@ describe('/llms.txt', () => {
     expect(text).toContain('https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus')
     expect(text).toContain('https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal')
     expect(text).toContain('Pr. Moacir Amaro')
+  })
+
+  it('lists one article per line, and is generated once, at build time', async () => {
+    const { text } = await read()
+
+    expect(text.split('\n').filter((line) => line.startsWith('- [') && line.includes('/artigo/'))).toHaveLength(3)
+    expect(dynamic).toBe('force-static')
   })
 
   it('lists nothing that is not a public page', async () => {

@@ -1,3 +1,4 @@
+import { BRAND_DESCRIPTION } from '@/content/brand'
 import type { FaqEntry } from '@/lib/structuredData'
 
 /**
@@ -50,8 +51,8 @@ export const CHURCH_FINDER_FAQ: FaqItem[] = [
 export const HOME_FAQ: FaqItem[] = [
   {
     question: 'O que é o Evangelismo Digital?',
-    answer:
-      'O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.',
+    // The one brand definition, word for word, wherever the site says what it is.
+    answer: BRAND_DESCRIPTION,
   },
   {
     question: 'Que tipo de conteúdo vocês publicam?',

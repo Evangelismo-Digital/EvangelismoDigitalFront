@@ -25,6 +25,8 @@ describe('home page', () => {
 
     const ids = [...container.querySelectorAll('section[id]')].map((section) => section.id)
     expect(ids).toEqual(['artigos', 'recursos', 'quem-somos', 'contato', 'encontre-uma-igreja', 'perguntas-frequentes'])
+    // The FAQ sits inside its home section: one landmark, not a section nested in another.
+    expect(screen.getAllByRole('region', { name: 'Perguntas frequentes' })).toHaveLength(1)
     for (const id of ids) {
       const section = container.querySelector(`#${id}`)!
       expect(section).toHaveAttribute('tabindex', '-1')
@@ -41,6 +43,15 @@ describe('home page', () => {
     expect(within(finder).getByRole('link', { name: /Buscar igrejas pelo CEP/ })).toHaveAttribute('href', '/encontre-uma-igreja')
     // The search itself lives on its own page now.
     expect(within(finder).queryByLabelText('CEP')).not.toBeInTheDocument()
+  })
+
+  it('shows the journeys as large (48px) buttons: articles filled, church finder outlined', () => {
+    const { container } = renderWithProviders(<HomePage />)
+
+    expect(screen.getByRole('link', { name: /Ler os artigos/ })).toHaveClass('h-12', 'bg-primary')
+    expect(screen.getByRole('link', { name: /^Encontre uma igreja/ })).toHaveClass('h-12', 'border')
+    const finder = container.querySelector('#encontre-uma-igreja') as HTMLElement
+    expect(within(finder).getByRole('link', { name: /Buscar igrejas pelo CEP/ })).toHaveClass('h-12', 'bg-primary', 'mt-8')
   })
 
   it('links every article card to its article, under the article’s own title', () => {

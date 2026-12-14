@@ -14,6 +14,12 @@ const isMutable = (file: string) =>
   !file.endsWith('.d.ts') &&
   file !== 'src/main.tsx';
 
+/**
+ * Stryker refuses a line range on a path with glob characters, and Next.js route folders have them
+ * (`[artigoId]`, `[...path]`): escaped, the path matches itself literally.
+ */
+const escapeGlob = (file: string) => file.replace(/[*?[\]{}()!+@]/g, '\\$&');
+
 // Builds Stryker `file:start-end` entries from the added/changed hunks of `git diff -U0`
 export function changedRanges(diff: string): string[] {
   const ranges: string[] = [];
@@ -29,7 +35,7 @@ export function changedRanges(diff: string): string[] {
     if (file && hunk) {
       const start = Number(hunk[1]);
       const count = hunk[2] === undefined ? 1 : Number(hunk[2]);
-      if (count > 0) ranges.push(`${file}:${start}-${start + count - 1}`);
+      if (count > 0) ranges.push(`${escapeGlob(file)}:${start}-${start + count - 1}`);
     }
   }
   return ranges;

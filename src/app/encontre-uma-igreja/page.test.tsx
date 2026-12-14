@@ -25,6 +25,11 @@ describe('church finder page (/encontre-uma-igreja)', () => {
     const how = screen.getByRole('region', { name: 'Como funciona a busca' })
     expect(within(how).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4)
     expect(how).toHaveTextContent(/até cinco igrejas/)
+    const steps = within(how).getAllByRole('listitem')
+    expect(steps.map((step) => step.querySelector('[aria-hidden="true"]')?.textContent)).toEqual(['1', '2', '3', '4', '5'])
+    for (const step of steps) expect(step.querySelector('p')?.textContent).toMatch(/^\p{Lu}.{20,}\.$/u)
+    expect(within(how).getByText(/^Quer conversar antes de visitar uma igreja\?/)).toHaveTextContent('Quer conversar antes de visitar uma igreja? Fale com a nossa equipe.')
+    expect(within(how).getByRole('link', { name: 'Fale com a nossa equipe' })).toHaveAttribute('href', '/?section=contato')
   })
 
   it('answers the common questions, visibly, and publishes the same ones as an FAQPage', () => {
@@ -45,6 +50,7 @@ describe('church finder page (/encontre-uma-igreja)', () => {
 
     const trail = screen.getByRole('navigation', { name: 'Trilha de navegação' })
     expect(within(trail).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Início', 'Encontre uma igreja'])
+    expect(within(trail).getByRole('link', { name: 'Início' })).toHaveAttribute('href', '/')
   })
 
   it('has its own title, description and canonical URL', () => {

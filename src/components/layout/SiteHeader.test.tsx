@@ -66,6 +66,22 @@ describe('SiteHeader', () => {
     document.getElementById('recursos')!.remove()
   })
 
+  it('on an article, takes "Contato" to the home page instead of scrolling to the article’s own contact form', async () => {
+    setUrl('/artigo/deus-existe')
+    const user = userEvent.setup()
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})
+    document.body.insertAdjacentHTML('beforeend', '<section id="contato" tabindex="-1"></section>')
+    render(<SiteHeader />)
+
+    const contato = within(sectionsNav()).getByRole('link', { name: 'Contato' })
+    contato.addEventListener('click', (event) => event.preventDefault())
+    await user.click(contato)
+
+    expect(contato).toHaveAttribute('href', '/?section=contato')
+    expect(scroll).not.toHaveBeenCalled()
+    document.getElementById('contato')!.remove()
+  })
+
   it('opens the mobile menu, which closes after a choice and moves focus to that section', async () => {
     const user = userEvent.setup()
     const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})

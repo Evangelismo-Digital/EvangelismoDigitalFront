@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GET } from '@/app/feed.xml/route'
+import { GET, dynamic } from '@/app/feed.xml/route'
 
 const parse = async () => {
   const response = GET()
@@ -35,6 +35,17 @@ describe('/feed.xml (RSS 2.0)', () => {
     expect(first.querySelector('pubDate')?.textContent).toBe('Sat, 01 Nov 2025 00:00:00 GMT')
     expect(first.getElementsByTagName('dc:creator')[0]?.textContent).toBe('Pr. Moacir Amaro')
     expect(first.querySelector('description')?.textContent).toMatch(/^Há boas razões para crer que Deus existe/)
+  })
+
+  it('is generated once, at build time', () => {
+    expect(dynamic).toBe('force-static')
+  })
+
+  it('writes one element per line', async () => {
+    const { xml } = await parse()
+
+    expect(xml).toContain('    <item>\n      <title>Deus existe?</title>\n      <link>')
+    expect(xml).toContain('</item>\n    <item>')
   })
 
   it('escapes text so a title can never break the XML', async () => {

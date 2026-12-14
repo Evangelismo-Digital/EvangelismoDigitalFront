@@ -4,11 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { articlesIndex } from '@/content/articlesIndex'
+import { articlesIndex, cardImageSrc } from '@/content/articlesIndex'
 import { getArticle } from '@/lib/articles'
 import { formatLongDate } from '@/lib/dates'
 import { buildMetadata, type PageSeo } from '@/lib/seo'
-import { collectionPageGraph } from '@/lib/structuredData'
+import { ARTICLES_CRUMB, HOME_CRUMB, collectionPageGraph } from '@/lib/structuredData'
 
 const SEO: PageSeo = {
   title: 'Artigos sobre fé, Deus e o sentido da vida',
@@ -34,12 +34,7 @@ export default function ArticlesPage() {
         })}
       />
       <div className="mx-auto max-w-4xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
-        <Breadcrumbs
-          trail={[
-            { name: 'Início', path: '/' },
-            { name: 'Artigos', path: '/artigos' },
-          ]}
-        />
+        <Breadcrumbs parents={[HOME_CRUMB]} current={ARTICLES_CRUMB.name} />
         <header className="mt-6 max-w-3xl">
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Artigos</p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-primary sm:text-5xl sm:leading-[1.1]">{SEO.title}</h1>
@@ -55,7 +50,7 @@ export default function ArticlesPage() {
               <li key={article.slug}>
                 <article className="grid grid-cols-1 overflow-hidden rounded-xl border bg-card shadow-card sm:grid-cols-[14rem_1fr]">
                   <Image
-                    src={`/${card.imgpath ?? 'default-image.webp'}`}
+                    src={cardImageSrc(card)}
                     alt=""
                     width={448}
                     height={336}

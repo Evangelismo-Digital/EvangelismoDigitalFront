@@ -26,3 +26,6 @@ export const articlesIndex: ArticleSummary[] = [
     pre: 'Uma resposta para a dor e o sofrimento no mundo',
   },
 ]
+
+/** The card's image, or the shared default when an article has none. */
+export const cardImageSrc = (card: Pick<ArticleSummary, 'imgpath'>) => `/${card.imgpath ?? 'default-image.webp'}`

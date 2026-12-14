@@ -4,6 +4,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import type { OutlineEntry } from '@/lib/articleOutline'
 import type { Article } from '@/lib/articles'
 import { formatLongDate } from '@/lib/dates'
+import { ARTICLES_CRUMB, HOME_CRUMB } from '@/lib/structuredData'
 
 interface ArticleViewProps {
   article: Article
@@ -15,18 +16,12 @@ interface ArticleViewProps {
  * cover and the full text, with a table of contents for its sections.
  */
 export function ArticleView({ article, outline }: ArticleViewProps) {
-  const { slug, frontmatter, Content } = article
+  const { frontmatter, Content } = article
   const { title, description, summary, author, datePublished, dateModified, imgArticle, imgAlt } = frontmatter
 
   return (
     <article data-analytics-article className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
-      <Breadcrumbs
-        trail={[
-          { name: 'Início', path: '/' },
-          { name: 'Artigos', path: '/artigos' },
-          { name: title, path: `/artigo/${slug}` },
-        ]}
-      />
+      <Breadcrumbs parents={[HOME_CRUMB, ARTICLES_CRUMB]} current={title} />
 
       <header className="mt-6">
         <p className="text-sm font-semibold tracking-wide text-brand uppercase">Artigo</p>

@@ -32,6 +32,22 @@ describe('changedRanges', () => {
     ])
   })
 
+  it('escapes glob characters in file paths, so Next.js route folders like [artigoId] can take a line range', () => {
+    const routeDiff = `diff --git a/src/app/artigo/[artigoId]/page.tsx b/src/app/artigo/[artigoId]/page.tsx
+--- a/src/app/artigo/[artigoId]/page.tsx
++++ b/src/app/artigo/[artigoId]/page.tsx
+@@ -3,0 +4,2 @@
++a
++b
+diff --git a/src/app/analytics/[...path]/route.ts b/src/app/analytics/[...path]/route.ts
++++ b/src/app/analytics/[...path]/route.ts
+@@ -1,0 +2 @@
++c
+`
+
+    expect(changedRanges(routeDiff)).toEqual(['src/app/artigo/\\[artigoId\\]/page.tsx:4-5', 'src/app/analytics/\\[...path\\]/route.ts:2-2'])
+  })
+
   it('returns nothing for an empty diff', () => {
     expect(changedRanges('')).toEqual([])
   })

@@ -1,11 +1,9 @@
 import { BRAND_DESCRIPTION } from '@/content/brand'
 import { publishedArticles } from '@/lib/publishedArticles'
 import { SITE_LOCALE, SITE_NAME, SITE_URL } from '@/lib/site'
+import { escapeXml } from '@/lib/xml'
 
 export const dynamic = 'force-static'
-
-const escapeXml = (text: string) =>
-  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
 /** RFC 822 date, as RSS requires: `Sat, 01 Nov 2025 00:00:00 GMT`. */
 const rfc822 = (isoDate: string) => new Date(`${isoDate}T00:00:00Z`).toUTCString()

@@ -63,6 +63,15 @@ describe('buildMetadata', () => {
   })
 })
 
+describe('article dates', () => {
+  it('stay out of the Open Graph tags of a page that is not an article', () => {
+    const metadata = buildMetadata({ title: 'Página', description: 'd', path: '/x', datePublished: '2025-11-01', dateModified: '2025-12-06' })
+
+    expect(metadata.openGraph).not.toHaveProperty('publishedTime')
+    expect(metadata.openGraph).not.toHaveProperty('modifiedTime')
+  })
+})
+
 describe('serializeJsonLd', () => {
   it('escapes "<" so the content can never close the script tag', () => {
     const json = serializeJsonLd({ description: '</script><script>alert(1)</script>' })

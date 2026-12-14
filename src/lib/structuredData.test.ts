@@ -178,3 +178,45 @@ describe('FAQ', () => {
     expect(one(graph, 'WebPage')).not.toHaveProperty('mainEntity')
   })
 })
+
+describe('ids and optional parts', () => {
+  it('names the site and the home page off https://host/, like every site-wide id', () => {
+    expect(WEBSITE_ID).toBe('https://www.findhope.digital/#website')
+    expect(one(homePageGraph(), 'WebPage')['@id']).toBe('https://www.findhope.digital/#webpage')
+  })
+
+  it('describes the home page with the brand name and definition when given nothing else', () => {
+    expect(one(homePageGraph(), 'WebPage')).toMatchObject({
+      name: 'Evangelismo Digital',
+      description: expect.stringMatching(/^O Evangelismo Digital é um projeto cristão/) as unknown,
+    })
+  })
+
+  it('keeps a page with an empty question list a plain WebPage', () => {
+    const page = one(pageGraph({ path: '/x', name: 'X', description: 'd', faq: [] }), 'WebPage')
+
+    expect(page['@type']).toBe('WebPage')
+    expect(page).not.toHaveProperty('mainEntity')
+  })
+
+  it('gives a page without a breadcrumb name no trail', () => {
+    const graph = pageGraph({ path: '/x', name: 'X', description: 'd' })
+
+    expect(ofType(graph, 'BreadcrumbList')).toEqual([])
+    expect(one(graph, 'WebPage')).not.toHaveProperty('breadcrumb')
+  })
+
+  it('dates an article never revised by its publication', () => {
+    const graph = articlePageGraph({ ...article, dateModified: undefined })
+
+    expect(one(graph, 'Article')).toMatchObject({ datePublished: '2025-11-01T00:00:00.000Z', dateModified: '2025-11-01T00:00:00.000Z' })
+  })
+
+  it('names no person for an article without an author', () => {
+    const graph = articlePageGraph({ ...article, author: undefined })
+
+    expect(ofType(graph, 'Person')).toEqual([])
+    expect(one(graph, 'Article')).not.toHaveProperty('author')
+    expectReferencesResolve(graph)
+  })
+})

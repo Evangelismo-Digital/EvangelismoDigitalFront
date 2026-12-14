@@ -28,10 +28,24 @@ describe('articles page (/artigos)', () => {
       const [title, href] = ARTICLES[index]
       expect(within(item).getByRole('heading', { level: 2, name: title })).toBeInTheDocument()
       expect(within(item).getByRole('link', { name: title })).toHaveAttribute('href', href)
-      expect(item).toHaveTextContent('Por Pr. Moacir Amaro')
-      expect(within(item).getByText(/Atualizado em 13 de dezembro de 2026/)).toBeInTheDocument()
+      expect(item).toHaveTextContent('Por Pr. Moacir Amaro · Atualizado em 13 de dezembro de 2026')
+      // The second link to the article (the "Ler o artigo" arrow) is for the pointer only: hidden and out of the tab order.
+      const arrow = item.querySelector('a[aria-hidden="true"]')
+      expect(arrow).toHaveAttribute('href', href)
+      expect(arrow).toHaveAttribute('tabindex', '-1')
     })
     expect(items[0]).toHaveTextContent(/argumento cosmológico/)
+  })
+
+  it('loads the first image right away (the largest paint on phones) and the others lazily', () => {
+    render(<ArticlesPage />)
+
+    const images = within(screen.getByRole('list', { name: 'Todos os artigos' })).getAllByRole('presentation')
+    expect(images.map((image) => [image.getAttribute('loading'), image.getAttribute('fetchpriority')])).toEqual([
+      ['eager', 'high'],
+      ['lazy', null],
+      ['lazy', null],
+    ])
   })
 
   it('places itself under Início with a breadcrumb trail', () => {
@@ -39,6 +53,7 @@ describe('articles page (/artigos)', () => {
 
     const trail = screen.getByRole('navigation', { name: 'Trilha de navegação' })
     expect(within(trail).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Início', 'Artigos'])
+    expect(within(trail).getByRole('link', { name: 'Início' })).toHaveAttribute('href', '/')
   })
 
   it('publishes the list as a CollectionPage whose ItemList matches what is shown', () => {

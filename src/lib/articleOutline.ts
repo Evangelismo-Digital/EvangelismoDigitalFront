@@ -10,11 +10,15 @@ export interface OutlineEntry {
 /** Markdown inline marks removed, as they render (`**farol**` → `farol`). */
 const plain = (markdown: string) => markdown.replace(/[*_`]/g, '').trim()
 
-/** The article's sections (its `##` headings), read from the MDX source at build time for the table of contents. */
-export function articleOutline(slug: string): OutlineEntry[] {
-  const source = readFileSync(path.join(process.cwd(), 'src', 'content', 'articles', `${slug}.mdx`), 'utf8')
-  return [...source.matchAll(/^## (.+)$/gm)].map(([, heading]) => {
+/** The sections (`##` headings) of a Markdown source, with the ids the rendered headings get. */
+export function outlineOf(source: string): OutlineEntry[] {
+  return [...source.matchAll(/^## (.+)/gm)].map(([, heading]) => {
     const text = plain(heading)
     return { id: slugify(text), text }
   })
+}
+
+/** The article's sections, read from its MDX source at build time for the table of contents. */
+export function articleOutline(slug: string): OutlineEntry[] {
+  return outlineOf(readFileSync(path.join(process.cwd(), 'src', 'content', 'articles', `${slug}.mdx`), 'utf8'))
 }

@@ -15,7 +15,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`
 /** `https://host` for the home page, `https://host/path` elsewhere (the canonical form of each page). */
 const pageUrl = (path: string) => (path === '/' ? SITE_URL : absoluteUrl(path))
 /** Fragment ids hang off the page URL; the home page's off `https://host/`, like the site-wide ids. */
-const idBase = (path: string) => (path === '/' ? `${SITE_URL}/` : absoluteUrl(path))
+const idBase = absoluteUrl
 const ref = (id: string) => ({ '@id': id })
 const iso = (date: string) => new Date(`${date}T00:00:00Z`).toISOString()
 
@@ -86,7 +86,9 @@ export interface FaqEntry {
 const questions = (faq: FaqEntry[]): Question[] =>
   faq.map((entry) => ({ '@type': 'Question', name: entry.question, acceptedAnswer: { '@type': 'Answer', text: entry.answer } }))
 
-const HOME: Crumb = { name: 'Início', path: '/' }
+/** The crumbs every trail starts with, shared by the visible breadcrumbs and the BreadcrumbList. */
+export const HOME_CRUMB: Crumb = { name: 'Início', path: '/' }
+export const ARTICLES_CRUMB: Crumb = { name: 'Artigos', path: '/artigos' }
 
 export interface PageInput {
   path: string
@@ -117,7 +119,7 @@ function webPage({ path, name, description, breadcrumb, faq }: PageInput, extra:
 }
 
 function crumbsFor({ path, breadcrumb }: PageInput): Node[] {
-  return breadcrumb ? [breadcrumbList(`${idBase(path)}#breadcrumb`, [HOME, { name: breadcrumb, path }])] : []
+  return breadcrumb ? [breadcrumbList(`${idBase(path)}#breadcrumb`, [HOME_CRUMB, { name: breadcrumb, path }])] : []
 }
 
 /** Any page of the site (with its FAQ, if it shows one). */
@@ -194,7 +196,7 @@ export function articlePageGraph(input: ArticleInput): JsonLdGraph {
     website(),
     ...(author ? [person(author)] : []),
     page,
-    breadcrumbList(`${url}#breadcrumb`, [HOME, { name: 'Artigos', path: '/artigos' }, { name: input.title, path }]),
+    breadcrumbList(`${url}#breadcrumb`, [HOME_CRUMB, ARTICLES_CRUMB, { name: input.title, path }]),
     article,
   ])
 }

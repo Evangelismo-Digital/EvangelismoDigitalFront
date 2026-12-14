@@ -40,6 +40,8 @@ describe('not-found page', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Página não encontrada' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Ver os artigos/ })).toHaveAttribute('href', '/artigos')
+    // The way back is the page's one large (48px) button.
+    expect(screen.getByRole('link', { name: /Ver os artigos/ })).toHaveClass('h-12', 'bg-primary')
     expect(screen.getByRole('link', { name: 'Ir para o início' })).toHaveAttribute('href', '/')
     expect(notFoundMetadata.robots).toEqual({ index: false, follow: true })
   })

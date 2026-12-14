@@ -6,7 +6,7 @@ import { Faq } from '@/components/seo/Faq'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { CHURCH_FINDER_FAQ } from '@/content/faq'
 import { buildMetadata, type PageSeo } from '@/lib/seo'
-import { pageGraph } from '@/lib/structuredData'
+import { HOME_CRUMB, pageGraph } from '@/lib/structuredData'
 
 const SEO: PageSeo = {
   title: 'Encontre uma igreja perto de você pelo CEP',
@@ -14,6 +14,9 @@ const SEO: PageSeo = {
     'Digite o seu CEP e veja as igrejas cadastradas mais próximas, a pé ou por transporte, com a distância e o caminho até cada uma pelo Google Maps.',
   path: '/encontre-uma-igreja',
 }
+
+/** The page's name in the breadcrumb trail, visible and in the BreadcrumbList. */
+const BREADCRUMB = 'Encontre uma igreja'
 
 export const metadata: Metadata = buildMetadata(SEO)
 
@@ -29,15 +32,10 @@ export default function FindChurchPage() {
   return (
     <>
       <JsonLd
-        data={pageGraph({ path: SEO.path, name: SEO.title, description: SEO.description, breadcrumb: 'Encontre uma igreja', faq: CHURCH_FINDER_FAQ })}
+        data={pageGraph({ path: SEO.path, name: SEO.title, description: SEO.description, breadcrumb: BREADCRUMB, faq: CHURCH_FINDER_FAQ })}
       />
       <div className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-14">
-        <Breadcrumbs
-          trail={[
-            { name: 'Início', path: '/' },
-            { name: 'Encontre uma igreja', path: '/encontre-uma-igreja' },
-          ]}
-        />
+        <Breadcrumbs parents={[HOME_CRUMB]} current={BREADCRUMB} />
         <header className="mt-6 max-w-3xl">
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Comunidade</p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-primary sm:text-5xl sm:leading-[1.1]">Encontre uma igreja perto de você</h1>

@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import type { ArticleSummary } from '@/content/articlesIndex'
+import { cardImageSrc, type ArticleSummary } from '@/content/articlesIndex'
 
 /** A whole-card link to an article: image, question and teaser. */
 export function ArticleCard({ article }: { article: ArticleSummary }) {
@@ -9,7 +9,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
     <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-shadow focus-within:shadow-raised hover:shadow-raised">
       <div className="aspect-[16/10] overflow-hidden bg-muted">
         <Image
-          src={`/${article.imgpath ?? 'default-image.webp'}`}
+          src={cardImageSrc(article)}
           alt=""
           width={640}
           height={400}

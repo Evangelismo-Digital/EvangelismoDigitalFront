@@ -63,6 +63,7 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
           <Link
             href={href}
             // Sections scroll themselves (SectionScroller); pages open at the top as usual.
+            // Stryker disable next-line BooleanLiteral: router scrolling jsdom cannot observe; the browser specs end on the section either way (checked with this mutant applied)
             scroll={isSectionId(id) ? false : undefined}
             aria-current={isCurrent ? 'page' : undefined}
             onClick={() => onItemClick(id)}
