@@ -33,8 +33,9 @@ What changed for crawlers (verified by `e2e/seo.spec.ts` on the production build
 
 | Suite | Result |
 |---|---|
-| Vitest (unit + integration, seams 1–3) | 670 passed, 0 failed |
-| Coverage | statements 99.04%, branches 93.6%, functions 100%, lines 99.52% (gates 90/85/90/90) |
+| Vitest (unit + integration, seams 1–3) | 713 passed, 0 failed |
+| Coverage | statements 99.65%, branches 96.62%, functions 100%, lines 99.81% (gates 90/85/90/90) |
+| Stryker on every changed `src` line (pre-push gate) | 524 killed, 0 survived, 0 without coverage; 1 documented equivalent (the header link's `scroll` option for sections) |
 | Playwright full matrix (33 projects: Chromium, Firefox, WebKit; 9 viewports), no retries | 1,158 passed, 0 failed, 0 flaky, 0 skipped (incl. `seo.spec.ts` 108, characterization 102, accessibility 150, screens 297, visual 297) |
 | Visual baselines | 324 PNGs regenerated in the Playwright image after review |
 | Real backend (local `EvangelismoDigitalBackend`) | API contract 24/24; `e2e-real` (3 projects) 48/48 |
@@ -60,6 +61,8 @@ Tests by seam: builders (`structuredData.test.ts` 10, `redirects.test.ts` 3, `na
 | RSS link missing from every page | `seo.spec.ts` | Next merges metadata shallowly: the feed link is added by `buildMetadata` |
 | A home card image preloaded with the hero on phones (below the fold) | Lighthouse LCP breakdown | home cards lazy; hero `preload` + `fetchPriority="high"` (Next 16 deprecates `priority`) |
 | `/artigos` LCP 2.0 s (lazy first image) | Lighthouse | first card image eager, high priority (1.4 s) |
+| The mutation gate refused Next.js route folders (`[artigoId]`) | pre-push gate | glob characters escaped in `scripts/mutation-gate.ts` (tested) |
+| First mutation sweep: 130 survivors in the new code (untested fallbacks, copy, dead data) | Stryker | targeted tests; dead data removed (breadcrumb API, image fallback helper, id helper) |
 | Lighthouse wrote Chrome profiles into the repo under WSL (`C:\Users\...`) and they were committed locally | Turbopack build failure | removed from the unpushed commits, `.gitignore` guard, Lighthouse runs from a temp dir |
 
 ## Limitations and recommendations
