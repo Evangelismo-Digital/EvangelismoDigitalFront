@@ -15,6 +15,21 @@ const titles = () => screen.getAllByRole('heading', { level: 3 }).map((heading) 
 const pagination = () => screen.getByRole('navigation', { name: 'Páginas de artigos' })
 
 describe('ArticlesSection', () => {
+  it('shows each card as image, h3 title and teaser, its image loaded lazily at the size of a third of the row', () => {
+    render(<ArticlesSection />)
+
+    const cards = screen.getAllByRole('article')
+    expect(cards).toHaveLength(3)
+    for (const card of cards) {
+      // No author line on the home page: the title's paragraph siblings are only the teaser.
+      expect(card.querySelectorAll('p')).toHaveLength(1)
+      const image = card.querySelector('img')!
+      expect(image).toHaveAttribute('loading', 'lazy')
+      expect(image).not.toHaveAttribute('fetchpriority')
+      expect(image).toHaveAttribute('sizes', '(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw')
+    }
+  })
+
   it('shows the published articles without pagination when they fit on one page', () => {
     render(<ArticlesSection />)
 

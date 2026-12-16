@@ -20,7 +20,7 @@ export function startNavigation(next: string) {
 }
 
 export function finishNavigation() {
-  if (target !== null) update(null)
+  update(null)
 }
 
 const subscribe = (listener: () => void) => {
@@ -45,6 +45,7 @@ function useDelayed(active: boolean, delay = NAVIGATION_FEEDBACK_DELAY_MS) {
 /** Where a click is taking the reader, once it has taken longer than the delay; null otherwise. */
 export function usePendingNavigation() {
   // Nothing is ever loading in the server-rendered HTML.
+  // Stryker disable next-line ArrowFunction: undefined renders the same on the server: useDelayed is never late on a first render, so the result is null either way
   const current = useSyncExternalStore(subscribe, () => target, () => null)
   return useDelayed(current !== null) ? current : null
 }

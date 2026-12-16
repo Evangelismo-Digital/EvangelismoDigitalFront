@@ -39,6 +39,8 @@ describe('navigation progress', () => {
       </>,
     )
     expect(status()).toBeEmptyDOMElement()
+    // Idle for a while first: the delay counts from the click, not from the page load.
+    wait(1000)
 
     fireEvent.click(screen.getByRole('link', { name: 'Artigos' }))
     wait(149)
@@ -75,6 +77,92 @@ describe('navigation progress', () => {
     wait(150)
 
     expect(status()).toHaveTextContent('Carregando página…')
+  })
+
+  it('counts a link that explicitly opens in the same tab (target="_self")', () => {
+    render(
+      <>
+        <NavigationProgress />
+        <SiteLink href="/artigos" target="_self">
+          Artigos
+        </SiteLink>
+      </>,
+    )
+
+    fireEvent.click(screen.getByRole('link', { name: 'Artigos' }))
+    wait(150)
+
+    expect(status()).toHaveTextContent('Carregando página…')
+  })
+
+  it('also sees clicks that a menu stops from bubbling up', () => {
+    render(
+      <>
+        <NavigationProgress />
+        <nav onClick={(event) => event.stopPropagation()}>
+          <SiteLink href="/artigos">Artigos</SiteLink>
+        </nav>
+      </>,
+    )
+
+    fireEvent.click(screen.getByRole('link', { name: 'Artigos' }))
+    wait(150)
+
+    expect(status()).toHaveTextContent('Carregando página…')
+  })
+
+  it('keeps going when something else is clicked while the page loads', () => {
+    render(
+      <>
+        <NavigationProgress />
+        <SiteLink href="/artigos">Artigos</SiteLink>
+        <button type="button">Ouvir página</button>
+      </>,
+    )
+
+    fireEvent.click(screen.getByRole('link', { name: 'Artigos' }))
+    wait(100)
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvir página' }))
+    wait(50)
+
+    expect(status()).toHaveTextContent('Carregando página…')
+  })
+
+  it('waits the full delay again after a page that arrived at once', () => {
+    const page = () => (
+      <>
+        <NavigationProgress />
+        <SiteLink href="/artigos">Artigos</SiteLink>
+        <SiteLink href="/privacidade">Privacidade</SiteLink>
+      </>
+    )
+    const { rerender } = render(page())
+    fireEvent.click(screen.getByRole('link', { name: 'Artigos' }))
+    wait(100)
+    setUrl('/artigos')
+    window.history.replaceState(null, '', '/artigos')
+    rerender(page())
+    wait(1000)
+    expect(status()).toBeEmptyDOMElement()
+
+    fireEvent.click(screen.getByRole('link', { name: 'Privacidade' }))
+    wait(149)
+    expect(status()).toBeEmptyDOMElement()
+    wait(1)
+    expect(status()).toHaveTextContent('Carregando página…')
+  })
+
+  it('stops listening when it goes away, and a new one starts idle', () => {
+    const progress = render(<NavigationProgress />)
+    render(<SiteLink href="/artigos">Artigos</SiteLink>)
+    fireEvent.click(screen.getByRole('link', { name: 'Artigos' }))
+
+    progress.unmount()
+    fireEvent.click(screen.getByRole('link', { name: 'Artigos' }))
+    render(<NavigationProgress />)
+    wait(1000)
+
+    expect(status()).toBeEmptyDOMElement()
   })
 
   it.each([
@@ -219,6 +307,7 @@ describe('pending icon', () => {
     wait(1)
 
     expect(spinners('Deus existe?')).toHaveLength(1)
+    expect(spinners('Deus existe?')[0]).toHaveClass('animate-spin')
     expect(arrows('Deus existe?')).toHaveLength(0)
     expect(screen.getByRole('link', { name: 'Deus existe?' }).querySelector('[data-spinner]')).toHaveAttribute('aria-hidden', 'true')
     expect(spinners('Ver todos os artigos')).toHaveLength(0)

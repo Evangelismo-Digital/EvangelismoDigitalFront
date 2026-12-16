@@ -25,14 +25,13 @@ export function NavigationProgress() {
       const target = navigationTarget(event, new URL(window.location.href))
       if (target) startNavigation(target)
     }
-    const onPageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) finishNavigation()
-    }
     document.addEventListener('click', onClick, true)
-    window.addEventListener('pageshow', onPageShow)
+    // A page shown again from the back/forward cache is not loading anything.
+    window.addEventListener('pageshow', finishNavigation)
     return () => {
       document.removeEventListener('click', onClick, true)
-      window.removeEventListener('pageshow', onPageShow)
+      // Stryker disable next-line StringLiteral: a pageshow listener left behind only calls finishNavigation, which is idempotent
+      window.removeEventListener('pageshow', finishNavigation)
       finishNavigation()
     }
   }, [])

@@ -30,7 +30,7 @@ describe('articles page (/artigos)', () => {
       // The whole card is the click target (a stretched link): one tab stop, no hidden duplicate link.
       expect(item.querySelectorAll('a')).toHaveLength(1)
       expect(within(item).getByRole('link', { name: title })).toHaveAttribute('href', href)
-      expect(item).toHaveTextContent('Por Pr. Moacir Amaro · Atualizado em 13 de dezembro de 2026')
+      expect(item.querySelector('p')).toHaveTextContent(/^Por Pr\. Moacir Amaro · Atualizado em 13 de dezembro de 2026$/)
     })
     expect(items[0]).toHaveTextContent(/argumento cosmológico .* aponta para um Criador\)\./)
   })
