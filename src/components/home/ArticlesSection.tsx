@@ -4,6 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { ArticleCard } from '@/components/home/ArticleCard'
+import { PendingIcon } from '@/components/navigation/NavigationProgress'
 import { Section, SectionHeader } from '@/components/home/Section'
 import { Button } from '@/components/ui/button'
 import { articlesIndex, type ArticleSummary } from '@/content/articlesIndex'
@@ -41,7 +42,9 @@ export function ArticlesSection({ articles = articlesIndex }: { articles?: Artic
       <p className="mt-8">
         <Link href="/artigos" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:text-brand hover:underline">
           Ver todos os artigos
-          <ArrowRight className="size-4" aria-hidden="true" />
+          <PendingIcon href="/artigos" className="size-4">
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </PendingIcon>
         </Link>
       </p>
 

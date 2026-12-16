@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { PendingIcon } from '@/components/navigation/NavigationProgress'
 import { cardImageSrc, type ArticleSummary } from '@/content/articlesIndex'
 
 type ArticleCardProps = {
@@ -28,6 +29,7 @@ export function ArticleCard({
   priority = false,
 }: ArticleCardProps) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
+  const href = `/artigo/${article.id}`
   return (
     <article className="group relative flex w-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-shadow focus-within:shadow-raised hover:shadow-raised">
       <div className="aspect-[16/10] overflow-hidden bg-muted">
@@ -44,7 +46,7 @@ export function ArticleCard({
       <div className="flex flex-1 flex-col p-5">
         <Heading className="text-lg leading-snug font-semibold text-primary">
           {/* The stretched link makes the whole card clickable while the link's name stays the title. */}
-          <Link href={`/artigo/${article.id}`} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring">
+          <Link href={href} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring">
             {article.title}
           </Link>
         </Heading>
@@ -52,7 +54,9 @@ export function ArticleCard({
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
         <span aria-hidden="true" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
           Ler artigo
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          <PendingIcon href={href} className="size-4">
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </PendingIcon>
         </span>
       </div>
     </article>

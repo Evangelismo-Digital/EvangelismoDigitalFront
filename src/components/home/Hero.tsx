@@ -1,6 +1,7 @@
 import { ArrowRight, MapPin } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { PendingIcon } from '@/components/navigation/NavigationProgress'
 import { buttonVariants } from '@/components/ui/button'
 import { BRAND_DESCRIPTION } from '@/content/brand'
 import { cn } from '@/lib/utils'
@@ -20,10 +21,14 @@ export function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/artigos" className={cn(buttonVariants({ size: 'lg' }))}>
               Ler os artigos
-              <ArrowRight aria-hidden="true" />
+              <PendingIcon href="/artigos">
+                <ArrowRight aria-hidden="true" />
+              </PendingIcon>
             </Link>
             <Link href="/encontre-uma-igreja" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}>
-              <MapPin aria-hidden="true" />
+              <PendingIcon href="/encontre-uma-igreja">
+                <MapPin aria-hidden="true" />
+              </PendingIcon>
               Encontre uma igreja
             </Link>
           </div>

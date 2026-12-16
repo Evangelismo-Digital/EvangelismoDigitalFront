@@ -4,6 +4,7 @@ import { Suspense, type ReactNode } from 'react'
 import { CookieConsentBanner } from '@/components/consent/CookieConsentBanner'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader, SiteHeaderFallback } from '@/components/layout/SiteHeader'
+import { NavigationProgress } from '@/components/navigation/NavigationProgress'
 import { MAIN_CONTENT_ID, SkipLink } from '@/components/layout/SkipLink'
 import { A11Y_BOOT_SCRIPT } from '@/lib/a11y/preferences'
 import { FEED_LINK } from '@/lib/seo'
@@ -52,6 +53,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SkipLink />
           <Suspense fallback={<SiteHeaderFallback />}>
             <SiteHeader />
+          </Suspense>
+          <Suspense>
+            <NavigationProgress />
           </Suspense>
           <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 pt-(--header-height) focus:outline-none">
             {children}
