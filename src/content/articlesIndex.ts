@@ -8,21 +8,24 @@ export interface ArticleSummary {
 
 export const articlesIndex: ArticleSummary[] = [
   {
-    id: 'deusExiste',
+    id: 'deus-existe',
     title: 'Deus existe?',
     imgpath: 'deus-existe.webp',
     pre: 'A razão pode nos levar a Deus?',
   },
   {
-    id: 'caminhos',
-    title: 'Todos os Caminhos levam a Deus?',
+    id: 'todos-os-caminhos-levam-a-deus',
+    title: 'Todos os caminhos levam a Deus?',
     imgpath: 'caminhos.webp',
     pre: 'Nem todos os caminhos levam aonde você pensa...',
   },
   {
-    id: 'oMal',
-    title: 'Se Deus é bom, por que existe o mal?',
+    id: 'se-deus-e-bom-por-que-existe-o-mal',
+    title: 'Se Deus é bom, por que o mal existe?',
     imgpath: 'o-mal.webp',
     pre: 'Uma resposta para a dor e o sofrimento no mundo',
   },
 ]
+
+/** The card's image, or the shared default when an article has none. */
+export const cardImageSrc = (card: Pick<ArticleSummary, 'imgpath'>) => `/${card.imgpath ?? 'default-image.webp'}`

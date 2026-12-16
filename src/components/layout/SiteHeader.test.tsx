@@ -7,7 +7,7 @@ import { setUrl } from '@/test/nextNavigation'
 
 vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).nextNavigationMock)
 
-const sectionsNav = () => screen.getAllByRole('navigation', { name: 'Seções da página inicial' })[0]
+const sectionsNav = () => screen.getAllByRole('navigation', { name: 'Navegação principal' })[0]
 
 beforeEach(() => setUrl('/'))
 afterEach(() => vi.restoreAllMocks())
@@ -16,20 +16,21 @@ describe('SiteHeader', () => {
   it('links the logo and every section to the home page sections', () => {
     render(<SiteHeader />)
 
-    expect(screen.getByRole('link', { name: 'Evangelismo Digital' })).toHaveAttribute('href', '/?section=artigos')
+    expect(screen.getByRole('link', { name: 'Evangelismo Digital, página inicial' })).toHaveAttribute('href', '/')
     expect(within(sectionsNav()).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
-      ['Artigos', '/?section=artigos'],
+      ['Artigos', '/artigos'],
       ['Recursos', '/?section=recursos'],
       ['Quem somos', '/?section=quem-somos'],
       ['Contato', '/?section=contato'],
-      ['Encontre uma igreja', '/?section=encontre-uma-igreja'],
+      ['Encontre uma igreja', '/encontre-uma-igreja'],
     ])
   })
 
   it.each([
-    ['/', 'Artigos'],
+    ['/artigos', 'Artigos'],
+    ['/encontre-uma-igreja', 'Encontre uma igreja'],
     ['/?section=contato', 'Contato'],
-  ])('marks the current section on %s', (url, current) => {
+  ])('marks the current page on %s', (url, current) => {
     setUrl(url)
     render(<SiteHeader />)
 
@@ -37,8 +38,13 @@ describe('SiteHeader', () => {
     expect(links.filter((link) => link.getAttribute('aria-current') === 'page').map((link) => link.textContent)).toEqual([current])
   })
 
-  it('marks no section away from the home page, nor in the static fallback', () => {
-    setUrl('/artigo/oMal')
+  it('marks nothing on the plain home page, an article, or in the static fallback', () => {
+    setUrl('/')
+    const { unmount: unmountHome } = render(<SiteHeader />)
+    expect(within(sectionsNav()).getAllByRole('link').some((link) => link.hasAttribute('aria-current'))).toBe(false)
+    unmountHome()
+
+    setUrl('/artigo/deus-existe')
     const { unmount } = render(<SiteHeader />)
     expect(within(sectionsNav()).getAllByRole('link').some((link) => link.hasAttribute('aria-current'))).toBe(false)
     unmount()
@@ -58,6 +64,22 @@ describe('SiteHeader', () => {
     expect(scroll).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' })
     expect(document.activeElement).toBe(document.getElementById('recursos'))
     document.getElementById('recursos')!.remove()
+  })
+
+  it('on an article, takes "Contato" to the home page instead of scrolling to the article’s own contact form', async () => {
+    setUrl('/artigo/deus-existe')
+    const user = userEvent.setup()
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})
+    document.body.insertAdjacentHTML('beforeend', '<section id="contato" tabindex="-1"></section>')
+    render(<SiteHeader />)
+
+    const contato = within(sectionsNav()).getByRole('link', { name: 'Contato' })
+    contato.addEventListener('click', (event) => event.preventDefault())
+    await user.click(contato)
+
+    expect(contato).toHaveAttribute('href', '/?section=contato')
+    expect(scroll).not.toHaveBeenCalled()
+    document.getElementById('contato')!.remove()
   })
 
   it('opens the mobile menu, which closes after a choice and moves focus to that section', async () => {

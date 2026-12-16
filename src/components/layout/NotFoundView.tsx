@@ -1,7 +1,6 @@
 import { ArrowLeft, FileQuestion } from 'lucide-react'
 import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
-import { sectionHref } from '@/lib/navigation'
 
 /** "Página não encontrada", with ways back to the content. */
 export function NotFoundView({ message }: { message: string }) {
@@ -16,7 +15,7 @@ export function NotFoundView({ message }: { message: string }) {
       </h1>
       <p className="mt-4 text-lg text-muted-foreground">{message}</p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Link href={sectionHref('artigos')} className={buttonVariants({ size: 'lg' })}>
+        <Link href="/artigos" className={buttonVariants({ size: 'lg' })}>
           <ArrowLeft aria-hidden="true" />
           Ver os artigos
         </Link>

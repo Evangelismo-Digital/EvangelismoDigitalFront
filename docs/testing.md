@@ -4,6 +4,7 @@
 |---|---|---|---|
 | Unit + integration | Vitest, React Testing Library, MSW | `src/**/*.test.ts(x)`, `scripts/**/*.test.ts` | `npm test`, `npm run test:coverage` |
 | E2E (functional, a11y, characterization) | Playwright + axe-core | `e2e/*.spec.ts` | `npm run test:e2e` |
+| SEO / AEO (301s, no-JS content, head, structured data, crawler files, links) | Playwright | `e2e/seo.spec.ts` | `npm run test:seo` |
 | Screen sweep + visual regression | Playwright | `e2e/screens.spec.ts`, `e2e/visual.spec.ts` | `npm run test:visual`, `npm run test:visual:update` |
 | Real backend (opt-in) | Vitest / Playwright | `api-tests/`, `e2e-real/` | `npm run test:api`, `npm run test:e2e:real` |
 | Everything CI runs | | | `npm run validate` (Chromium) or `scripts/playwright-docker.sh` (all engines) |

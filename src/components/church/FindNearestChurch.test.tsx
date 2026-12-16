@@ -865,3 +865,23 @@ describe('FindNearestChurch phone (optional)', () => {
     expect(backendCalls()).toHaveLength(0)
   })
 })
+
+describe('heading', () => {
+  it('shows the "Comunidade" label above the title by default', () => {
+    renderSection()
+
+    expect(screen.getByText('Comunidade')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Encontre uma igreja perto de você' })).toBeInTheDocument()
+  })
+
+  it('leaves the label out when the page has its own', () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <FindNearestChurch eyebrow={null} title="Buscar igrejas pelo CEP" />
+      </QueryClientProvider>
+    )
+
+    expect(screen.queryByText('Comunidade')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Buscar igrejas pelo CEP' })).toBeInTheDocument()
+  })
+})

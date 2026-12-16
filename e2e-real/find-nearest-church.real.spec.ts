@@ -84,7 +84,7 @@ test.describe('Find nearest church — real backend', () => {
   test('walking search shows the real nearest churches with correct links', async ({ page, request }, testInfo) => {
     const { backendCalls } = await stubThirdParties(page)
     const api = await apiNearest(request, '24020085', 'pedestrian')
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await search(page, '24020-085')
 
@@ -97,7 +97,7 @@ test.describe('Find nearest church — real backend', () => {
   test('switching to "Por transporte" shows the real driving results', async ({ page, request }, testInfo) => {
     const { backendCalls } = await stubThirdParties(page)
     const api = await apiNearest(request, '24020085', 'transport')
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
     await expect(stops(page).first()).toBeVisible()
 
@@ -111,7 +111,7 @@ test.describe('Find nearest church — real backend', () => {
   test('Rio Centro by car reaches churches in both cities', async ({ page, request }) => {
     await stubThirdParties(page)
     const api = await apiNearest(request, '20031050', 'transport')
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await section(page).getByText('Por transporte', { exact: true }).click()
     await search(page, '20031-050')
@@ -122,7 +122,7 @@ test.describe('Find nearest church — real backend', () => {
   test('tapping a stop opens directions from the searched CEP to the stored coordinate', async ({ page, request }) => {
     await stubThirdParties(page)
     const api = await apiNearest(request, '24230100', 'pedestrian')
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24230100')
     await expect(stops(page)).toHaveCount(api.nearestChurchesInfo.length)
 
@@ -137,7 +137,7 @@ test.describe('Find nearest church — real backend', () => {
   for (const cep of ['00000-000', '99999-999']) {
     test(`the inexistent CEP ${cep} asks the person to check it`, async ({ page }) => {
       await stubThirdParties(page)
-      await page.goto('/')
+      await page.goto('/encontre-uma-igreja')
 
       await search(page, cep)
 
@@ -148,7 +148,7 @@ test.describe('Find nearest church — real backend', () => {
 
   test('a CEP far from every church on foot offers the car search, which also finds none', async ({ page }) => {
     const { leads, backendCalls } = await stubThirdParties(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await search(page, '01310-100')
 
@@ -172,7 +172,7 @@ test.describe('Find nearest church — real backend', () => {
 
   test('a CEP far from every church by car says none is registered nearby', async ({ page }) => {
     await stubThirdParties(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await section(page).getByText('Por transporte', { exact: true }).click()
     await search(page, '01310-100')
@@ -184,7 +184,7 @@ test.describe('Find nearest church — real backend', () => {
   test('the email produces a lead naming the real nearest church', async ({ page, request }) => {
     const { leads, backendCalls } = await stubThirdParties(page)
     const api = await apiNearest(request, '24020085', 'pedestrian')
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await search(page, '24020085', 'teste.e2e@example.com')
 
@@ -202,7 +202,7 @@ test.describe('Find nearest church — real backend', () => {
   test('a search by car is reported with the email and the real nearest church by car', async ({ page, request }) => {
     const { leads, backendCalls } = await stubThirdParties(page)
     const api = await apiNearest(request, '24230100', 'transport')
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await section(page).getByText('Por transporte', { exact: true }).click()
     await search(page, '24230100')
@@ -215,7 +215,7 @@ test.describe('Find nearest church — real backend', () => {
 
   test('a saved real result survives a reload with the backend unreachable', async ({ page }) => {
     await stubThirdParties(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
     await expect(stops(page).first()).toBeVisible()
     const names = await stops(page).getByRole('heading', { level: 4 }).allTextContents()
@@ -233,7 +233,7 @@ test.describe('Find nearest church — real backend', () => {
 
   test('real results have no WCAG A/AA violations and no horizontal overflow', async ({ page }) => {
     await stubThirdParties(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
     await expect(stops(page).first()).toBeVisible()
 

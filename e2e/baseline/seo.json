@@ -1,196 +1,120 @@
 {
   "/": {
-    "title": "Razão & Fé | Evangelismo Digital",
+    "title": "Respostas sobre fé e uma igreja perto de você | Evangelismo Digital",
     "lang": "pt-BR",
-    "canonical": "https://www.findhope.digital/",
+    "canonical": "https://www.findhope.digital",
     "meta": {
-      "description": "Somos um projeto de evangelismo digital que busca responder perguntas sobre ciência, fé e questões existenciais.  Explore mais artigos e conheça nossas redes sociais para continuar essa jornada conosco.",
+      "description": "Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.",
       "robots": "index, follow",
       "author": "Evangelismo Digital",
       "og:type": "website",
-      "og:title": "Razão & Fé | Evangelismo Digital",
-      "og:description": "Somos um projeto de evangelismo digital que busca responder perguntas sobre ciência, fé e questões existenciais.  Explore mais artigos e conheça nossas redes sociais para continuar essa jornada conosco.",
+      "og:title": "Respostas sobre fé e uma igreja perto de você | Evangelismo Digital",
+      "og:description": "Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.",
       "og:image": "https://www.findhope.digital/seo-social-media-cover-img.webp",
-      "og:url": "https://www.findhope.digital/",
+      "og:url": "https://www.findhope.digital",
       "og:site_name": "Evangelismo Digital",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Razão & Fé | Evangelismo Digital",
-      "twitter:description": "Somos um projeto de evangelismo digital que busca responder perguntas sobre ciência, fé e questões existenciais.  Explore mais artigos e conheça nossas redes sociais para continuar essa jornada conosco.",
+      "twitter:title": "Respostas sobre fé e uma igreja perto de você | Evangelismo Digital",
+      "twitter:description": "Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.",
       "twitter:image": "https://www.findhope.digital/seo-social-media-cover-img.webp"
     },
     "jsonLd": {
       "@context": "https://schema.org",
-      "@type": "WebPage",
-      "headline": "Razão & Fé | Evangelismo Digital",
-      "description": "Somos um projeto de evangelismo digital que busca responder perguntas sobre ciência, fé e questões existenciais.  Explore mais artigos e conheça nossas redes sociais para continuar essa jornada conosco.",
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://www.findhope.digital/seo-social-media-cover-img.webp",
-        "caption": "Evangelismo Digital - Compartilhando a mensagem da esperança pela internet"
-      },
-      "url": "https://www.findhope.digital/",
-      "inLanguage": "pt-BR",
-      "author": {
-        "@type": "Organization",
-        "name": "Evangelismo Digital"
-      }
-    }
-  },
-  "/artigo/caminhos": {
-    "title": "Todos os Caminhos Levam a Deus? | Evangelismo Digital",
-    "lang": "pt-BR",
-    "canonical": "https://www.findhope.digital/artigo/caminhos",
-    "meta": {
-      "description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
-      "robots": "index, follow",
-      "author": "Evangelismo Digital",
-      "og:type": "article",
-      "og:title": "Todos os Caminhos Levam a Deus? | Evangelismo Digital",
-      "og:description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
-      "og:image": "https://www.findhope.digital/caminhos.webp",
-      "og:url": "https://www.findhope.digital/artigo/caminhos",
-      "og:site_name": "Evangelismo Digital",
-      "og:locale": "pt_BR",
-      "twitter:card": "summary_large_image",
-      "twitter:title": "Todos os Caminhos Levam a Deus? | Evangelismo Digital",
-      "twitter:description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
-      "twitter:image": "https://www.findhope.digital/caminhos.webp"
-    },
-    "jsonLd": {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Todos os Caminhos Levam a Deus? | Evangelismo Digital",
-      "description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://www.findhope.digital/caminhos.webp",
-        "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
-      },
-      "url": "https://www.findhope.digital/artigo/caminhos",
-      "inLanguage": "pt-BR",
-      "author": {
-        "@type": "Organization",
-        "name": "Evangelismo Digital"
-      },
-      "datePublished": "2025-11-01T00:00:00.000Z",
-      "dateModified": "2025-12-06T00:00:00.000Z",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Evangelismo Digital",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.findhope.digital/logo.png"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.findhope.digital/#organization",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/logo.png"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@digitalevangelism1"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.findhope.digital/#website",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          }
+        },
+        {
+          "@type": [
+            "WebPage",
+            "FAQPage"
+          ],
+          "@id": "https://www.findhope.digital/#webpage",
+          "url": "https://www.findhope.digital",
+          "name": "Respostas sobre fé e uma igreja perto de você",
+          "description": "Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "O que é o Evangelismo Digital?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Que tipo de conteúdo vocês publicam?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Artigos curtos que respondem, com a Bíblia e a razão, a perguntas como \"Deus existe?\", \"Todos os caminhos levam a Deus?\" e \"Se Deus é bom, por que o mal existe?\", além de indicações de outros recursos confiáveis."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quem escreve os artigos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Os artigos são escritos pelo Pr. Moacir Amaro e publicados pelo Evangelismo Digital."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como encontro uma igreja perto de mim?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Na página \"Encontre uma igreja\", digite o seu CEP e escolha se vai a pé ou por transporte: mostramos as igrejas cadastradas mais próximas e o caminho até cada uma pelo Google Maps."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "É preciso pagar ou criar uma conta?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. Os artigos e a busca de igrejas são abertos a todos, sem cadastro."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como falo com a equipe?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pelo formulário de contato: deixe seu nome e e-mail, e nossa equipe responde. Você também pode pedir oração."
+              }
+            }
+          ],
+          "about": {
+            "@id": "https://www.findhope.digital/#organization"
+          }
         }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.findhope.digital/artigo/caminhos"
-      }
-    }
-  },
-  "/artigo/deusExiste": {
-    "title": "Deus existe? | Evangelismo Digital",
-    "lang": "pt-BR",
-    "canonical": "https://www.findhope.digital/artigo/deusExiste",
-    "meta": {
-      "description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
-      "robots": "index, follow",
-      "author": "Evangelismo Digital",
-      "og:type": "article",
-      "og:title": "Deus existe? | Evangelismo Digital",
-      "og:description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
-      "og:image": "https://www.findhope.digital/deus-existe.webp",
-      "og:url": "https://www.findhope.digital/artigo/deusExiste",
-      "og:site_name": "Evangelismo Digital",
-      "og:locale": "pt_BR",
-      "twitter:card": "summary_large_image",
-      "twitter:title": "Deus existe? | Evangelismo Digital",
-      "twitter:description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
-      "twitter:image": "https://www.findhope.digital/deus-existe.webp"
-    },
-    "jsonLd": {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Deus existe? | Evangelismo Digital",
-      "description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://www.findhope.digital/deus-existe.webp",
-        "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
-      },
-      "url": "https://www.findhope.digital/artigo/deusExiste",
-      "inLanguage": "pt-BR",
-      "author": {
-        "@type": "Organization",
-        "name": "Evangelismo Digital"
-      },
-      "datePublished": "2025-11-01T00:00:00.000Z",
-      "dateModified": "2025-12-06T00:00:00.000Z",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Evangelismo Digital",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.findhope.digital/logo.png"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.findhope.digital/artigo/deusExiste"
-      }
-    }
-  },
-  "/artigo/oMal": {
-    "title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
-    "lang": "pt-BR",
-    "canonical": "https://www.findhope.digital/artigo/oMal",
-    "meta": {
-      "description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
-      "robots": "index, follow",
-      "author": "Evangelismo Digital",
-      "og:type": "article",
-      "og:title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
-      "og:description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
-      "og:image": "https://www.findhope.digital/o-mal.webp",
-      "og:url": "https://www.findhope.digital/artigo/oMal",
-      "og:site_name": "Evangelismo Digital",
-      "og:locale": "pt_BR",
-      "twitter:card": "summary_large_image",
-      "twitter:title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
-      "twitter:description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
-      "twitter:image": "https://www.findhope.digital/o-mal.webp"
-    },
-    "jsonLd": {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
-      "description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://www.findhope.digital/o-mal.webp",
-        "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
-      },
-      "url": "https://www.findhope.digital/artigo/oMal",
-      "inLanguage": "pt-BR",
-      "author": {
-        "@type": "Organization",
-        "name": "Evangelismo Digital"
-      },
-      "datePublished": "2025-11-01T00:00:00.000Z",
-      "dateModified": "2025-12-06T00:00:00.000Z",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Evangelismo Digital",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.findhope.digital/logo.png"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.findhope.digital/artigo/oMal"
-      }
+      ]
     }
   },
   "/privacidade": {
@@ -215,19 +139,683 @@
     },
     "jsonLd": {
       "@context": "https://schema.org",
-      "@type": "WebPage",
-      "headline": "Política de privacidade | Evangelismo Digital",
-      "description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://www.findhope.digital/default-article-image.webp"
-      },
-      "url": "https://www.findhope.digital/privacidade",
-      "inLanguage": "pt-BR",
-      "author": {
-        "@type": "Organization",
-        "name": "Evangelismo Digital"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.findhope.digital/#organization",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/logo.png"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@digitalevangelism1"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.findhope.digital/#website",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://www.findhope.digital/privacidade#webpage",
+          "url": "https://www.findhope.digital/privacidade",
+          "name": "Política de privacidade",
+          "description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          },
+          "breadcrumb": {
+            "@id": "https://www.findhope.digital/privacidade#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.findhope.digital/privacidade#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.findhope.digital"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Política de privacidade",
+              "item": "https://www.findhope.digital/privacidade"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/artigos": {
+    "title": "Artigos sobre fé, Deus e o sentido da vida | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/artigos",
+    "meta": {
+      "description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
+      "robots": "index, follow",
+      "author": "Evangelismo Digital",
+      "og:type": "website",
+      "og:title": "Artigos sobre fé, Deus e o sentido da vida | Evangelismo Digital",
+      "og:description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
+      "og:image": "https://www.findhope.digital/default-article-image.webp",
+      "og:url": "https://www.findhope.digital/artigos",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Artigos sobre fé, Deus e o sentido da vida | Evangelismo Digital",
+      "twitter:description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
+      "twitter:image": "https://www.findhope.digital/default-article-image.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.findhope.digital/#organization",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/logo.png"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@digitalevangelism1"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.findhope.digital/#website",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://www.findhope.digital/artigos#webpage",
+          "url": "https://www.findhope.digital/artigos",
+          "name": "Artigos sobre fé, Deus e o sentido da vida",
+          "description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          },
+          "breadcrumb": {
+            "@id": "https://www.findhope.digital/artigos#breadcrumb"
+          },
+          "mainEntity": {
+            "@id": "https://www.findhope.digital/artigos#itemlist"
+          }
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://www.findhope.digital/artigos#itemlist",
+          "numberOfItems": 3,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Deus existe?",
+              "url": "https://www.findhope.digital/artigo/deus-existe"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Todos os caminhos levam a Deus?",
+              "url": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Se Deus é bom, por que o mal existe?",
+              "url": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.findhope.digital/artigos#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.findhope.digital"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Artigos sobre fé, Deus e o sentido da vida",
+              "item": "https://www.findhope.digital/artigos"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/encontre-uma-igreja": {
+    "title": "Encontre uma igreja perto de você pelo CEP | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/encontre-uma-igreja",
+    "meta": {
+      "description": "Digite o seu CEP e veja as igrejas cadastradas mais próximas, a pé ou por transporte, com a distância e o caminho até cada uma pelo Google Maps.",
+      "robots": "index, follow",
+      "author": "Evangelismo Digital",
+      "og:type": "website",
+      "og:title": "Encontre uma igreja perto de você pelo CEP | Evangelismo Digital",
+      "og:description": "Digite o seu CEP e veja as igrejas cadastradas mais próximas, a pé ou por transporte, com a distância e o caminho até cada uma pelo Google Maps.",
+      "og:image": "https://www.findhope.digital/default-article-image.webp",
+      "og:url": "https://www.findhope.digital/encontre-uma-igreja",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Encontre uma igreja perto de você pelo CEP | Evangelismo Digital",
+      "twitter:description": "Digite o seu CEP e veja as igrejas cadastradas mais próximas, a pé ou por transporte, com a distância e o caminho até cada uma pelo Google Maps.",
+      "twitter:image": "https://www.findhope.digital/default-article-image.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.findhope.digital/#organization",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/logo.png"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@digitalevangelism1"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.findhope.digital/#website",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          }
+        },
+        {
+          "@type": [
+            "WebPage",
+            "FAQPage"
+          ],
+          "@id": "https://www.findhope.digital/encontre-uma-igreja#webpage",
+          "url": "https://www.findhope.digital/encontre-uma-igreja",
+          "name": "Encontre uma igreja perto de você pelo CEP",
+          "description": "Digite o seu CEP e veja as igrejas cadastradas mais próximas, a pé ou por transporte, com a distância e o caminho até cada uma pelo Google Maps.",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          },
+          "breadcrumb": {
+            "@id": "https://www.findhope.digital/encontre-uma-igreja#breadcrumb"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Como encontrar uma igreja perto de mim?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Digite o seu CEP na busca desta página, escolha se vai a pé ou por transporte e toque em \"Buscar igrejas\". Aparecem as até cinco igrejas cadastradas mais próximas, da mais perto para a mais longe, com a distância até cada uma."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Não sei o meu CEP. O que faço?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O CEP é o código postal de 8 números do seu endereço, como 24230-100. Você pode consultá-lo gratuitamente no site dos Correios."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como chego até a igreja?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Cada igreja da lista tem o botão \"Como chegar?\", que abre no Google Maps o caminho a partir do CEP que você informou, a pé ou por transporte."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quais igrejas aparecem na busca?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "As igrejas cadastradas pela equipe do Evangelismo Digital que ficam mais perto do CEP informado."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "E se não houver igreja perto do meu CEP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Se nenhuma igreja cadastrada estiver a até 10 km a pé, a busca oferece procurar por transporte. Mesmo quando nenhuma igreja é encontrada, nossa equipe recebe a sua busca e pode entrar em contato para ajudar."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Por que vocês pedem o meu e-mail?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Para que a nossa equipe de voluntários possa entrar em contato e ajudar você a conhecer uma igreja. O telefone é opcional."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O que acontece com os meus dados?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O CEP, o e-mail e o telefone vão apenas para a equipe do Evangelismo Digital, pelo serviço Web3Forms, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.findhope.digital/encontre-uma-igreja#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.findhope.digital"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Encontre uma igreja",
+              "item": "https://www.findhope.digital/encontre-uma-igreja"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/artigo/deus-existe": {
+    "title": "Deus existe? | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/artigo/deus-existe",
+    "meta": {
+      "description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+      "robots": "index, follow",
+      "author": "Pr. Moacir Amaro",
+      "og:type": "article",
+      "og:title": "Deus existe? | Evangelismo Digital",
+      "og:description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+      "og:image": "https://www.findhope.digital/deus-existe.webp",
+      "og:url": "https://www.findhope.digital/artigo/deus-existe",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Deus existe? | Evangelismo Digital",
+      "twitter:description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+      "twitter:image": "https://www.findhope.digital/deus-existe.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.findhope.digital/#organization",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/logo.png"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@digitalevangelism1"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.findhope.digital/#website",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.findhope.digital/#autor-moacir-amaro",
+          "name": "Moacir Amaro",
+          "honorificPrefix": "Pr."
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://www.findhope.digital/artigo/deus-existe#webpage",
+          "url": "https://www.findhope.digital/artigo/deus-existe",
+          "name": "Deus existe?",
+          "description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          },
+          "breadcrumb": {
+            "@id": "https://www.findhope.digital/artigo/deus-existe#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.findhope.digital/artigo/deus-existe#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.findhope.digital"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Artigos",
+              "item": "https://www.findhope.digital/artigos"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Deus existe?",
+              "item": "https://www.findhope.digital/artigo/deus-existe"
+            }
+          ]
+        },
+        {
+          "@type": "Article",
+          "@id": "https://www.findhope.digital/artigo/deus-existe#article",
+          "headline": "Deus existe?",
+          "description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/deus-existe.webp",
+            "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
+          },
+          "datePublished": "2025-11-01T00:00:00.000Z",
+          "dateModified": "2026-12-13T00:00:00.000Z",
+          "inLanguage": "pt-BR",
+          "author": {
+            "@id": "https://www.findhope.digital/#autor-moacir-amaro"
+          },
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          },
+          "mainEntityOfPage": {
+            "@id": "https://www.findhope.digital/artigo/deus-existe#webpage"
+          },
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          }
+        }
+      ]
+    }
+  },
+  "/artigo/todos-os-caminhos-levam-a-deus": {
+    "title": "Todos os caminhos levam a Deus? | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus",
+    "meta": {
+      "description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+      "robots": "index, follow",
+      "author": "Pr. Moacir Amaro",
+      "og:type": "article",
+      "og:title": "Todos os caminhos levam a Deus? | Evangelismo Digital",
+      "og:description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+      "og:image": "https://www.findhope.digital/caminhos.webp",
+      "og:url": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Todos os caminhos levam a Deus? | Evangelismo Digital",
+      "twitter:description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+      "twitter:image": "https://www.findhope.digital/caminhos.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.findhope.digital/#organization",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/logo.png"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@digitalevangelism1"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.findhope.digital/#website",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.findhope.digital/#autor-moacir-amaro",
+          "name": "Moacir Amaro",
+          "honorificPrefix": "Pr."
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus#webpage",
+          "url": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus",
+          "name": "Todos os caminhos levam a Deus?",
+          "description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          },
+          "breadcrumb": {
+            "@id": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.findhope.digital"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Artigos",
+              "item": "https://www.findhope.digital/artigos"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Todos os caminhos levam a Deus?",
+              "item": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus"
+            }
+          ]
+        },
+        {
+          "@type": "Article",
+          "@id": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus#article",
+          "headline": "Todos os caminhos levam a Deus?",
+          "description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/caminhos.webp",
+            "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
+          },
+          "datePublished": "2025-11-01T00:00:00.000Z",
+          "dateModified": "2026-12-13T00:00:00.000Z",
+          "inLanguage": "pt-BR",
+          "author": {
+            "@id": "https://www.findhope.digital/#autor-moacir-amaro"
+          },
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          },
+          "mainEntityOfPage": {
+            "@id": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus#webpage"
+          },
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          }
+        }
+      ]
+    }
+  },
+  "/artigo/se-deus-e-bom-por-que-existe-o-mal": {
+    "title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+    "lang": "pt-BR",
+    "canonical": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal",
+    "meta": {
+      "description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+      "robots": "index, follow",
+      "author": "Pr. Moacir Amaro",
+      "og:type": "article",
+      "og:title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+      "og:description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+      "og:image": "https://www.findhope.digital/o-mal.webp",
+      "og:url": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal",
+      "og:site_name": "Evangelismo Digital",
+      "og:locale": "pt_BR",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+      "twitter:description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+      "twitter:image": "https://www.findhope.digital/o-mal.webp"
+    },
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.findhope.digital/#organization",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/logo.png"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@digitalevangelism1"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.findhope.digital/#website",
+          "name": "Evangelismo Digital",
+          "url": "https://www.findhope.digital",
+          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.findhope.digital/#autor-moacir-amaro",
+          "name": "Moacir Amaro",
+          "honorificPrefix": "Pr."
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal#webpage",
+          "url": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal",
+          "name": "Se Deus é bom, por que o mal existe?",
+          "description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          },
+          "breadcrumb": {
+            "@id": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.findhope.digital"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Artigos",
+              "item": "https://www.findhope.digital/artigos"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Se Deus é bom, por que o mal existe?",
+              "item": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal"
+            }
+          ]
+        },
+        {
+          "@type": "Article",
+          "@id": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal#article",
+          "headline": "Se Deus é bom, por que o mal existe?",
+          "description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://www.findhope.digital/o-mal.webp",
+            "caption": "Imagem de uma mulher segurando a bíblia com as mãos"
+          },
+          "datePublished": "2025-11-01T00:00:00.000Z",
+          "dateModified": "2026-12-13T00:00:00.000Z",
+          "inLanguage": "pt-BR",
+          "author": {
+            "@id": "https://www.findhope.digital/#autor-moacir-amaro"
+          },
+          "publisher": {
+            "@id": "https://www.findhope.digital/#organization"
+          },
+          "mainEntityOfPage": {
+            "@id": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal#webpage"
+          },
+          "isPartOf": {
+            "@id": "https://www.findhope.digital/#website"
+          }
+        }
+      ]
     }
   }
 }

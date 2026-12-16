@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildJsonLd, buildMetadata, serializeJsonLd } from '@/lib/seo'
+import { buildMetadata } from '@/lib/seo'
+import { serializeJsonLd } from '@/lib/structuredData'
 import { absoluteUrl } from '@/lib/site'
 
 const article = {
@@ -29,7 +30,10 @@ describe('buildMetadata', () => {
       description: 'Argumentos.',
       authors: [{ name: 'Equipe' }],
       robots: { index: true, follow: true },
-      alternates: { canonical: 'https://www.findhope.digital/artigo/deusExiste' },
+      alternates: {
+        canonical: 'https://www.findhope.digital/artigo/deusExiste',
+        types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Evangelismo Digital: artigos' }] },
+      },
       openGraph: {
         type: 'article',
         title: 'Deus existe? | Evangelismo Digital',
@@ -38,6 +42,9 @@ describe('buildMetadata', () => {
         siteName: 'Evangelismo Digital',
         locale: 'pt_BR',
         images: [{ url: 'https://www.findhope.digital/deus-existe.webp', alt: 'Uma galáxia' }],
+        publishedTime: '2025-11-01T00:00:00.000Z',
+        modifiedTime: '2025-12-06T00:00:00.000Z',
+        authors: ['Equipe'],
       },
       twitter: {
         card: 'summary_large_image',
@@ -56,39 +63,12 @@ describe('buildMetadata', () => {
   })
 })
 
-describe('buildJsonLd', () => {
-  it('describes an article with its dates, publisher and main entity', () => {
-    expect(buildJsonLd(article)).toEqual({
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: 'Deus existe? | Evangelismo Digital',
-      description: 'Argumentos.',
-      image: { '@type': 'ImageObject', url: 'https://www.findhope.digital/deus-existe.webp', caption: 'Uma galáxia' },
-      url: 'https://www.findhope.digital/artigo/deusExiste',
-      inLanguage: 'pt-BR',
-      author: { '@type': 'Organization', name: 'Equipe' },
-      datePublished: '2025-11-01T00:00:00.000Z',
-      dateModified: '2025-12-06T00:00:00.000Z',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Evangelismo Digital',
-        logo: { '@type': 'ImageObject', url: 'https://www.findhope.digital/logo.png' },
-      },
-      mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.findhope.digital/artigo/deusExiste' },
-    })
-  })
+describe('article dates', () => {
+  it('stay out of the Open Graph tags of a page that is not an article', () => {
+    const metadata = buildMetadata({ title: 'Página', description: 'd', path: '/x', datePublished: '2025-11-01', dateModified: '2025-12-06' })
 
-  it('uses the publication date as the modification date when there is none', () => {
-    expect(buildJsonLd({ ...article, dateModified: undefined }).dateModified).toBe('2025-11-01T00:00:00.000Z')
-  })
-
-  it('adds no article fields to a plain page, nor to an article without a publication date', () => {
-    const page = buildJsonLd({ title: 'Página', description: 'd', path: '/x' })
-    expect(page['@type']).toBe('WebPage')
-    expect(page).not.toHaveProperty('datePublished')
-    expect(page.image).toEqual({ '@type': 'ImageObject', url: 'https://www.findhope.digital/default-article-image.webp' })
-
-    expect(buildJsonLd({ ...article, datePublished: undefined })).not.toHaveProperty('publisher')
+    expect(metadata.openGraph).not.toHaveProperty('publishedTime')
+    expect(metadata.openGraph).not.toHaveProperty('modifiedTime')
   })
 })
 

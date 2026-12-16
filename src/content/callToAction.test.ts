@@ -4,7 +4,7 @@ import { articlesIndex } from '@/content/articlesIndex'
 
 describe('getCallToActionContent', () => {
   it('returns the article-specific content for a known slug', () => {
-    expect(getCallToActionContent('caminhos')).toBe(callToActionContent.caminhos)
+    expect(getCallToActionContent('todos-os-caminhos-levam-a-deus')).toBe(callToActionContent['todos-os-caminhos-levam-a-deus'])
   })
 
   it('falls back to default for a missing or unknown slug', () => {

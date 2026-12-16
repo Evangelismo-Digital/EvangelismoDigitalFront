@@ -33,7 +33,7 @@ export async function expectNoHorizontalOverflow(page: Page) {
   expect(overflow, 'page wider than the viewport').toBeLessThanOrEqual(0)
 }
 
-/** Searches for churches near CEP 24020-085 in the home page's (or an article's) church search. */
+/** Searches for churches near CEP 24020-085 in the church search of the page that is open (finder page or an article). */
 export async function searchChurches(page: Page) {
   const section = page.locator('section#encontre-uma-igreja')
   await section.getByLabel('CEP').fill('24020085')
@@ -45,9 +45,11 @@ export async function searchChurches(page: Page) {
 /** The pages every screen and accessibility check visits. */
 export const PAGES = [
   { name: 'home', path: '/' },
-  { name: 'artigo-caminhos', path: '/artigo/caminhos' },
-  { name: 'artigo-deus-existe', path: '/artigo/deusExiste' },
-  { name: 'artigo-o-mal', path: '/artigo/oMal' },
+  { name: 'artigos', path: '/artigos' },
+  { name: 'encontre-uma-igreja', path: '/encontre-uma-igreja' },
+  { name: 'artigo-caminhos', path: '/artigo/todos-os-caminhos-levam-a-deus' },
+  { name: 'artigo-deus-existe', path: '/artigo/deus-existe' },
+  { name: 'artigo-o-mal', path: '/artigo/se-deus-e-bom-por-que-existe-o-mal' },
   { name: 'privacidade', path: '/privacidade' },
   { name: 'nao-encontrado', path: '/artigo/inexistente' },
 ] as const

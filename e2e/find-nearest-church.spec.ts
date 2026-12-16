@@ -67,10 +67,10 @@ test.describe('Find nearest church', () => {
     })
     const { backendUrls } = await mockNetwork(page)
 
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await section(page).scrollIntoViewIfNeeded()
 
-    await expect(section(page).getByText('digite seu CEP para se conectar com nossa equipe de voluntários e com igrejas perto de você.')).toBeVisible()
+    await expect(section(page).getByText('Leva menos de um minuto: CEP, e-mail e, se quiser, telefone.')).toBeVisible()
     await expect(section(page).getByText(/^CEP é o código postal de 8 números/)).toBeVisible()
     await expect(section(page).getByRole('link', { name: 'Consulte nos Correios (abre em nova aba)' }))
       .toHaveAttribute('href', 'https://buscacepinter.correios.com.br/app/endereco/index.php')
@@ -101,9 +101,23 @@ test.describe('Find nearest church', () => {
     await section(page).screenshot({ path: testInfo.outputPath('church-search-form.png') })
   })
 
+  test('also works at the bottom of the home page, in place, sending one lead', async ({ page }) => {
+    const { backendUrls, leads } = await mockNetwork(page)
+
+    await page.goto('/')
+    await expect(page.locator('main section[id]').last()).toHaveAttribute('id', 'encontre-uma-igreja')
+    await section(page).scrollIntoViewIfNeeded()
+    await search(page, '24020-085')
+
+    await expect(cards(page)).toHaveCount(5)
+    expect(new URL(page.url()).pathname).toBe('/')
+    expect(backendUrls).toEqual([NEAREST_URL])
+    await expect.poll(() => leads.length).toBe(1)
+  })
+
   test('masks the CEP while typing', async ({ page }) => {
     await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     const cep = section(page).getByLabel('CEP')
     await cep.pressSequentially('24020085')
@@ -113,7 +127,7 @@ test.describe('Find nearest church', () => {
 
   test('validates the CEP without calling the backend', async ({ page }) => {
     const { backendUrls } = await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await search(page, '2402')
 
@@ -123,7 +137,7 @@ test.describe('Find nearest church', () => {
 
   test('lists the five nearest churches with exact-point and directions links', async ({ page }, testInfo) => {
     const { backendUrls, leads } = await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await search(page, '24020-085')
 
@@ -152,7 +166,7 @@ test.describe('Find nearest church', () => {
 
   test('brings the list into view after a search, below the fixed menu and inside the search card', async ({ page }, testInfo) => {
     await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await section(page).getByLabel('CEP').scrollIntoViewIfNeeded()
 
     await search(page, '24020085')
@@ -187,7 +201,7 @@ test.describe('Find nearest church', () => {
 
   test('opens directions from the searched CEP when the card itself is tapped', async ({ page }) => {
     await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
 
     // The heading is covered by the stretched directions link; force a real click at its position.
@@ -201,7 +215,7 @@ test.describe('Find nearest church', () => {
 
   test('opens directions from the searched CEP, not the exact point, from "Como chegar"', async ({ page }) => {
     await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
 
     const popupPromise = page.waitForEvent('popup')
@@ -214,7 +228,7 @@ test.describe('Find nearest church', () => {
 
   test('touch targets are at least 44px tall', async ({ page }) => {
     await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
     await expect(cards(page)).toHaveCount(5)
 
@@ -227,7 +241,7 @@ test.describe('Find nearest church', () => {
 
   test('sends the email and phone as a lead with the nearest church', async ({ page }) => {
     const { leads } = await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await section(page).getByLabel('Telefone (opcional)').pressSequentially('21987654321')
     await expect(section(page).getByLabel('Telefone (opcional)')).toHaveValue('(21) 98765-4321')
@@ -251,7 +265,7 @@ test.describe('Find nearest church', () => {
         ? route.fulfill(json(nearestResponse()))
         : route.fulfill(json({ message: 'Nenhuma igreja encontrada nas proximidades.', code: 'NO_NEARBY_CHURCHES_FOUND' }, 404))
     )
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await search(page, '24020085')
     await expect(section(page).getByRole('alert')).toHaveText(/Nenhuma igreja a até 10 km a pé desse CEP\./)
@@ -267,7 +281,7 @@ test.describe('Find nearest church', () => {
 
   test('switching to "Por transporte" after a search repeats it by transport', async ({ page }) => {
     const { backendUrls } = await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
     await expect(cards(page).first().getByText('450 m a pé')).toBeVisible()
 
@@ -281,7 +295,7 @@ test.describe('Find nearest church', () => {
     await mockNetwork(page, (route) =>
       route.fulfill(json({ message: 'Nenhuma igreja encontrada nas proximidades.', code: 'NO_NEARBY_CHURCHES_FOUND' }, 404))
     )
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await section(page).getByText('Por transporte', { exact: true }).click()
     await search(page, '24020085')
@@ -296,7 +310,7 @@ test.describe('Find nearest church', () => {
       calls += 1
       return route.fulfill(calls === 1 ? json({ message: 'x', code: 'RATE_LIMITED' }, 429) : json(nearestResponse()))
     })
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
 
     await search(page, '24020085')
     await expect(section(page).getByRole('alert')).toHaveText(/Muitas buscas seguidas/)
@@ -312,7 +326,7 @@ test.describe('Find nearest church', () => {
     const { backendUrls } = await mockNetwork(page, (route) =>
       route.fulfill(backendUp ? json(nearestResponse()) : json(null, 503))
     )
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
     await expect(cards(page)).toHaveCount(5)
     await expect
@@ -330,7 +344,7 @@ test.describe('Find nearest church', () => {
 
   test('the idle form has no WCAG A/AA violations', async ({ page }) => {
     await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '', '')
     await expect(section(page).getByRole('alert')).toHaveText(['Digite seu CEP.', 'Digite seu email.'])
 
@@ -345,7 +359,7 @@ test.describe('Find nearest church', () => {
 
   test('the section with results has no WCAG A/AA violations', async ({ page }) => {
     await mockNetwork(page)
-    await page.goto('/')
+    await page.goto('/encontre-uma-igreja')
     await search(page, '24020085')
     await expect(cards(page)).toHaveCount(5)
 

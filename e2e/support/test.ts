@@ -6,11 +6,12 @@ import { test as base, expect } from '@playwright/test'
  * so a spec clicking early on a loaded machine would fail for reasons no visitor can see.
  */
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  page: async ({ page, javaScriptEnabled }, use) => {
     const goto = page.goto.bind(page)
     page.goto = async (url, options) => {
       const response = await goto(url, options)
-      await page.locator('html[data-hydrated="true"]').waitFor({ state: 'attached' })
+      // Without JavaScript nothing hydrates: the page is exactly the server-rendered HTML.
+      if (javaScriptEnabled) await page.locator('html[data-hydrated="true"]').waitFor({ state: 'attached' })
       return response
     }
     await use(page)

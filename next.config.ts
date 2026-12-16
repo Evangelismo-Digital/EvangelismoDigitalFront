@@ -1,6 +1,7 @@
 import path from 'node:path'
 import createMDX from '@next/mdx'
 import type { NextConfig } from 'next'
+import { permanentRedirects } from './src/lib/redirects'
 
 const nextConfig: NextConfig = {
   // Public values, inlined into the client bundle under the names the project already uses
@@ -12,6 +13,9 @@ const nextConfig: NextConfig = {
   // E2E builds go to their own folder (fake backend URLs are inlined at build time), never over `.next`.
   distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
+  async redirects() {
+    return permanentRedirects()
+  },
   turbopack: {
     root: path.resolve(import.meta.dirname),
   },

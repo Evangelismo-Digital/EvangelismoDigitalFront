@@ -11,7 +11,16 @@ import { expect, test } from './support/test'
 const BASELINE_FILE = path.join(import.meta.dirname, 'baseline', 'seo.json')
 const UPDATE = process.env.CHARACTERIZE_UPDATE === '1'
 
-const ROUTES = ['/', '/artigo/caminhos', '/artigo/deusExiste', '/artigo/oMal', '/privacidade'] as const
+// Re-recorded on 2026-12-13 for the SEO/AEO work (descriptive slugs, new pages, one schema.org graph per page).
+const ROUTES = [
+  '/',
+  '/artigos',
+  '/encontre-uma-igreja',
+  '/artigo/deus-existe',
+  '/artigo/todos-os-caminhos-levam-a-deus',
+  '/artigo/se-deus-e-bom-por-que-existe-o-mal',
+  '/privacidade',
+] as const
 
 type HeadSnapshot = {
   title: string
@@ -90,19 +99,18 @@ test.describe('Characterization: SEO head per route', () => {
 })
 
 test.describe('Characterization: routes and links', () => {
-  test('the home page holds every section the navbar links to, in order', async ({ page }) => {
+  test('the navigation leads to the articles and church finder pages and to the home sections', async ({ page }) => {
     await page.goto('/')
 
-    for (const section of ['artigos', 'recursos', 'quem-somos', 'contato', 'encontre-uma-igreja']) {
-      await expect(page.locator(`a[href="/?section=${section}"]`).first()).toBeAttached()
+    for (const href of ['/artigos', '/?section=recursos', '/?section=quem-somos', '/?section=contato', '/encontre-uma-igreja']) {
+      await expect(page.locator(`a[href="${href}"]`).first()).toBeAttached()
     }
-    // Migration: the cards' headings moved from h2 to h3 under the new "Artigos" h2 (one h1 per page).
     await expect(page.getByRole('heading', { name: 'Deus existe?' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Encontre uma igreja perto de você' })).toBeAttached()
   })
 
   test('every article card leads to its article', async ({ page }) => {
-    for (const [title, slug] of [['Deus existe?', 'deusExiste']] as const) {
+    for (const [title, slug] of [['Deus existe?', 'deus-existe']] as const) {
       await page.goto('/')
       await page.getByRole('link', { name: title }).click()
       await expect(page).toHaveURL(new RegExp(`/artigo/${slug}$`))
@@ -111,7 +119,7 @@ test.describe('Characterization: routes and links', () => {
   })
 
   test('an article ends with the contact form and the church search', async ({ page }) => {
-    await page.goto('/artigo/caminhos')
+    await page.goto('/artigo/todos-os-caminhos-levam-a-deus')
 
     await expect(page.locator('[data-analytics-article]')).toBeVisible()
     await expect(page.getByLabel(/e-?mail/i).first()).toBeAttached()
@@ -146,18 +154,18 @@ test.describe('Characterization: routes and links', () => {
   test('browser back and forward move between the home page and an article', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('link', { name: 'Deus existe?' }).click()
-    await expect(page).toHaveURL(/\/artigo\/deusExiste$/)
+    await expect(page).toHaveURL(/\/artigo\/deus-existe$/)
 
     await page.goBack()
     await expect(page).toHaveURL(/\/$/)
     await expect(page.getByRole('heading', { name: 'Deus existe?' })).toBeVisible()
 
     await page.goForward()
-    await expect(page).toHaveURL(/\/artigo\/deusExiste$/)
+    await expect(page).toHaveURL(/\/artigo\/deus-existe$/)
   })
 
   test('reloading an article keeps it on screen', async ({ page }) => {
-    await page.goto('/artigo/oMal')
+    await page.goto('/artigo/se-deus-e-bom-por-que-existe-o-mal')
     const heading = await page.getByRole('heading', { level: 1 }).first().textContent()
 
     await page.reload()
@@ -183,9 +191,11 @@ test.describe('Characterization: crawler files', () => {
 
     expect(locs).toEqual([
       'https://www.findhope.digital',
-      'https://www.findhope.digital/artigo/caminhos',
-      'https://www.findhope.digital/artigo/deusExiste',
-      'https://www.findhope.digital/artigo/oMal',
+      'https://www.findhope.digital/artigo/deus-existe',
+      'https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal',
+      'https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus',
+      'https://www.findhope.digital/artigos',
+      'https://www.findhope.digital/encontre-uma-igreja',
       'https://www.findhope.digital/privacidade'
     ])
   })

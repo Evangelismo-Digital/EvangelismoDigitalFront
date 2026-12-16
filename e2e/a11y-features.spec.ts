@@ -79,7 +79,7 @@ test.describe('read aloud @a11y', () => {
         },
       })
     })
-    await openPage(page, '/artigo/caminhos')
+    await openPage(page, '/artigo/todos-os-caminhos-levam-a-deus')
 
     await page.getByRole('button', { name: 'Ouvir página' }).click()
 
@@ -88,8 +88,8 @@ test.describe('read aloud @a11y', () => {
     await expect.poll(() => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length)).toBe(4)
     const spoken = await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)
     expect(spoken[0]).toBe('Artigo')
-    expect(spoken[1]).toBe('Todos os Caminhos Levam a Deus?')
-    expect(spoken.join(' ')).not.toMatch(/Seções da página inicial|Nome:|Buscar igrejas/)
+    expect(spoken[1]).toBe('Todos os caminhos levam a Deus?')
+    expect(spoken.join(' ')).not.toMatch(/Navegação principal|Nome:|Buscar igrejas/)
     await expect(page.locator('[data-read-aloud-current]')).toHaveCount(1)
 
     await player.getByRole('button', { name: /Pausar/ }).click()

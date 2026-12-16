@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { DEFAULT_SHARE_IMAGE, SITE_LOCALE, SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site'
+import { DEFAULT_SHARE_IMAGE, SITE_NAME, absoluteUrl } from '@/lib/site'
 
 export interface PageSeo {
   title: string
@@ -10,7 +10,6 @@ export interface PageSeo {
   image?: string
   imageAlt?: string
   ogType?: 'website' | 'article'
-  schemaType?: 'WebPage' | 'Article'
   datePublished?: string
   dateModified?: string
   author?: string
@@ -18,8 +17,23 @@ export interface PageSeo {
 
 const fullTitle = (title: string) => `${title} | ${SITE_NAME}`
 
+/** The articles feed, linked from every page (repeated here: a page's `alternates` replaces the layout's). */
+export const FEED_LINK = { 'application/rss+xml': [{ url: '/feed.xml', title: `${SITE_NAME}: artigos` }] }
+
 /** Title, description, canonical, Open Graph and Twitter tags for a page (the same set the SPA wrote). */
-export function buildMetadata({ title, description, path, image, imageAlt, ogType = 'website', author = SITE_NAME }: PageSeo): Metadata {
+const toIso = (date?: string) => (date ? new Date(`${date}T00:00:00Z`).toISOString() : undefined)
+
+export function buildMetadata({
+  title,
+  description,
+  path,
+  image,
+  imageAlt,
+  ogType = 'website',
+  author = SITE_NAME,
+  datePublished,
+  dateModified,
+}: PageSeo): Metadata {
   const titleText = fullTitle(title)
   const url = absoluteUrl(path)
   const imageUrl = absoluteUrl(image ?? DEFAULT_SHARE_IMAGE)
@@ -29,7 +43,7 @@ export function buildMetadata({ title, description, path, image, imageAlt, ogTyp
     description,
     authors: [{ name: author }],
     robots: { index: true, follow: true },
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: FEED_LINK },
     openGraph: {
       type: ogType,
       title: titleText,
@@ -38,6 +52,11 @@ export function buildMetadata({ title, description, path, image, imageAlt, ogTyp
       siteName: SITE_NAME,
       locale: 'pt_BR',
       images: [{ url: imageUrl, ...(imageAlt && { alt: imageAlt }) }],
+      ...(ogType === 'article' && {
+        publishedTime: toIso(datePublished),
+        modifiedTime: toIso(dateModified ?? datePublished),
+        authors: [author],
+      }),
     },
     twitter: {
       card: 'summary_large_image',
@@ -46,44 +65,4 @@ export function buildMetadata({ title, description, path, image, imageAlt, ogTyp
       images: [imageUrl],
     },
   }
-}
-
-const toIso = (date?: string) => (date ? new Date(date).toISOString() : undefined)
-
-/** schema.org JSON-LD for a page; articles with a publication date also get dates, publisher and main entity. */
-export function buildJsonLd({ title, description, path, image, imageAlt, schemaType = 'WebPage', datePublished, dateModified, author = SITE_NAME }: PageSeo): Record<string, unknown> {
-  const url = absoluteUrl(path)
-  const published = toIso(datePublished)
-  const jsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': schemaType,
-    headline: fullTitle(title),
-    description,
-    image: {
-      '@type': 'ImageObject',
-      url: absoluteUrl(image ?? DEFAULT_SHARE_IMAGE),
-      ...(imageAlt && { caption: imageAlt }),
-    },
-    url,
-    inLanguage: SITE_LOCALE,
-    author: { '@type': 'Organization', name: author },
-  }
-
-  if (schemaType === 'Article' && published) {
-    jsonLd.datePublished = published
-    jsonLd.dateModified = toIso(dateModified) ?? published
-    jsonLd.publisher = {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
-    }
-    jsonLd.mainEntityOfPage = { '@type': 'WebPage', '@id': url }
-  }
-
-  return jsonLd
-}
-
-/** JSON for a `<script type="application/ld+json">`, with `<` escaped so content can never close the tag. */
-export function serializeJsonLd(data: Record<string, unknown>): string {
-  return JSON.stringify(data).replace(/</g, '\\u003c')
 }
