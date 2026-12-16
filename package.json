@@ -23,7 +23,8 @@
     "validate": "npm run typecheck && npm run lint && npm run test:coverage && npm run build && npm run test:e2e",
     "prepush": "bash scripts/prepush.sh",
     "test:keyboard": "playwright test --grep @keyboard",
-    "test:seo": "playwright test --grep @seo"
+    "test:seo": "playwright test --grep @seo",
+    "predev": "tsx scripts/dev-cache.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
