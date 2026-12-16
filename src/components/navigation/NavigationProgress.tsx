@@ -28,11 +28,14 @@ export function NavigationProgress() {
     document.addEventListener('click', onClick, true)
     // A page shown again from the back/forward cache is not loading anything.
     window.addEventListener('pageshow', finishNavigation)
+    // Teardown is unobservable: this lives in the root layout and never unmounts, a new instance starts idle (the URL
+    // effect below runs on mount) and a listener left behind would only repeat the same idempotent start/finish calls.
+    // Stryker disable next-line BlockStatement: see above
     return () => {
+      // Stryker disable next-line StringLiteral,BooleanLiteral,CallExpression: see above
       document.removeEventListener('click', onClick, true)
-      // Stryker disable next-line StringLiteral: a pageshow listener left behind only calls finishNavigation, which is idempotent
+      // Stryker disable next-line StringLiteral,CallExpression: see above
       window.removeEventListener('pageshow', finishNavigation)
-      finishNavigation()
     }
   }, [])
 

@@ -152,7 +152,7 @@ describe('navigation progress', () => {
     expect(status()).toHaveTextContent('Carregando página…')
   })
 
-  it('stops listening when it goes away, and a new one starts idle', () => {
+  it('starts idle when mounted again, whatever was loading before', () => {
     const progress = render(<NavigationProgress />)
     render(<SiteLink href="/artigos">Artigos</SiteLink>)
     fireEvent.click(screen.getByRole('link', { name: 'Artigos' }))
