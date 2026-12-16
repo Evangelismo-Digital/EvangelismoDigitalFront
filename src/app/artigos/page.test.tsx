@@ -19,7 +19,7 @@ describe('articles page (/artigos)', () => {
     expect(screen.getByText(/^Reflexões curtas que respondem/)).toBeInTheDocument()
   })
 
-  it('lists every article with its summary, author and date, each linking to the article', () => {
+  it('lists every article with its full summary, author and date, each card one link named by its title', () => {
     render(<ArticlesPage />)
 
     const items = within(screen.getByRole('list', { name: 'Todos os artigos' })).getAllByRole('listitem')
@@ -27,14 +27,12 @@ describe('articles page (/artigos)', () => {
     items.forEach((item, index) => {
       const [title, href] = ARTICLES[index]
       expect(within(item).getByRole('heading', { level: 2, name: title })).toBeInTheDocument()
+      // The whole card is the click target (a stretched link): one tab stop, no hidden duplicate link.
+      expect(item.querySelectorAll('a')).toHaveLength(1)
       expect(within(item).getByRole('link', { name: title })).toHaveAttribute('href', href)
       expect(item).toHaveTextContent('Por Pr. Moacir Amaro · Atualizado em 13 de dezembro de 2026')
-      // The second link to the article (the "Ler o artigo" arrow) is for the pointer only: hidden and out of the tab order.
-      const arrow = item.querySelector('a[aria-hidden="true"]')
-      expect(arrow).toHaveAttribute('href', href)
-      expect(arrow).toHaveAttribute('tabindex', '-1')
     })
-    expect(items[0]).toHaveTextContent(/argumento cosmológico/)
+    expect(items[0]).toHaveTextContent(/argumento cosmológico .* aponta para um Criador\)\./)
   })
 
   it('loads the first image right away (the largest paint on phones) and the others lazily', () => {
