@@ -38,6 +38,15 @@ describe('SiteHeader', () => {
     expect(links.filter((link) => link.getAttribute('aria-current') === 'page').map((link) => link.textContent)).toEqual([current])
   })
 
+  it('shows the logo as the name alone, at every screen width (no icon)', () => {
+    render(<SiteHeader />)
+
+    const logo = screen.getByRole('link', { name: 'ApologetIA, página inicial' })
+    expect(logo.querySelector('img')).toBeNull()
+    expect(logo).toHaveTextContent(/^ApologetIA$/)
+    expect(logo.querySelector('.sr-only, [class*="sr-only"]')).toBeNull()
+  })
+
   it('marks nothing on the plain home page, an article, or in the static fallback', () => {
     setUrl('/')
     const { unmount: unmountHome } = render(<SiteHeader />)

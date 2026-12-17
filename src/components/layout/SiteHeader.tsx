@@ -1,7 +1,6 @@
 'use client'
 
 import { Menu } from 'lucide-react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { BrandName } from '@/components/layout/BrandName'
 import { usePathname, useSearchParams } from 'next/navigation'
@@ -84,9 +83,8 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <div className="mx-auto flex h-full max-w-6xl items-center gap-2 px-4 sm:px-6">
-        <Link href="/" aria-label="ApologetIA, página inicial" className="mr-auto flex min-h-11 items-center gap-2.5 rounded-md lg:mr-0">
-          <Image src="/logo.png" alt="" width={32} height={28} loading="eager" className="h-7 w-auto" />
-          <span className="text-lg font-bold tracking-tight whitespace-nowrap text-primary max-[359px]:sr-only sm:text-xl">
+        <Link href="/" aria-label="ApologetIA, página inicial" className="mr-auto flex min-h-11 items-center rounded-md lg:mr-0">
+          <span className="text-lg font-bold tracking-tight whitespace-nowrap text-primary sm:text-xl">
             <BrandName />
           </span>
         </Link>

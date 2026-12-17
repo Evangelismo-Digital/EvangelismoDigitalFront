@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { CookiePreferencesButton } from '@/components/consent/CookiePreferencesButton'
 import { SocialIcon, type SocialNetwork } from '@/components/layout/SocialIcons'
@@ -21,8 +20,7 @@ export function SiteFooter() {
     <footer className="mt-auto bg-navy-deep text-on-navy">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="col-span-2 max-w-sm md:col-span-1">
-          <p className="flex items-center gap-2.5 text-base font-bold text-white">
-            <Image src="/logo.png" alt="" width={32} height={28} className="h-7 w-auto" />
+          <p className="text-lg font-bold text-white">
             <BrandName onNavy />
           </p>
           <p className="mt-3 text-sm leading-relaxed text-on-navy-muted">{BRAND_DESCRIPTION}</p>
