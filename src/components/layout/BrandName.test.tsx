@@ -7,6 +7,7 @@ describe('BrandName', () => {
     const { container } = render(<BrandName />)
 
     expect(container).toHaveTextContent(/^ApologetIA$/)
+    expect(screen.getByText('Apologet')).toHaveClass('italic')
     expect(screen.getByText('IA')).toHaveClass('text-brand', 'font-wordmark', 'font-bold')
     expect(screen.getByText('IA')).not.toHaveClass('italic')
     // A space's width between "Apologet" and "IA", drawn as a margin: the text stays one word.

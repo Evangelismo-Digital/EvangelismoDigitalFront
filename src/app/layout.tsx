@@ -14,6 +14,8 @@ import './globals.css'
 
 const dmSans = DM_Sans({
   subsets: ['latin', 'latin-ext'],
+  // The real italic (the "Apologet" of the wordmark, <em> in articles) instead of a slanted upright.
+  style: ['normal', 'italic'],
   variable: '--font-dm-sans',
   display: 'swap',
 })
