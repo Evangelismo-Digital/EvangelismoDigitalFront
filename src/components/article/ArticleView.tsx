@@ -12,12 +12,12 @@ interface ArticleViewProps {
 }
 
 /**
- * An article, answer first: breadcrumb, title, byline and dates, then the summary ("Em resumo") before the
- * cover and the full text, with a table of contents for its sections.
+ * An article: breadcrumb, title, short description, byline and dates, then a table of contents for its sections,
+ * the cover and the full text. (The frontmatter `summary` is not shown here; it feeds /llms.txt and the RSS feed.)
  */
 export function ArticleView({ article, outline }: ArticleViewProps) {
   const { frontmatter, Content } = article
-  const { title, description, summary, author, datePublished, dateModified, imgArticle, imgAlt } = frontmatter
+  const { title, description, author, datePublished, dateModified, imgArticle, imgAlt } = frontmatter
 
   return (
     <article data-analytics-article className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
@@ -43,15 +43,6 @@ export function ArticleView({ article, outline }: ArticleViewProps) {
           )}
         </p>
       </header>
-
-      {summary && (
-        <section aria-labelledby="article-summary-title" className="mt-8 rounded-xl border-l-4 border-brand bg-brand-soft p-5 sm:p-6">
-          <h2 id="article-summary-title" className="text-sm font-bold tracking-wide text-brand-strong uppercase">
-            Em resumo
-          </h2>
-          <p className="mt-2 text-base leading-relaxed text-foreground sm:text-lg">{summary}</p>
-        </section>
-      )}
 
       <TableOfContents outline={outline} />
 

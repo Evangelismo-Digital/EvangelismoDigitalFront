@@ -10,16 +10,18 @@ const ARTICLES = [
   ['Se Deus é bom, por que o mal existe?', '/artigo/se-deus-e-bom-por-que-existe-o-mal'],
 ]
 
+const SUBTITLES = ['A razão pode nos levar a Deus?', 'Nem todos os caminhos levam aonde você pensa...', 'Uma resposta para a dor e o sofrimento no mundo']
+
 describe('articles page (/artigos)', () => {
-  it('says what the articles are about, answer first, under one h1', () => {
+  it('says what the articles are about under one h1, with no lead paragraph', () => {
     render(<ArticlesPage />)
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Artigos sobre fé, Deus e o sentido da vida')
-    expect(screen.getByText(/^Reflexões curtas que respondem/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Diversos artigos sobre a razão, ciência e a fé cristã$/)
+    expect(screen.queryByText(/Reflexões curtas que respondem/)).not.toBeInTheDocument()
   })
 
-  it('lists every article with its full summary, author and date, each card one link named by its title', () => {
+  it('lists every article with author, date and its short subtitle (no summary), each card one link named by its title', () => {
     render(<ArticlesPage />)
 
     const items = within(screen.getByRole('list', { name: 'Todos os artigos' })).getAllByRole('listitem')
@@ -30,9 +32,11 @@ describe('articles page (/artigos)', () => {
       // The whole card is the click target (a stretched link): one tab stop, no hidden duplicate link.
       expect(item.querySelectorAll('a')).toHaveLength(1)
       expect(within(item).getByRole('link', { name: title })).toHaveAttribute('href', href)
-      expect(item.querySelector('p')).toHaveTextContent(/^Por Pr\. Moacir Amaro · Atualizado em 13 de dezembro de 2026$/)
+      const [byline, subtitle] = [...item.querySelectorAll('p')].map((paragraph) => paragraph.textContent)
+      expect(byline).toBe('Por Pr. Moacir Amaro · Atualizado em 13 de dezembro de 2026')
+      expect(subtitle).toBe(SUBTITLES[index])
     })
-    expect(items[0]).toHaveTextContent(/argumento cosmológico .* aponta para um Criador\)\./)
+    expect(items[0]).not.toHaveTextContent(/argumento cosmológico/)
   })
 
   it('loads the first image right away (the largest paint on phones) and the others lazily', () => {
@@ -64,7 +68,8 @@ describe('articles page (/artigos)', () => {
   })
 
   it('has its own title, description and canonical URL', () => {
-    expect(metadata.title).toEqual({ absolute: 'Artigos sobre fé, Deus e o sentido da vida | ApologetIA' })
+    expect(metadata.title).toEqual({ absolute: 'Diversos artigos sobre a razão, ciência e a fé cristã | ApologetIA' })
+    // The removed lead paragraph lives on as the meta description (search snippet).
     expect(metadata.description).toMatch(/^Reflexões curtas que respondem/)
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/artigos')
   })
