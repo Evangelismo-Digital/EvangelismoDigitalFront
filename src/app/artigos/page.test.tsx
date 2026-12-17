@@ -17,7 +17,7 @@ describe('articles page (/artigos)', () => {
     render(<ArticlesPage />)
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Diversos artigos sobre a razão, ciência e a fé cristã$/)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Diversos artigos sobre ciência, razão e a fé cristã$/)
     expect(screen.queryByText(/Reflexões curtas que respondem/)).not.toBeInTheDocument()
   })
 
@@ -68,7 +68,7 @@ describe('articles page (/artigos)', () => {
   })
 
   it('has its own title, description and canonical URL', () => {
-    expect(metadata.title).toEqual({ absolute: 'Diversos artigos sobre a razão, ciência e a fé cristã | ApologetIA' })
+    expect(metadata.title).toEqual({ absolute: 'Diversos artigos sobre ciência, razão e a fé cristã | ApologetIA' })
     // The removed lead paragraph lives on as the meta description (search snippet).
     expect(metadata.description).toMatch(/^Reflexões curtas que respondem/)
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/artigos')

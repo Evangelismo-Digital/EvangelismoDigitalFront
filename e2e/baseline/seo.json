@@ -201,7 +201,7 @@
     }
   },
   "/artigos": {
-    "title": "Diversos artigos sobre a razão, ciência e a fé cristã | ApologetIA",
+    "title": "Diversos artigos sobre ciência, razão e a fé cristã | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital/artigos",
     "meta": {
@@ -209,14 +209,14 @@
       "robots": "index, follow",
       "author": "ApologetIA",
       "og:type": "website",
-      "og:title": "Diversos artigos sobre a razão, ciência e a fé cristã | ApologetIA",
+      "og:title": "Diversos artigos sobre ciência, razão e a fé cristã | ApologetIA",
       "og:description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
       "og:image": "https://www.findhope.digital/default-article-image.webp",
       "og:url": "https://www.findhope.digital/artigos",
       "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Diversos artigos sobre a razão, ciência e a fé cristã | ApologetIA",
+      "twitter:title": "Diversos artigos sobre ciência, razão e a fé cristã | ApologetIA",
       "twitter:description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
       "twitter:image": "https://www.findhope.digital/default-article-image.webp"
     },
@@ -252,7 +252,7 @@
           "@type": "CollectionPage",
           "@id": "https://www.findhope.digital/artigos#webpage",
           "url": "https://www.findhope.digital/artigos",
-          "name": "Diversos artigos sobre a razão, ciência e a fé cristã",
+          "name": "Diversos artigos sobre ciência, razão e a fé cristã",
           "description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
           "inLanguage": "pt-BR",
           "isPartOf": {
@@ -303,7 +303,7 @@
             {
               "@type": "ListItem",
               "position": 2,
-              "name": "Diversos artigos sobre a razão, ciência e a fé cristã",
+              "name": "Diversos artigos sobre ciência, razão e a fé cristã",
               "item": "https://www.findhope.digital/artigos"
             }
           ]

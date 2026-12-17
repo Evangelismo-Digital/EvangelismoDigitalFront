@@ -9,7 +9,7 @@ import { buildMetadata, type PageSeo } from '@/lib/seo'
 import { ARTICLES_CRUMB, HOME_CRUMB, collectionPageGraph } from '@/lib/structuredData'
 
 const SEO: PageSeo = {
-  title: 'Diversos artigos sobre a razão, ciência e a fé cristã',
+  title: 'Diversos artigos sobre ciência, razão e a fé cristã',
   description:
     'Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?',
   path: '/artigos',
