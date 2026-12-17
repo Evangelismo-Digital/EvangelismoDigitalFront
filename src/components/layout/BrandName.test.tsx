@@ -10,8 +10,8 @@ describe('BrandName', () => {
     expect(screen.getByText('Apologet')).toHaveClass('italic')
     expect(screen.getByText('IA')).toHaveClass('text-brand', 'font-wordmark', 'font-bold')
     expect(screen.getByText('IA')).not.toHaveClass('italic')
-    // A space's width between "Apologet" and "IA", drawn as a margin: the text stays one word.
-    expect(screen.getByText('IA')).toHaveClass('ml-[0.25em]')
+    // "Apologet" and "IA" sit together, with no gap.
+    expect(screen.getByText('IA').className).not.toMatch(/\bm[lx]-/)
   })
 
   it('uses the lighter orange that keeps AA contrast on the navy footer', () => {
