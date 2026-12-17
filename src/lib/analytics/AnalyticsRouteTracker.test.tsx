@@ -63,7 +63,7 @@ beforeEach(() => {
   now = 1000
   vi.spyOn(performance, 'now').mockImplementation(() => now)
   vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(800)
-  document.title = 'Evangelismo Digital'
+  document.title = 'ApologetIA'
 })
 
 afterEach(() => {
@@ -93,7 +93,7 @@ describe('page views', () => {
     visit('/?section=contato&utm_source=x')
     await viewed()
 
-    expect(tracked()).toEqual([{ eventType: 'page_view', path: '/', title: 'Evangelismo Digital', payload: undefined }])
+    expect(tracked()).toEqual([{ eventType: 'page_view', path: '/', title: 'ApologetIA', payload: undefined }])
   })
 
   it('on navigation, closes the previous view before the next one, with the visible time', async () => {
@@ -109,7 +109,7 @@ describe('page views', () => {
       ['page_exit', '/'],
       ['page_view', '/privacidade'],
     ])
-    expect(ofType('page_exit')[0]).toMatchObject({ durationMs: 4500, title: 'Evangelismo Digital' })
+    expect(ofType('page_exit')[0]).toMatchObject({ durationMs: 4500, title: 'ApologetIA' })
   })
 
   it('does not record a new view for a query-only change', async () => {

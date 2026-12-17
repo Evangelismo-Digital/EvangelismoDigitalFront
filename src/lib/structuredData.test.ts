@@ -52,12 +52,12 @@ describe('the organization', () => {
 
     expect(organization).toMatchObject({
       '@id': 'https://www.findhope.digital/#organization',
-      name: 'Evangelismo Digital',
+      name: 'ApologetIA',
       url: 'https://www.findhope.digital',
       logo: { '@type': 'ImageObject', url: 'https://www.findhope.digital/logo.png' },
       sameAs: ['https://www.tiktok.com/@digitalevangelism1'],
     })
-    expect(organization.description).toMatch(/^O Evangelismo Digital é um projeto cristão/)
+    expect(organization.description).toMatch(/^O ApologetIA é um projeto cristão/)
     expect(ORGANIZATION_ID).toBe('https://www.findhope.digital/#organization')
   })
 })
@@ -187,8 +187,8 @@ describe('ids and optional parts', () => {
 
   it('describes the home page with the brand name and definition when given nothing else', () => {
     expect(one(homePageGraph(), 'WebPage')).toMatchObject({
-      name: 'Evangelismo Digital',
-      description: expect.stringMatching(/^O Evangelismo Digital é um projeto cristão/) as unknown,
+      name: 'ApologetIA',
+      description: expect.stringMatching(/^O ApologetIA é um projeto cristão/) as unknown,
     })
   })
 

@@ -28,7 +28,7 @@ export const CHURCH_FINDER_FAQ: FaqItem[] = [
   },
   {
     question: 'Quais igrejas aparecem na busca?',
-    answer: 'As igrejas cadastradas pela equipe do Evangelismo Digital que ficam mais perto do CEP informado.',
+    answer: 'As igrejas cadastradas pela equipe do ApologetIA que ficam mais perto do CEP informado.',
   },
   {
     question: 'E se não houver igreja perto do meu CEP?',
@@ -43,14 +43,14 @@ export const CHURCH_FINDER_FAQ: FaqItem[] = [
   {
     question: 'O que acontece com os meus dados?',
     answer:
-      'O CEP, o e-mail e o telefone vão apenas para a equipe do Evangelismo Digital, pelo serviço Web3Forms, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade.',
+      'O CEP, o e-mail e o telefone vão apenas para a equipe do ApologetIA, pelo serviço Web3Forms, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade.',
     link: { href: '/privacidade', label: 'Ler a Política de privacidade' },
   },
 ]
 
 export const HOME_FAQ: FaqItem[] = [
   {
-    question: 'O que é o Evangelismo Digital?',
+    question: 'O que é o ApologetIA?',
     // The one brand definition, word for word, wherever the site says what it is.
     answer: BRAND_DESCRIPTION,
   },
@@ -62,7 +62,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     question: 'Quem escreve os artigos?',
-    answer: 'Os artigos são escritos pelo Pr. Moacir Amaro e publicados pelo Evangelismo Digital.',
+    answer: 'Os artigos são escritos pelo Pr. Moacir Amaro e publicados pelo ApologetIA.',
   },
   {
     question: 'Como encontro uma igreja perto de mim?',

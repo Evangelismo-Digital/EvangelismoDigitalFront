@@ -12,7 +12,7 @@ describe('/llms.txt', () => {
     const { response, text } = await read()
 
     expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8')
-    expect(text.startsWith(`# Evangelismo Digital\n\n> ${BRAND_DESCRIPTION}\n`)).toBe(true)
+    expect(text.startsWith(`# ApologetIA\n\n> ${BRAND_DESCRIPTION}\n`)).toBe(true)
   })
 
   it('points at the main pages and every article, with canonical URLs and what each one answers', async () => {

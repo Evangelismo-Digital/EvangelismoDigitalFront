@@ -85,7 +85,7 @@ test.describe('Characterization: SEO head per route', () => {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /findhope\.digital/)
       await expect.poll(() => page.title()).not.toBe('')
       if (route !== '/') {
-        await expect.poll(() => page.title()).not.toBe('Evangelismo Digital')
+        await expect.poll(() => page.title()).not.toBe('ApologetIA')
       }
 
       const head = await readHead(page)

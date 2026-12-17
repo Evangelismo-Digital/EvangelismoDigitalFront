@@ -11,13 +11,13 @@ describe('buildChurchSearchLeadFields', () => {
   it('describes the search with the formatted CEP and nearest church', () => {
     expect(buildChurchSearchLeadFields({ email: 'maria@email.com', phone: '21987654321', cep: '24020085', mode: 'pedestrian', nearestChurchName: 'Igreja Batista Central' })).toEqual({
       subject: 'Busca de igreja - CEP 24020-085',
-      from_name: 'Evangelismo Digital',
+      from_name: 'ApologetIA',
       email: 'maria@email.com',
       telefone: '(21) 98765-4321',
       cep: '24020-085',
       como_vai: 'a pé',
       igreja_mais_proxima: 'Igreja Batista Central',
-      message: 'Nova busca de igreja pelo site Evangelismo Digital:\n\nEmail: maria@email.com\nTelefone: (21) 98765-4321\nCEP: 24020-085\nComo vai: a pé\nIgreja mais próxima: Igreja Batista Central',
+      message: 'Nova busca de igreja pelo site ApologetIA:\n\nEmail: maria@email.com\nTelefone: (21) 98765-4321\nCEP: 24020-085\nComo vai: a pé\nIgreja mais próxima: Igreja Batista Central',
     })
   })
 

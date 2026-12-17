@@ -77,7 +77,7 @@ test('articles page: a grid of cards (1 column on phones, 2 on tablets, 3 from d
     expect(card.imageRight).toBeLessThanOrEqual(card.right + 1)
   }
   // The content starts where the header's logo starts.
-  const logoLeft = await page.getByRole('link', { name: 'Evangelismo Digital, página inicial' }).evaluate((el) => el.getBoundingClientRect().left)
+  const logoLeft = await page.getByRole('link', { name: 'ApologetIA, página inicial' }).evaluate((el) => el.getBoundingClientRect().left)
   expect(Math.abs(cards[0].left - logoLeft)).toBeLessThanOrEqual(1)
 })
 

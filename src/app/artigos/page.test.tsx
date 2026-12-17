@@ -64,7 +64,7 @@ describe('articles page (/artigos)', () => {
   })
 
   it('has its own title, description and canonical URL', () => {
-    expect(metadata.title).toEqual({ absolute: 'Artigos sobre fé, Deus e o sentido da vida | Evangelismo Digital' })
+    expect(metadata.title).toEqual({ absolute: 'Artigos sobre fé, Deus e o sentido da vida | ApologetIA' })
     expect(metadata.description).toMatch(/^Reflexões curtas que respondem/)
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/artigos')
   })

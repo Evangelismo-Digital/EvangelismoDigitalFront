@@ -40,12 +40,12 @@ describe('RootLayout', () => {
   })
 
   it('advertises the articles feed and repeats the brand definition in the footer', () => {
-    expect(metadata.alternates?.types).toEqual({ 'application/rss+xml': [{ url: '/feed.xml', title: 'Evangelismo Digital: artigos' }] })
+    expect(metadata.alternates?.types).toEqual({ 'application/rss+xml': [{ url: '/feed.xml', title: 'ApologetIA: artigos' }] })
     expect(doc.querySelector('footer')?.textContent).toContain(BRAND_DESCRIPTION)
   })
 
   it('has the site defaults for pages without their own metadata', () => {
-    expect(metadata.title).toBe('Evangelismo Digital')
+    expect(metadata.title).toBe('ApologetIA')
     expect(String(metadata.metadataBase)).toBe('https://www.findhope.digital/')
     expect(viewport.themeColor).toBe('#0d2b5c')
   })

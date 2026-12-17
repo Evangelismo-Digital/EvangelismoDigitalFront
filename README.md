@@ -1,4 +1,4 @@
-# Evangelismo Digital
+# ApologetIA
 
 Site de evangelismo digital publicado em [findhope.digital](https://www.findhope.digital): artigos sobre fé e razão, formulário de contato e busca das igrejas mais próximas por CEP.
 

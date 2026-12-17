@@ -63,10 +63,10 @@ test.describe('content without JavaScript @seo', () => {
     await page.goto('/')
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Respostas sobre Deus e a fé, e uma igreja perto de você')
-    await expect(page.getByText(/^O Evangelismo Digital é um projeto cristão/).first()).toBeVisible()
+    await expect(page.getByText(/^O ApologetIA é um projeto cristão/).first()).toBeVisible()
     await expect(page.locator('main a[href="/artigos"]').first()).toBeAttached()
     await expect(page.locator('main a[href="/encontre-uma-igreja"]').first()).toBeAttached()
-    await expect(page.getByRole('heading', { name: 'O que é o Evangelismo Digital?' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'O que é o ApologetIA?' })).toBeVisible()
   })
 
   test('the articles list and an article are fully readable', async ({ page }) => {
@@ -175,7 +175,7 @@ test.describe('crawler files @seo', () => {
   test('llms.txt and the RSS feed are served with their content types', async ({ request }) => {
     const llms = await request.get('/llms.txt')
     expect(llms.headers()['content-type']).toBe('text/plain; charset=utf-8')
-    expect(await llms.text()).toMatch(/^# Evangelismo Digital\n\n> O Evangelismo Digital é um projeto cristão/)
+    expect(await llms.text()).toMatch(/^# ApologetIA\n\n> O ApologetIA é um projeto cristão/)
 
     const feed = await request.get('/feed.xml')
     expect(feed.headers()['content-type']).toBe('application/rss+xml; charset=utf-8')

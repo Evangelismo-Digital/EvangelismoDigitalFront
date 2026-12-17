@@ -16,7 +16,7 @@ describe('SiteHeader', () => {
   it('links the logo and every section to the home page sections', () => {
     render(<SiteHeader />)
 
-    expect(screen.getByRole('link', { name: 'Evangelismo Digital, página inicial' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'ApologetIA, página inicial' })).toHaveAttribute('href', '/')
     expect(within(sectionsNav()).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
       ['Artigos', '/artigos'],
       ['Recursos', '/?section=recursos'],

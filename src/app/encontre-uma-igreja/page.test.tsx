@@ -54,7 +54,7 @@ describe('church finder page (/encontre-uma-igreja)', () => {
   })
 
   it('has its own title, description and canonical URL', () => {
-    expect(metadata.title).toEqual({ absolute: 'Encontre uma igreja perto de você pelo CEP | Evangelismo Digital' })
+    expect(metadata.title).toEqual({ absolute: 'Encontre uma igreja perto de você pelo CEP | ApologetIA' })
     expect(metadata.description).toMatch(/CEP/)
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/encontre-uma-igreja')
   })
