@@ -84,7 +84,9 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
     <header className="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <div className="mx-auto flex h-full max-w-6xl items-center gap-2 px-4 sm:px-6">
         <Link href="/" aria-label="ApologetIA, página inicial" className="mr-auto flex min-h-11 items-center rounded-md lg:mr-0">
-          <span className="text-lg font-bold tracking-tight whitespace-nowrap text-primary sm:text-xl">
+          {/* 19px bold on phones: WCAG "large text" (≥ 18.66px bold), so the orange "IA" keeps its required 3:1 even
+              when the translucent header passes over dark content (at 18px it would need 4.5:1 and drops to ~4.1). */}
+          <span className="text-[1.1875rem] font-bold tracking-tight whitespace-nowrap text-primary sm:text-xl">
             <BrandName />
           </span>
         </Link>
