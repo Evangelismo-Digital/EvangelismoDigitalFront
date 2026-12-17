@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Atkinson_Hyperlegible, DM_Sans, Instrument_Serif } from 'next/font/google'
+import { Atkinson_Hyperlegible, DM_Sans, Sora } from 'next/font/google'
 import { Suspense, type ReactNode } from 'react'
 import { CookieConsentBanner } from '@/components/consent/CookieConsentBanner'
 import { SiteFooter } from '@/components/layout/SiteFooter'
@@ -27,12 +27,11 @@ const readable = Atkinson_Hyperlegible({
   preload: false,
 })
 
-/** The "IA" of the ApologetIA wordmark (BrandName): an italic serif set into the sans name. In the header, so preloaded. */
-const wordmark = Instrument_Serif({
+/** The "IA" of the ApologetIA wordmark (BrandName): a geometric sans set into the DM Sans name. In the header, so preloaded. */
+const wordmark = Sora({
   subsets: ['latin'],
-  weight: '400',
-  style: 'italic',
-  variable: '--font-instrument-serif',
+  weight: '700',
+  variable: '--font-sora',
   display: 'swap',
 })
 

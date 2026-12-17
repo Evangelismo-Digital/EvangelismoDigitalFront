@@ -65,10 +65,9 @@ html[data-a11y-font-scale='130'] {
 html[data-a11y-readable-font='true'] {
   --font-active: var(--font-readable), var(--font-dm-sans);
 }
-/* "Fonte mais legível" also drops the wordmark's decorative italic serif. */
+/* "Fonte mais legível" also sets the wordmark's "IA" in the readable font. */
 html[data-a11y-readable-font='true'] .font-wordmark {
   font-family: inherit;
-  font-style: normal;
 }
 html[data-a11y-contrast='high'] {
   --background: #ffffff;
@@ -135,7 +134,7 @@ html[data-a11y-reduce-motion='true'] *::after {
 
 @theme inline {
   --font-sans: var(--font-active), ui-sans-serif, system-ui, sans-serif;
-  --font-wordmark: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-wordmark: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -7,7 +7,7 @@ import { BRAND_DESCRIPTION } from '@/content/brand'
 vi.mock('next/font/google', () => ({
   DM_Sans: () => ({ variable: 'font-dm-sans' }),
   Atkinson_Hyperlegible: () => ({ variable: 'font-readable' }),
-  Instrument_Serif: () => ({ variable: 'font-instrument-serif' }),
+  Sora: () => ({ variable: 'font-sora' }),
 }))
 vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).nextNavigationMock)
 
@@ -21,7 +21,7 @@ describe('RootLayout', () => {
 
   it('declares the page language and both font variables', () => {
     expect(doc.documentElement.getAttribute('lang')).toBe('pt-BR')
-    expect(doc.documentElement.className).toBe('font-dm-sans font-readable font-instrument-serif')
+    expect(doc.documentElement.className).toBe('font-dm-sans font-readable font-sora')
   })
 
   it('applies saved accessibility preferences in <head>, before anything is painted', () => {
