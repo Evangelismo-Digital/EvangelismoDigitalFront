@@ -38,13 +38,14 @@ describe('article page', () => {
     expect(within(trail).getByText('Deus existe?')).toHaveAttribute('aria-current', 'page')
   })
 
-  it('answers first: a summary of the article right under its title', async () => {
+  it('opens with its title and short description, with no "Em resumo" summary box', async () => {
     renderWithProviders(await ArticlePage(params('deus-existe')))
 
-    const summary = screen.getByRole('region', { name: 'Em resumo' })
-    expect(summary).toHaveTextContent(/^Em resumo.*argumento cosmológico/i)
-    const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Deus existe?')
+    expect(screen.queryByRole('region', { name: 'Em resumo' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Em resumo')).not.toBeInTheDocument()
+    // The summary text is no longer on the page.
+    expect(screen.getByRole('article')).not.toHaveTextContent(/O artigo apresenta dois argumentos/)
   })
 
   it('lists its sections in a table of contents whose links land on the headings', async () => {

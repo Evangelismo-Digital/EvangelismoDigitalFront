@@ -74,7 +74,7 @@ test.describe('content without JavaScript @seo', () => {
     await expect(page.getByRole('list', { name: 'Todos os artigos' }).getByRole('listitem')).toHaveCount(3)
 
     await page.goto('/artigo/se-deus-e-bom-por-que-existe-o-mal')
-    await expect(page.getByRole('region', { name: 'Em resumo' })).toContainText('Deus não criou o mal')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Se Deus é bom, por que o mal existe?')
     await expect(page.getByRole('heading', { level: 2, name: 'O mal nasce da escolha livre' })).toBeVisible()
     await expect(page.getByText('Por Pr. Moacir Amaro')).toBeVisible()
   })

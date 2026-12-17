@@ -81,13 +81,12 @@ function ArticlesLoadingScreen() {
   )
 }
 
-/** An article: heading, byline, the "Em resumo" box, the picture and the first paragraphs. */
+/** An article: heading, byline, the picture and the first paragraphs. */
 function ArticleLoadingScreen() {
   return (
     <LoadingScreen name="artigo" className="max-w-3xl">
       <PageHeading />
       <Skeleton className="mt-6 h-4 w-64" />
-      <Skeleton className="mt-8 h-28 rounded-xl" />
       <Skeleton className="mt-8 aspect-[3/2] rounded-2xl" />
       <div className="mt-10">
         <TextLines lines={6} />

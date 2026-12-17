@@ -65,7 +65,7 @@ test.describe('Navbar sections', () => {
     await sectionsNav(page).getByRole('link', { name: 'Artigos' }).click()
 
     await expect(page).toHaveURL(/\/artigos$/)
-    await expect(page.getByRole('heading', { level: 1, name: 'Artigos sobre fé, Deus e o sentido da vida' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Diversos artigos sobre a razão, ciência e a fé cristã' })).toBeVisible()
   })
 
   test('an old /?section=encontre-uma-igreja link still lands on the church search', async ({ page }) => {

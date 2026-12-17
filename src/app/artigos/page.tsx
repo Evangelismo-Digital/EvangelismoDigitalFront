@@ -9,7 +9,7 @@ import { buildMetadata, type PageSeo } from '@/lib/seo'
 import { ARTICLES_CRUMB, HOME_CRUMB, collectionPageGraph } from '@/lib/structuredData'
 
 const SEO: PageSeo = {
-  title: 'Artigos sobre fé, Deus e o sentido da vida',
+  title: 'Diversos artigos sobre a razão, ciência e a fé cristã',
   description:
     'Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?',
   path: '/artigos',
@@ -36,19 +36,17 @@ export default function ArticlesPage() {
         <header className="mt-6 max-w-3xl">
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Artigos</p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-primary sm:text-5xl sm:leading-[1.1]">{SEO.title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{SEO.description}</p>
         </header>
 
         <ul aria-label="Todos os artigos" className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map(({ card, article }, index) => {
-            const { summary, description, author, dateModified, datePublished } = article.frontmatter
+            const { author, dateModified, datePublished } = article.frontmatter
             const updated = dateModified ?? datePublished
             return (
               <li key={article.slug} className="flex">
                 <ArticleCard
                   article={card}
                   headingLevel={2}
-                  text={summary ?? description}
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                   // The first card's image is this page's largest paint on phones.
                   priority={index === 0}

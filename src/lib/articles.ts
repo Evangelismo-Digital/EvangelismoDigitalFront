@@ -18,7 +18,7 @@ export const articleFrontmatterSchema = z.object({
     .min(1)
     .refine((name) => findAuthor(name) !== undefined, 'unknown author (add them to src/content/authors.ts)')
     .optional(),
-  /** Answer-first summary shown under the title: the article's answer in two or three sentences. */
+  /** Answer-first summary: the article's answer in two or three sentences, for /llms.txt and the RSS feed (not shown on the page). */
   summary: z.string().min(1).optional(),
   imgMainCoverPage: z.string().startsWith('/').optional(),
   imgArticle: z.string().startsWith('/').optional(),

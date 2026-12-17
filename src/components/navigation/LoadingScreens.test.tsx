@@ -6,7 +6,7 @@ import { LoadingScreenFor } from '@/components/navigation/LoadingScreens'
 const SCREENS: [string, string, { cards?: number; width: string; blocks: number; breadcrumb: boolean }][] = [
   ['/', 'home', { width: 'max-w-6xl', blocks: 8, breadcrumb: false }],
   ['/artigos', 'artigos', { cards: 3, width: 'max-w-6xl', blocks: 27, breadcrumb: true }],
-  ['/artigo/deus-existe', 'artigo', { width: 'max-w-3xl', blocks: 15, breadcrumb: true }],
+  ['/artigo/deus-existe', 'artigo', { width: 'max-w-3xl', blocks: 14, breadcrumb: true }],
   ['/encontre-uma-igreja', 'encontre-uma-igreja', { width: 'max-w-6xl', blocks: 12, breadcrumb: true }],
   ['/privacidade', 'privacidade', { width: 'max-w-3xl', blocks: 15, breadcrumb: true }],
 ]
