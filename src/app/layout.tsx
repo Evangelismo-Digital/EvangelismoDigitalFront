@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Atkinson_Hyperlegible, DM_Sans } from 'next/font/google'
+import { Atkinson_Hyperlegible, DM_Sans, Instrument_Serif } from 'next/font/google'
 import { Suspense, type ReactNode } from 'react'
 import { CookieConsentBanner } from '@/components/consent/CookieConsentBanner'
 import { SiteFooter } from '@/components/layout/SiteFooter'
@@ -27,6 +27,15 @@ const readable = Atkinson_Hyperlegible({
   preload: false,
 })
 
+/** The "IA" of the ApologetIA wordmark (BrandName): an italic serif set into the sans name. In the header, so preloaded. */
+const wordmark = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: 'italic',
+  variable: '--font-instrument-serif',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
@@ -44,7 +53,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The accessibility boot script sets data-a11y-* on <html> before React hydrates.
-    <html lang="pt-BR" suppressHydrationWarning className={`${dmSans.variable} ${readable.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${dmSans.variable} ${readable.variable} ${wordmark.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
       </head>

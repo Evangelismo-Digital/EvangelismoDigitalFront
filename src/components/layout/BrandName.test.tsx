@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest'
 import { BrandName } from '@/components/layout/BrandName'
 
 describe('BrandName', () => {
-  it('reads as one word, "ApologetIA", with "IA" set apart in orange on light backgrounds', () => {
+  it('reads as one word, "ApologetIA", with "IA" set apart in an orange italic serif on light backgrounds', () => {
     const { container } = render(<BrandName />)
 
     expect(container).toHaveTextContent(/^ApologetIA$/)
-    expect(screen.getByText('IA')).toHaveClass('text-brand')
+    expect(screen.getByText('IA')).toHaveClass('text-brand', 'font-wordmark', 'italic')
   })
 
   it('uses the lighter orange that keeps AA contrast on the navy footer', () => {
