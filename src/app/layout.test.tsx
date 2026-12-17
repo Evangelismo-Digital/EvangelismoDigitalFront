@@ -7,6 +7,7 @@ import { BRAND_DESCRIPTION } from '@/content/brand'
 vi.mock('next/font/google', () => ({
   DM_Sans: () => ({ variable: 'font-dm-sans' }),
   Atkinson_Hyperlegible: () => ({ variable: 'font-readable' }),
+  Sora: () => ({ variable: 'font-sora' }),
 }))
 vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).nextNavigationMock)
 
@@ -20,7 +21,7 @@ describe('RootLayout', () => {
 
   it('declares the page language and both font variables', () => {
     expect(doc.documentElement.getAttribute('lang')).toBe('pt-BR')
-    expect(doc.documentElement.className).toBe('font-dm-sans font-readable')
+    expect(doc.documentElement.className).toBe('font-dm-sans font-readable font-sora')
   })
 
   it('applies saved accessibility preferences in <head>, before anything is painted', () => {
@@ -40,12 +41,12 @@ describe('RootLayout', () => {
   })
 
   it('advertises the articles feed and repeats the brand definition in the footer', () => {
-    expect(metadata.alternates?.types).toEqual({ 'application/rss+xml': [{ url: '/feed.xml', title: 'Evangelismo Digital: artigos' }] })
+    expect(metadata.alternates?.types).toEqual({ 'application/rss+xml': [{ url: '/feed.xml', title: 'ApologetIA: artigos' }] })
     expect(doc.querySelector('footer')?.textContent).toContain(BRAND_DESCRIPTION)
   })
 
   it('has the site defaults for pages without their own metadata', () => {
-    expect(metadata.title).toBe('Evangelismo Digital')
+    expect(metadata.title).toBe('ApologetIA')
     expect(String(metadata.metadataBase)).toBe('https://www.findhope.digital/')
     expect(viewport.themeColor).toBe('#0d2b5c')
   })

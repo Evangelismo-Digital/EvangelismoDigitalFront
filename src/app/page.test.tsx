@@ -85,7 +85,7 @@ describe('home page', () => {
 
     const faq = within(container.querySelector('#perguntas-frequentes') as HTMLElement)
     const questions = faq.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)
-    expect(questions).toContain('O que é o Evangelismo Digital?')
+    expect(questions).toContain('O que é o ApologetIA?')
     expect(questions).toContain('Quem escreve os artigos?')
 
     const scripts = container.querySelectorAll('script[type="application/ld+json"]')
@@ -96,7 +96,7 @@ describe('home page', () => {
   })
 
   it('has a title and description that say what the site offers', () => {
-    expect(metadata.title).toEqual({ absolute: 'Respostas sobre fé e uma igreja perto de você | Evangelismo Digital' })
+    expect(metadata.title).toEqual({ absolute: 'Respostas sobre fé e uma igreja perto de você | ApologetIA' })
     expect(metadata.description).toMatch(/^Artigos que respondem/)
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/')
   })

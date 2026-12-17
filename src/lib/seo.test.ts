@@ -26,20 +26,20 @@ describe('absoluteUrl', () => {
 describe('buildMetadata', () => {
   it('writes the full title, canonical, Open Graph and Twitter tags', () => {
     expect(buildMetadata(article)).toEqual({
-      title: { absolute: 'Deus existe? | Evangelismo Digital' },
+      title: { absolute: 'Deus existe? | ApologetIA' },
       description: 'Argumentos.',
       authors: [{ name: 'Equipe' }],
       robots: { index: true, follow: true },
       alternates: {
         canonical: 'https://www.findhope.digital/artigo/deusExiste',
-        types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Evangelismo Digital: artigos' }] },
+        types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'ApologetIA: artigos' }] },
       },
       openGraph: {
         type: 'article',
-        title: 'Deus existe? | Evangelismo Digital',
+        title: 'Deus existe? | ApologetIA',
         description: 'Argumentos.',
         url: 'https://www.findhope.digital/artigo/deusExiste',
-        siteName: 'Evangelismo Digital',
+        siteName: 'ApologetIA',
         locale: 'pt_BR',
         images: [{ url: 'https://www.findhope.digital/deus-existe.webp', alt: 'Uma galáxia' }],
         publishedTime: '2025-11-01T00:00:00.000Z',
@@ -48,7 +48,7 @@ describe('buildMetadata', () => {
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Deus existe? | Evangelismo Digital',
+        title: 'Deus existe? | ApologetIA',
         description: 'Argumentos.',
         images: ['https://www.findhope.digital/deus-existe.webp'],
       },
@@ -58,7 +58,7 @@ describe('buildMetadata', () => {
   it('defaults to a website page by the project, with the default share image', () => {
     const metadata = buildMetadata({ title: 'Página', description: 'd', path: '/x' })
 
-    expect(metadata.authors).toEqual([{ name: 'Evangelismo Digital' }])
+    expect(metadata.authors).toEqual([{ name: 'ApologetIA' }])
     expect(metadata.openGraph).toMatchObject({ type: 'website', images: [{ url: 'https://www.findhope.digital/default-article-image.webp' }] })
   })
 })

@@ -1,9 +1,9 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { CookiePreferencesButton } from '@/components/consent/CookiePreferencesButton'
 import { SocialIcon, type SocialNetwork } from '@/components/layout/SocialIcons'
 import { NAV_ITEMS } from '@/lib/navigation'
 import { BRAND_DESCRIPTION } from '@/content/brand'
+import { BrandName } from '@/components/layout/BrandName'
 import { SITE_NAME } from '@/lib/site'
 
 const SOCIAL_LINKS: Array<{ network: SocialNetwork; label: string; href: string; analytics?: string }> = [
@@ -20,9 +20,8 @@ export function SiteFooter() {
     <footer className="mt-auto bg-navy-deep text-on-navy">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="col-span-2 max-w-sm md:col-span-1">
-          <p className="flex items-center gap-2.5 text-base font-bold text-white">
-            <Image src="/logo.png" alt="" width={32} height={28} className="h-7 w-auto" />
-            {SITE_NAME}
+          <p className="text-lg font-bold text-white">
+            <BrandName onNavy />
           </p>
           <p className="mt-3 text-sm leading-relaxed text-on-navy-muted">{BRAND_DESCRIPTION}</p>
           <ul className="mt-5 flex gap-2" aria-label="Redes sociais">

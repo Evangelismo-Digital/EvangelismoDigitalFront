@@ -1,10 +1,8 @@
-import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
+import { ArticleCard } from '@/components/home/ArticleCard'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { articlesIndex, cardImageSrc } from '@/content/articlesIndex'
+import { articlesIndex } from '@/content/articlesIndex'
 import { getArticle } from '@/lib/articles'
 import { formatLongDate } from '@/lib/dates'
 import { buildMetadata, type PageSeo } from '@/lib/seo'
@@ -33,7 +31,7 @@ export default function ArticlesPage() {
           items: articles.map(({ article }) => ({ name: article.frontmatter.title, path: `/artigo/${article.slug}` })),
         })}
       />
-      <div className="mx-auto max-w-4xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
+      <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-20">
         <Breadcrumbs parents={[HOME_CRUMB]} current={ARTICLES_CRUMB.name} />
         <header className="mt-6 max-w-3xl">
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Artigos</p>
@@ -41,31 +39,21 @@ export default function ArticlesPage() {
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{SEO.description}</p>
         </header>
 
-        <ul aria-label="Todos os artigos" className="mt-10 space-y-6">
+        <ul aria-label="Todos os artigos" className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map(({ card, article }, index) => {
-            const { title, summary, description, author, dateModified, datePublished } = article.frontmatter
+            const { summary, description, author, dateModified, datePublished } = article.frontmatter
             const updated = dateModified ?? datePublished
-            const href = `/artigo/${article.slug}`
             return (
-              <li key={article.slug}>
-                <article className="grid grid-cols-1 overflow-hidden rounded-xl border bg-card shadow-card sm:grid-cols-[14rem_1fr]">
-                  <Image
-                    src={cardImageSrc(card)}
-                    alt=""
-                    width={448}
-                    height={336}
-                    sizes="(min-width: 640px) 224px, 100vw"
-                    // The first card's image is this page's largest paint on phones.
-                    {...(index === 0 ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {})}
-                    className="aspect-[16/10] h-full w-full object-cover sm:aspect-auto"
-                  />
-                  <div className="flex flex-col p-5 sm:p-6">
-                    <h2 className="text-xl leading-snug font-semibold text-primary">
-                      <Link href={href} className="hover:text-brand hover:underline">
-                        {title}
-                      </Link>
-                    </h2>
-                    <p className="mt-1 text-sm text-muted-foreground">
+              <li key={article.slug} className="flex">
+                <ArticleCard
+                  article={card}
+                  headingLevel={2}
+                  text={summary ?? description}
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                  // The first card's image is this page's largest paint on phones.
+                  priority={index === 0}
+                  byline={
+                    <>
                       {author && <span className="font-medium text-foreground">{`Por ${author}`}</span>}
                       {updated && (
                         <span>
@@ -73,14 +61,9 @@ export default function ArticlesPage() {
                           <time dateTime={updated}>{`Atualizado em ${formatLongDate(updated)}`}</time>
                         </span>
                       )}
-                    </p>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground">{summary ?? description}</p>
-                    <Link href={href} aria-hidden="true" tabIndex={-1} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-                      Ler o artigo
-                      <ArrowRight className="size-4" />
-                    </Link>
-                  </div>
-                </article>
+                    </>
+                  }
+                />
               </li>
             )
           })}

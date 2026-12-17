@@ -12,7 +12,7 @@ const PRIVACY_POLICY_UPDATED = '12 de dezembro de 2026'
 
 const SEO: PageSeo = {
   title: 'Política de privacidade',
-  description: 'Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.',
+  description: 'Como o ApologetIA usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.',
   path: '/privacidade',
   ogType: 'website',
 }
@@ -53,7 +53,7 @@ export default function PrivacyPage() {
 
         <div className="prose mt-8 max-w-none prose-slate prose-headings:tracking-tight prose-headings:text-primary prose-a:text-primary prose-a:underline-offset-4 prose-strong:text-foreground">
           <p>
-            Esta política explica quais dados o site <strong>Evangelismo Digital</strong> (findhope.digital) coleta, para quê, por quanto
+            Esta política explica quais dados o site <strong>ApologetIA</strong> (findhope.digital) coleta, para quê, por quanto
             tempo e como você pode mudar suas escolhas, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).
           </p>
 

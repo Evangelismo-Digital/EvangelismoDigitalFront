@@ -14,7 +14,7 @@ describe('/feed.xml (RSS 2.0)', () => {
     expect(response.headers.get('content-type')).toBe('application/rss+xml; charset=utf-8')
     expect(doc.querySelector('parsererror')).toBeNull()
     expect(doc.documentElement.getAttribute('version')).toBe('2.0')
-    expect(doc.querySelector('channel > title')?.textContent).toBe('Evangelismo Digital')
+    expect(doc.querySelector('channel > title')?.textContent).toBe('ApologetIA')
     expect(doc.querySelector('channel > link')?.textContent).toBe('https://www.findhope.digital')
     expect(doc.querySelector('channel > language')?.textContent).toBe('pt-BR')
   })

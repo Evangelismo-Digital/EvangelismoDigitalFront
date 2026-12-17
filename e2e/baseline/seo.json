@@ -1,21 +1,21 @@
 {
   "/": {
-    "title": "Respostas sobre fé e uma igreja perto de você | Evangelismo Digital",
+    "title": "Respostas sobre fé e uma igreja perto de você | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital",
     "meta": {
       "description": "Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.",
       "robots": "index, follow",
-      "author": "Evangelismo Digital",
+      "author": "ApologetIA",
       "og:type": "website",
-      "og:title": "Respostas sobre fé e uma igreja perto de você | Evangelismo Digital",
+      "og:title": "Respostas sobre fé e uma igreja perto de você | ApologetIA",
       "og:description": "Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.",
       "og:image": "https://www.findhope.digital/seo-social-media-cover-img.webp",
       "og:url": "https://www.findhope.digital",
-      "og:site_name": "Evangelismo Digital",
+      "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Respostas sobre fé e uma igreja perto de você | Evangelismo Digital",
+      "twitter:title": "Respostas sobre fé e uma igreja perto de você | ApologetIA",
       "twitter:description": "Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.",
       "twitter:image": "https://www.findhope.digital/seo-social-media-cover-img.webp"
     },
@@ -25,9 +25,9 @@
         {
           "@type": "Organization",
           "@id": "https://www.findhope.digital/#organization",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.findhope.digital/logo.png"
@@ -39,9 +39,9 @@
         {
           "@type": "WebSite",
           "@id": "https://www.findhope.digital/#website",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -63,10 +63,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "O que é o Evangelismo Digital?",
+              "name": "O que é o ApologetIA?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa."
+                "text": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa."
               }
             },
             {
@@ -82,7 +82,7 @@
               "name": "Quem escreve os artigos?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Os artigos são escritos pelo Pr. Moacir Amaro e publicados pelo Evangelismo Digital."
+                "text": "Os artigos são escritos pelo Pr. Moacir Amaro e publicados pelo ApologetIA."
               }
             },
             {
@@ -118,23 +118,23 @@
     }
   },
   "/privacidade": {
-    "title": "Política de privacidade | Evangelismo Digital",
+    "title": "Política de privacidade | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital/privacidade",
     "meta": {
-      "description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+      "description": "Como o ApologetIA usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
       "robots": "index, follow",
-      "author": "Evangelismo Digital",
+      "author": "ApologetIA",
       "og:type": "website",
-      "og:title": "Política de privacidade | Evangelismo Digital",
-      "og:description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+      "og:title": "Política de privacidade | ApologetIA",
+      "og:description": "Como o ApologetIA usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
       "og:image": "https://www.findhope.digital/default-article-image.webp",
       "og:url": "https://www.findhope.digital/privacidade",
-      "og:site_name": "Evangelismo Digital",
+      "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Política de privacidade | Evangelismo Digital",
-      "twitter:description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+      "twitter:title": "Política de privacidade | ApologetIA",
+      "twitter:description": "Como o ApologetIA usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
       "twitter:image": "https://www.findhope.digital/default-article-image.webp"
     },
     "jsonLd": {
@@ -143,9 +143,9 @@
         {
           "@type": "Organization",
           "@id": "https://www.findhope.digital/#organization",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.findhope.digital/logo.png"
@@ -157,9 +157,9 @@
         {
           "@type": "WebSite",
           "@id": "https://www.findhope.digital/#website",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -170,7 +170,7 @@
           "@id": "https://www.findhope.digital/privacidade#webpage",
           "url": "https://www.findhope.digital/privacidade",
           "name": "Política de privacidade",
-          "description": "Como o Evangelismo Digital usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
+          "description": "Como o ApologetIA usa cookies e trata dados pessoais, e como você pode mudar sua escolha a qualquer momento.",
           "inLanguage": "pt-BR",
           "isPartOf": {
             "@id": "https://www.findhope.digital/#website"
@@ -201,22 +201,22 @@
     }
   },
   "/artigos": {
-    "title": "Artigos sobre fé, Deus e o sentido da vida | Evangelismo Digital",
+    "title": "Artigos sobre fé, Deus e o sentido da vida | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital/artigos",
     "meta": {
       "description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
       "robots": "index, follow",
-      "author": "Evangelismo Digital",
+      "author": "ApologetIA",
       "og:type": "website",
-      "og:title": "Artigos sobre fé, Deus e o sentido da vida | Evangelismo Digital",
+      "og:title": "Artigos sobre fé, Deus e o sentido da vida | ApologetIA",
       "og:description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
       "og:image": "https://www.findhope.digital/default-article-image.webp",
       "og:url": "https://www.findhope.digital/artigos",
-      "og:site_name": "Evangelismo Digital",
+      "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Artigos sobre fé, Deus e o sentido da vida | Evangelismo Digital",
+      "twitter:title": "Artigos sobre fé, Deus e o sentido da vida | ApologetIA",
       "twitter:description": "Reflexões curtas que respondem, com a Bíblia e a razão, a perguntas como: Deus existe? Todos os caminhos levam a Deus? Se Deus é bom, por que o mal existe?",
       "twitter:image": "https://www.findhope.digital/default-article-image.webp"
     },
@@ -226,9 +226,9 @@
         {
           "@type": "Organization",
           "@id": "https://www.findhope.digital/#organization",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.findhope.digital/logo.png"
@@ -240,9 +240,9 @@
         {
           "@type": "WebSite",
           "@id": "https://www.findhope.digital/#website",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -312,22 +312,22 @@
     }
   },
   "/encontre-uma-igreja": {
-    "title": "Encontre uma igreja perto de você pelo CEP | Evangelismo Digital",
+    "title": "Encontre uma igreja perto de você pelo CEP | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital/encontre-uma-igreja",
     "meta": {
       "description": "Digite o seu CEP e veja as igrejas cadastradas mais próximas, a pé ou por transporte, com a distância e o caminho até cada uma pelo Google Maps.",
       "robots": "index, follow",
-      "author": "Evangelismo Digital",
+      "author": "ApologetIA",
       "og:type": "website",
-      "og:title": "Encontre uma igreja perto de você pelo CEP | Evangelismo Digital",
+      "og:title": "Encontre uma igreja perto de você pelo CEP | ApologetIA",
       "og:description": "Digite o seu CEP e veja as igrejas cadastradas mais próximas, a pé ou por transporte, com a distância e o caminho até cada uma pelo Google Maps.",
       "og:image": "https://www.findhope.digital/default-article-image.webp",
       "og:url": "https://www.findhope.digital/encontre-uma-igreja",
-      "og:site_name": "Evangelismo Digital",
+      "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Encontre uma igreja perto de você pelo CEP | Evangelismo Digital",
+      "twitter:title": "Encontre uma igreja perto de você pelo CEP | ApologetIA",
       "twitter:description": "Digite o seu CEP e veja as igrejas cadastradas mais próximas, a pé ou por transporte, com a distância e o caminho até cada uma pelo Google Maps.",
       "twitter:image": "https://www.findhope.digital/default-article-image.webp"
     },
@@ -337,9 +337,9 @@
         {
           "@type": "Organization",
           "@id": "https://www.findhope.digital/#organization",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.findhope.digital/logo.png"
@@ -351,9 +351,9 @@
         {
           "@type": "WebSite",
           "@id": "https://www.findhope.digital/#website",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -405,7 +405,7 @@
               "name": "Quais igrejas aparecem na busca?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "As igrejas cadastradas pela equipe do Evangelismo Digital que ficam mais perto do CEP informado."
+                "text": "As igrejas cadastradas pela equipe do ApologetIA que ficam mais perto do CEP informado."
               }
             },
             {
@@ -429,7 +429,7 @@
               "name": "O que acontece com os meus dados?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "O CEP, o e-mail e o telefone vão apenas para a equipe do Evangelismo Digital, pelo serviço Web3Forms, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade."
+                "text": "O CEP, o e-mail e o telefone vão apenas para a equipe do ApologetIA, pelo serviço Web3Forms, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade."
               }
             }
           ]
@@ -456,7 +456,7 @@
     }
   },
   "/artigo/deus-existe": {
-    "title": "Deus existe? | Evangelismo Digital",
+    "title": "Deus existe? | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital/artigo/deus-existe",
     "meta": {
@@ -464,14 +464,14 @@
       "robots": "index, follow",
       "author": "Pr. Moacir Amaro",
       "og:type": "article",
-      "og:title": "Deus existe? | Evangelismo Digital",
+      "og:title": "Deus existe? | ApologetIA",
       "og:description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
       "og:image": "https://www.findhope.digital/deus-existe.webp",
       "og:url": "https://www.findhope.digital/artigo/deus-existe",
-      "og:site_name": "Evangelismo Digital",
+      "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Deus existe? | Evangelismo Digital",
+      "twitter:title": "Deus existe? | ApologetIA",
       "twitter:description": "Uma análise racional sobre a existência de um Criador através dos argumentos cosmológico e da sintonia fina.",
       "twitter:image": "https://www.findhope.digital/deus-existe.webp"
     },
@@ -481,9 +481,9 @@
         {
           "@type": "Organization",
           "@id": "https://www.findhope.digital/#organization",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.findhope.digital/logo.png"
@@ -495,9 +495,9 @@
         {
           "@type": "WebSite",
           "@id": "https://www.findhope.digital/#website",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -577,7 +577,7 @@
     }
   },
   "/artigo/todos-os-caminhos-levam-a-deus": {
-    "title": "Todos os caminhos levam a Deus? | Evangelismo Digital",
+    "title": "Todos os caminhos levam a Deus? | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus",
     "meta": {
@@ -585,14 +585,14 @@
       "robots": "index, follow",
       "author": "Pr. Moacir Amaro",
       "og:type": "article",
-      "og:title": "Todos os caminhos levam a Deus? | Evangelismo Digital",
+      "og:title": "Todos os caminhos levam a Deus? | ApologetIA",
       "og:description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
       "og:image": "https://www.findhope.digital/caminhos.webp",
       "og:url": "https://www.findhope.digital/artigo/todos-os-caminhos-levam-a-deus",
-      "og:site_name": "Evangelismo Digital",
+      "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Todos os caminhos levam a Deus? | Evangelismo Digital",
+      "twitter:title": "Todos os caminhos levam a Deus? | ApologetIA",
       "twitter:description": "Uma reflexão sobre a exclusividade da verdade e o papel da Bíblia como o farol seguro para a humanidade.",
       "twitter:image": "https://www.findhope.digital/caminhos.webp"
     },
@@ -602,9 +602,9 @@
         {
           "@type": "Organization",
           "@id": "https://www.findhope.digital/#organization",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.findhope.digital/logo.png"
@@ -616,9 +616,9 @@
         {
           "@type": "WebSite",
           "@id": "https://www.findhope.digital/#website",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -698,7 +698,7 @@
     }
   },
   "/artigo/se-deus-e-bom-por-que-existe-o-mal": {
-    "title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+    "title": "Se Deus é bom, por que o mal existe? | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal",
     "meta": {
@@ -706,14 +706,14 @@
       "robots": "index, follow",
       "author": "Pr. Moacir Amaro",
       "og:type": "article",
-      "og:title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+      "og:title": "Se Deus é bom, por que o mal existe? | ApologetIA",
       "og:description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
       "og:image": "https://www.findhope.digital/o-mal.webp",
       "og:url": "https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal",
-      "og:site_name": "Evangelismo Digital",
+      "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Se Deus é bom, por que o mal existe? | Evangelismo Digital",
+      "twitter:title": "Se Deus é bom, por que o mal existe? | ApologetIA",
       "twitter:description": "Entenda a origem do mal, o livre arbítrio e o plano divino para restaurar a justiça no mundo.",
       "twitter:image": "https://www.findhope.digital/o-mal.webp"
     },
@@ -723,9 +723,9 @@
         {
           "@type": "Organization",
           "@id": "https://www.findhope.digital/#organization",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://www.findhope.digital/logo.png"
@@ -737,9 +737,9 @@
         {
           "@type": "WebSite",
           "@id": "https://www.findhope.digital/#website",
-          "name": "Evangelismo Digital",
+          "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O Evangelismo Digital é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que responde, com respeito e clareza, perguntas sobre fé e questões existenciais e ajuda pessoas a encontrar uma igreja perto de casa.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"

@@ -56,6 +56,31 @@ for (const { name, path } of PAGES) {
   })
 }
 
+test('articles page: a grid of cards (1 column on phones, 2 on tablets, 3 from desktop) aligned with the header', async ({ page }) => {
+  await openPage(page, '/artigos')
+  const width = page.viewportSize()?.width ?? 0
+  const columns = width >= 1024 ? 3 : width >= 640 ? 2 : 1
+  const list = page.getByRole('list', { name: 'Todos os artigos' })
+  const cards = await list.getByRole('listitem').evaluateAll((items) =>
+    items.map((item) => {
+      const box = item.getBoundingClientRect()
+      const image = item.querySelector('img')!.getBoundingClientRect()
+      return { top: Math.round(box.top), left: box.left, right: box.right, imageLeft: image.left, imageRight: image.right }
+    }),
+  )
+
+  // As many cards share the first row as the layout has columns.
+  expect(cards.filter((card) => card.top === cards[0].top)).toHaveLength(Math.min(columns, cards.length))
+  // Every image stays inside its card.
+  for (const card of cards) {
+    expect(card.imageLeft).toBeGreaterThanOrEqual(card.left - 1)
+    expect(card.imageRight).toBeLessThanOrEqual(card.right + 1)
+  }
+  // The content starts where the header's logo starts.
+  const logoLeft = await page.getByRole('link', { name: 'ApologetIA, página inicial' }).evaluate((el) => el.getBoundingClientRect().left)
+  expect(Math.abs(cards[0].left - logoLeft)).toBeLessThanOrEqual(1)
+})
+
 test('church finder with results: the list fits and is scrolled clear of the header', async ({ page }, testInfo) => {
   await openPage(page, '/encontre-uma-igreja')
 

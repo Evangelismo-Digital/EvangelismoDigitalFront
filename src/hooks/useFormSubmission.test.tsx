@@ -31,13 +31,13 @@ describe('useFormSubmission', () => {
     expect(sentBody(fetchMock as unknown as ReturnType<typeof vi.fn>)).toEqual({
       access_key: 'test-key',
       subject: 'Novo contato - Maria Silva',
-      from_name: 'Evangelismo Digital',
+      from_name: 'ApologetIA',
       name: 'Maria Silva',
       email: 'maria@email.com',
       telefone: '(21) 98765-4321',
       decisao_por_cristo: 'Sim',
       localizacao: 'Niterói',
-      message: 'Novo contato recebido através do site Evangelismo Digital:\n\nNome: Maria Silva\nEmail: maria@email.com\nTelefone: (21) 98765-4321\nDecisão por Cristo: Sim\nLocalização: Niterói',
+      message: 'Novo contato recebido através do site ApologetIA:\n\nNome: Maria Silva\nEmail: maria@email.com\nTelefone: (21) 98765-4321\nDecisão por Cristo: Sim\nLocalização: Niterói',
     })
   })
 
@@ -55,7 +55,7 @@ describe('useFormSubmission', () => {
     expect(body.telefone).toBe('Não informado')
     expect(body.decisao_por_cristo).toBe('Não')
     expect(body.localizacao).toBe('Não informada')
-    expect(body.message).toBe('Novo contato recebido através do site Evangelismo Digital:\n\nNome: João Souza\nEmail: joao@email.com\nDecisão por Cristo: Não')
+    expect(body.message).toBe('Novo contato recebido através do site ApologetIA:\n\nNome: João Souza\nEmail: joao@email.com\nDecisão por Cristo: Não')
   })
 
   it('rejects when Web3Forms reports a failure', async () => {

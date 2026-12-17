@@ -29,7 +29,7 @@ describe('privacy page', () => {
   })
 
   it('has the recorded metadata', () => {
-    expect(privacyMetadata.title).toEqual({ absolute: 'Política de privacidade | Evangelismo Digital' })
+    expect(privacyMetadata.title).toEqual({ absolute: 'Política de privacidade | ApologetIA' })
     expect(privacyMetadata.alternates?.canonical).toBe('https://www.findhope.digital/privacidade')
   })
 })

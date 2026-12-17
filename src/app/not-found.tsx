@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { NotFoundView } from '@/components/layout/NotFoundView'
 
 export const metadata: Metadata = {
-  title: 'Página não encontrada | Evangelismo Digital',
+  title: 'Página não encontrada | ApologetIA',
   robots: { index: false, follow: true },
 }
 

@@ -16,6 +16,7 @@
 - `next/navigation` is replaced per file with `vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).nextNavigationMock)`; set the URL with `setUrl('/?section=contato')`.
 - `renderWithProviders` (`src/test/render.tsx`) wraps a page in the query cache and the consent provider, as the app does.
 - Async Server Components are tested by awaiting them: `render(await ArticlePage({ params: Promise.resolve({ artigoId: 'oMal' }) }))`. `next/font` is mocked in `src/app/layout.test.tsx` (it only works inside Next's compiler).
+- Page-change feedback (`NavigationProgress`) is tested with fake timers: click a link whose `onClick` calls `preventDefault()` (as next/link does), advance past `NAVIGATION_FEEDBACK_DELAY_MS`, then `setUrl` + rerender with a new element to make the page "arrive". In Playwright (`e2e/navigation-feedback.spec.ts`) a slow page change is made by holding every `?_rsc=` request from before the page opens, so nothing is prefetched meanwhile.
 - Code that must behave differently on the server uses `// @vitest-environment node` (e.g. `environment.server.test.ts`, the analytics route handler).
 
 ### Coverage gate

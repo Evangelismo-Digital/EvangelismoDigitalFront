@@ -7,13 +7,13 @@ const formSubmission = async (formData: FormSubmissionData): Promise<Web3FormsRe
     const phone = formData.phone ? formatPhone(formData.phone) : "";
     return postToWeb3Forms({
         subject: `Novo contato - ${formData.name} ${formData.lastName}`,
-        from_name: "Evangelismo Digital",
+        from_name: "ApologetIA",
         name: `${formData.name} ${formData.lastName}`,
         email: formData.email,
         telefone: phone || "Não informado",
         decisao_por_cristo: formData.decisaoPorCristo ? "Sim" : "Não",
         localizacao: formData.location || "Não informada",
-        message: `Novo contato recebido através do site Evangelismo Digital:\n\nNome: ${formData.name} ${formData.lastName}\nEmail: ${formData.email}${phone ? `\nTelefone: ${phone}` : ""}\nDecisão por Cristo: ${formData.decisaoPorCristo ? "Sim" : "Não"}${formData.location ? `\nLocalização: ${formData.location}` : ""}`,
+        message: `Novo contato recebido através do site ApologetIA:\n\nNome: ${formData.name} ${formData.lastName}\nEmail: ${formData.email}${phone ? `\nTelefone: ${phone}` : ""}\nDecisão por Cristo: ${formData.decisaoPorCristo ? "Sim" : "Não"}${formData.location ? `\nLocalização: ${formData.location}` : ""}`,
     });
 };
 

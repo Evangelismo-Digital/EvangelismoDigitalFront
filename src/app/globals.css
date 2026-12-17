@@ -43,6 +43,8 @@
   --ring: #2563eb;
 
   --navy-deep: #081c3a;
+  /* "IA" of the wordmark on navy-deep: 7.5:1 (the regular brand orange is 3.3:1 there). */
+  --brand-on-navy: #fb923c;
   --on-navy: #e2e8f0;
   --on-navy-muted: #a5b4cc;
 
@@ -63,6 +65,10 @@ html[data-a11y-font-scale='130'] {
 html[data-a11y-readable-font='true'] {
   --font-active: var(--font-readable), var(--font-dm-sans);
 }
+/* "Fonte mais legível" also sets the wordmark's "IA" in the readable font. */
+html[data-a11y-readable-font='true'] .font-wordmark {
+  font-family: inherit;
+}
 html[data-a11y-contrast='high'] {
   --background: #ffffff;
   --foreground: #000000;
@@ -79,10 +85,33 @@ html[data-a11y-contrast='high'] {
   --input: #0f172a;
   --ring: #1d4ed8;
   --on-navy: #ffffff;
+  --brand-on-navy: #fdba74;
   --on-navy-muted: #e2e8f0;
 }
 html[data-a11y-contrast='high'] a:not([data-slot='button']) {
   text-decoration-line: underline;
+}
+/* Page-change bar (NavigationProgress): a segment sweeping under the header; still and full width with reduced motion. */
+@keyframes navigation-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.navigation-progress-bar {
+  animation: navigation-progress 1.1s ease-in-out infinite;
+}
+html[data-a11y-reduce-motion='true'] .navigation-progress-bar {
+  animation: none !important;
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .navigation-progress-bar {
+    animation: none !important;
+    width: 100%;
+  }
 }
 html[data-a11y-reduce-motion='true'] *,
 html[data-a11y-reduce-motion='true'] *::before,
@@ -105,6 +134,7 @@ html[data-a11y-reduce-motion='true'] *::after {
 
 @theme inline {
   --font-sans: var(--font-active), ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -132,6 +162,7 @@ html[data-a11y-reduce-motion='true'] *::after {
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-navy-deep: var(--navy-deep);
+  --color-brand-on-navy: var(--brand-on-navy);
   --color-on-navy: var(--on-navy);
   --color-on-navy-muted: var(--on-navy-muted);
 

@@ -40,7 +40,7 @@ export default function FindChurchPage() {
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Comunidade</p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-primary sm:text-5xl sm:leading-[1.1]">Encontre uma igreja perto de você</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Para encontrar uma igreja perto de você, digite o seu CEP e escolha se vai a pé ou por transporte. O Evangelismo Digital
+            Para encontrar uma igreja perto de você, digite o seu CEP e escolha se vai a pé ou por transporte. O ApologetIA
             mostra as igrejas cadastradas mais próximas, com a distância e o caminho até cada uma pelo Google Maps.
           </p>
         </header>

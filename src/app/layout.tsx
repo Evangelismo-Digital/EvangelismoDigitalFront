@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Atkinson_Hyperlegible, DM_Sans } from 'next/font/google'
+import { Atkinson_Hyperlegible, DM_Sans, Sora } from 'next/font/google'
 import { Suspense, type ReactNode } from 'react'
 import { CookieConsentBanner } from '@/components/consent/CookieConsentBanner'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader, SiteHeaderFallback } from '@/components/layout/SiteHeader'
+import { NavigationProgress } from '@/components/navigation/NavigationProgress'
 import { MAIN_CONTENT_ID, SkipLink } from '@/components/layout/SkipLink'
 import { A11Y_BOOT_SCRIPT } from '@/lib/a11y/preferences'
 import { FEED_LINK } from '@/lib/seo'
@@ -13,6 +14,8 @@ import './globals.css'
 
 const dmSans = DM_Sans({
   subsets: ['latin', 'latin-ext'],
+  // The real italic (the "Apologet" of the wordmark, <em> in articles) instead of a slanted upright.
+  style: ['normal', 'italic'],
   variable: '--font-dm-sans',
   display: 'swap',
 })
@@ -24,6 +27,14 @@ const readable = Atkinson_Hyperlegible({
   variable: '--font-readable',
   display: 'swap',
   preload: false,
+})
+
+/** The "IA" of the ApologetIA wordmark (BrandName): a geometric sans set into the DM Sans name. In the header, so preloaded. */
+const wordmark = Sora({
+  subsets: ['latin'],
+  weight: '700',
+  variable: '--font-sora',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -43,7 +54,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The accessibility boot script sets data-a11y-* on <html> before React hydrates.
-    <html lang="pt-BR" suppressHydrationWarning className={`${dmSans.variable} ${readable.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${dmSans.variable} ${readable.variable} ${wordmark.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
       </head>
@@ -52,6 +63,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SkipLink />
           <Suspense fallback={<SiteHeaderFallback />}>
             <SiteHeader />
+          </Suspense>
+          <Suspense>
+            <NavigationProgress />
           </Suspense>
           <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 pt-(--header-height) focus:outline-none">
             {children}

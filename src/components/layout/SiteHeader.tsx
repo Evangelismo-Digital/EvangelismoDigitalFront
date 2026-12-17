@@ -1,8 +1,8 @@
 'use client'
 
 import { Menu } from 'lucide-react'
-import Image from 'next/image'
 import Link from 'next/link'
+import { BrandName } from '@/components/layout/BrandName'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useRef, useState } from 'react'
 import { AccessibilityPreferences } from '@/components/a11y/AccessibilityPreferences'
@@ -83,9 +83,12 @@ function SiteHeaderView({ pathname, current }: SiteHeaderViewProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-(--header-height) border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <div className="mx-auto flex h-full max-w-6xl items-center gap-2 px-4 sm:px-6">
-        <Link href="/" aria-label="Evangelismo Digital, página inicial" className="mr-auto flex min-h-11 items-center gap-2.5 rounded-md lg:mr-0">
-          <Image src="/logo.png" alt="" width={32} height={28} loading="eager" className="h-7 w-auto" />
-          <span className="text-base font-bold tracking-tight whitespace-nowrap text-primary max-[359px]:sr-only">Evangelismo Digital</span>
+        <Link href="/" aria-label="ApologetIA, página inicial" className="mr-auto flex min-h-11 items-center rounded-md lg:mr-0">
+          {/* 19px bold on phones: WCAG "large text" (≥ 18.66px bold), so the orange "IA" keeps its required 3:1 even
+              when the translucent header passes over dark content (at 18px it would need 4.5:1 and drops to ~4.1). */}
+          <span className="text-[1.1875rem] font-bold tracking-tight whitespace-nowrap text-primary sm:text-xl">
+            <BrandName />
+          </span>
         </Link>
 
         <nav aria-label="Navegação principal" className="mx-auto hidden lg:block">

@@ -1,5 +1,6 @@
 import { ArrowLeft, FileQuestion } from 'lucide-react'
 import Link from 'next/link'
+import { PendingIcon } from '@/components/navigation/NavigationProgress'
 import { buttonVariants } from '@/components/ui/button'
 
 /** "Página não encontrada", with ways back to the content. */
@@ -16,11 +17,14 @@ export function NotFoundView({ message }: { message: string }) {
       <p className="mt-4 text-lg text-muted-foreground">{message}</p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Link href="/artigos" className={buttonVariants({ size: 'lg' })}>
-          <ArrowLeft aria-hidden="true" />
+          <PendingIcon href="/artigos">
+            <ArrowLeft aria-hidden="true" />
+          </PendingIcon>
           Ver os artigos
         </Link>
         <Link href="/" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
           Ir para o início
+          <PendingIcon href="/" />
         </Link>
       </div>
     </section>

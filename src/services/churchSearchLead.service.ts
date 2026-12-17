@@ -25,13 +25,13 @@ export function buildChurchSearchLeadFields(lead: ChurchSearchLead): Record<stri
 
     return {
         subject: `Busca de igreja - CEP ${cep}`,
-        from_name: 'Evangelismo Digital',
+        from_name: 'ApologetIA',
         email: lead.email,
         telefone: phone,
         cep,
         como_vai: travel,
         igreja_mais_proxima: nearestChurch,
-        message: `Nova busca de igreja pelo site Evangelismo Digital:\n\nEmail: ${lead.email}\nTelefone: ${phone}\nCEP: ${cep}\nComo vai: ${travel}\nIgreja mais próxima: ${nearestChurch}`,
+        message: `Nova busca de igreja pelo site ApologetIA:\n\nEmail: ${lead.email}\nTelefone: ${phone}\nCEP: ${cep}\nComo vai: ${travel}\nIgreja mais próxima: ${nearestChurch}`,
     };
 }
 

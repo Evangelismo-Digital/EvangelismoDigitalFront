@@ -16,7 +16,7 @@ describe('SiteHeader', () => {
   it('links the logo and every section to the home page sections', () => {
     render(<SiteHeader />)
 
-    expect(screen.getByRole('link', { name: 'Evangelismo Digital, página inicial' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'ApologetIA, página inicial' })).toHaveAttribute('href', '/')
     expect(within(sectionsNav()).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
       ['Artigos', '/artigos'],
       ['Recursos', '/?section=recursos'],
@@ -36,6 +36,15 @@ describe('SiteHeader', () => {
 
     const links = within(sectionsNav()).getAllByRole('link')
     expect(links.filter((link) => link.getAttribute('aria-current') === 'page').map((link) => link.textContent)).toEqual([current])
+  })
+
+  it('shows the logo as the name alone, at every screen width (no icon)', () => {
+    render(<SiteHeader />)
+
+    const logo = screen.getByRole('link', { name: 'ApologetIA, página inicial' })
+    expect(logo.querySelector('img')).toBeNull()
+    expect(logo).toHaveTextContent(/^ApologetIA$/)
+    expect(logo.querySelector('.sr-only, [class*="sr-only"]')).toBeNull()
   })
 
   it('marks nothing on the plain home page, an article, or in the static fallback', () => {

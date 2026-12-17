@@ -28,7 +28,7 @@ describe.each([
 
 describe('home FAQ', () => {
   it('opens with the brand definition, word for word', () => {
-    expect(HOME_FAQ[0]).toEqual({ question: 'O que é o Evangelismo Digital?', answer: BRAND_DESCRIPTION })
+    expect(HOME_FAQ[0]).toEqual({ question: 'O que é o ApologetIA?', answer: BRAND_DESCRIPTION })
   })
 
   it('points to the articles, the church finder and the contact form', () => {

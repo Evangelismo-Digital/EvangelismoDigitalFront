@@ -88,7 +88,7 @@ describe('article page', () => {
   it('has metadata from the frontmatter, including the author and the article dates', async () => {
     const metadata = await generateMetadata(params('se-deus-e-bom-por-que-existe-o-mal'))
 
-    expect(metadata.title).toEqual({ absolute: 'Se Deus é bom, por que o mal existe? | Evangelismo Digital' })
+    expect(metadata.title).toEqual({ absolute: 'Se Deus é bom, por que o mal existe? | ApologetIA' })
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/artigo/se-deus-e-bom-por-que-existe-o-mal')
     expect(metadata.authors).toEqual([{ name: 'Pr. Moacir Amaro' }])
     expect(metadata.openGraph).toMatchObject({

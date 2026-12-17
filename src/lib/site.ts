@@ -1,6 +1,6 @@
 /** Canonical origin of the published site (also in robots.txt and the sitemap). */
 export const SITE_URL = 'https://www.findhope.digital'
-export const SITE_NAME = 'Evangelismo Digital'
+export const SITE_NAME = 'ApologetIA'
 export const DEFAULT_SHARE_IMAGE = '/default-article-image.webp'
 export const SITE_LOCALE = 'pt-BR'
 

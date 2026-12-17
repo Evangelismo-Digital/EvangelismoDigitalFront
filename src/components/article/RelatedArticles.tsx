@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { PendingIcon } from '@/components/navigation/NavigationProgress'
 import type { ArticleSummary } from '@/content/articlesIndex'
 
 /** "Leia também": the other articles, so a reader (or crawler) finishing one finds the next. */
@@ -21,7 +22,9 @@ export function RelatedArticles({ articles }: { articles: ArticleSummary[] }) {
               <span className="mt-1 flex-1 text-sm text-muted-foreground">{article.pre}</span>
               <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand" aria-hidden="true">
                 Ler artigo
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                <PendingIcon href={`/artigo/${article.id}`} className="size-4">
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </PendingIcon>
               </span>
             </Link>
           </li>

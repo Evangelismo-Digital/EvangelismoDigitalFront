@@ -20,7 +20,7 @@ const SEO: PageSeo = {
     'Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.',
   path: '/',
   image: '/seo-social-media-cover-img.webp',
-  imageAlt: 'Evangelismo Digital - Compartilhando a mensagem da esperança pela internet',
+  imageAlt: 'ApologetIA - Compartilhando a mensagem da esperança pela internet',
   ogType: 'website',
 }
 
