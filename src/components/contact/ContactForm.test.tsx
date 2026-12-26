@@ -96,7 +96,10 @@ describe('FormContato phone (optional)', () => {
       expect(errorLine?.textContent).toBe('\u00A0')
       expect(errorLine).not.toHaveAttribute('role')
     }
-    expect(screen.getByRole('checkbox')).not.toBeChecked()
+    // Both the decision and the marketing opt-in start unticked.
+    const boxes = screen.getAllByRole('checkbox')
+    expect(boxes).toHaveLength(2)
+    for (const box of boxes) expect(box).not.toBeChecked()
   })
 
   it('masks the phone while typing and sends it formatted', async () => {
@@ -196,3 +199,49 @@ describe('FormContato fields and accessibility', () => {
     expect(phoneError).toHaveAttribute('id', 'form-contato-phone-error')
   })
 })
+
+describe('FormContato marketing e-mail opt-in', () => {
+  const OPT_IN = 'Quero receber e-mails do ApologetIA com novidades e conteúdos. Posso cancelar a inscrição a qualquer momento.'
+  const ok = () => Promise.resolve(new Response(JSON.stringify({ success: true, message: 'ok' }), { status: 200 }))
+  const backendBody = (fetchMock: { mock: { calls: unknown[][] } }) => {
+    const call = fetchMock.mock.calls.find(([url]) => String(url) === 'http://api.test/forms/submit-form')
+    return JSON.parse(String((call?.[1] as RequestInit).body)) as Record<string, unknown>
+  }
+
+  it('offers the opt-in with the approved copy, unticked by default', () => {
+    renderForm()
+
+    const box = screen.getByRole('checkbox', { name: OPT_IN })
+    expect(box).not.toBeChecked()
+  })
+
+  it('sends the explicit opt-in to the backend only when the visitor ticks the box', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(ok)
+    const user = renderForm()
+
+    await user.click(screen.getByRole('checkbox', { name: OPT_IN }))
+    await fillAndSend(user)
+
+    await waitFor(() => expect(backendBody(fetchMock)).toMatchObject({ email: 'maria@email.com', marketingOptIn: true }))
+  })
+
+  it('sends no opt-in when the box stays unticked', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(ok)
+    const user = renderForm()
+
+    await fillAndSend(user)
+
+    await waitFor(() => expect(backendBody(fetchMock)).not.toHaveProperty('marketingOptIn'))
+  })
+
+  it('unticks the box again after a successful send', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(ok)
+    const user = renderForm()
+    await user.click(screen.getByRole('checkbox', { name: OPT_IN }))
+
+    await fillAndSend(user)
+
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: OPT_IN, hidden: true })).not.toBeChecked())
+  })
+})
+

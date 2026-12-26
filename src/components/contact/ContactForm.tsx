@@ -35,7 +35,8 @@ export function ContactForm() {
     resolver: zodResolver(contactFormSchema),
     mode: 'onBlur',
     reValidateMode: 'onChange',
-    defaultValues: { name: '', lastName: '', email: '', phone: '', decisaoPorCristo: false },
+    // Stryker disable next-line ObjectLiteral: equivalent — react-hook-form reads an unchecked box as false and an empty input as '' without defaults, and reset() restores the same DOM state; the "unticks the box again after a successful send" test passes either way.
+    defaultValues: { name: '', lastName: '', email: '', phone: '', decisaoPorCristo: false, marketingOptIn: false },
   })
 
   const phoneField = register('phone')
@@ -57,6 +58,7 @@ export function ContactForm() {
       phone: data.phone,
       decisaoPorCristo: !!data.decisaoPorCristo,
       location: '',
+      marketingOptIn: data.marketingOptIn === true,
     }
 
     try {
@@ -156,6 +158,14 @@ export function ContactForm() {
         <label className="flex cursor-pointer items-start gap-3 rounded-lg border bg-background p-3 text-sm transition-colors hover:border-primary/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring">
           <input type="checkbox" className="mt-0.5 size-5 shrink-0 cursor-pointer accent-primary" {...register('decisaoPorCristo')} />
           <span className="font-medium text-foreground">Tomou uma decisão por Jesus hoje? Clique aqui.</span>
+        </label>
+
+        {/* Marketing e-mail consent (text version 2026-12-v1 in the backend): unticked by default. */}
+        <label className="flex cursor-pointer items-start gap-3 rounded-lg border bg-background p-3 text-sm transition-colors hover:border-primary/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring">
+          <input type="checkbox" className="mt-0.5 size-5 shrink-0 cursor-pointer accent-primary" {...register('marketingOptIn')} />
+          <span className="text-foreground">
+            Quero receber e-mails do ApologetIA com novidades e conteúdos. Posso cancelar a inscrição a qualquer momento.
+          </span>
         </label>
 
         <Button type="submit" size="lg" className="mt-4 w-full" disabled={submission.isPending}>

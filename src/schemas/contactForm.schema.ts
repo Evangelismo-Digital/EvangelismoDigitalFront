@@ -17,6 +17,8 @@ export const contactFormSchema = z.object({
     .transform(normalizePhone)
     .refine((value) => value === '' || isValidBrazilPhone(value), PHONE_INVALID_MESSAGE),
   decisaoPorCristo: z.boolean().optional(),
+  // Explicit marketing e-mail opt-in: unticked by default, never inferred from sending the form.
+  marketingOptIn: z.boolean().optional(),
 })
 
 export type ContactFormInput = z.input<typeof contactFormSchema>

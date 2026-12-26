@@ -24,7 +24,7 @@ describe('useFormSubmission', () => {
     const { result } = renderHook(() => useFormSubmission(), { wrapper })
 
     await act(() => result.current.mutateAsync({
-      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '21987654321', decisaoPorCristo: true, location: 'Niterói',
+      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '21987654321', decisaoPorCristo: true, location: 'Niterói', marketingOptIn: false,
     }))
 
     expect(String(fetchMock.mock.calls[0][0])).toBe('https://api.web3forms.com/submit')
@@ -48,7 +48,7 @@ describe('useFormSubmission', () => {
     const { result } = renderHook(() => useFormSubmission(), { wrapper })
 
     await act(() => result.current.mutateAsync({
-      name: 'João', lastName: 'Souza', email: 'joao@email.com', phone: '', decisaoPorCristo: false, location: '',
+      name: 'João', lastName: 'Souza', email: 'joao@email.com', phone: '', decisaoPorCristo: false, location: '', marketingOptIn: false,
     }))
 
     const body = sentBody(fetchMock as unknown as ReturnType<typeof vi.fn>)
@@ -66,7 +66,48 @@ describe('useFormSubmission', () => {
     const { result } = renderHook(() => useFormSubmission(), { wrapper })
 
     await expect(act(() => result.current.mutateAsync({
-      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '', decisaoPorCristo: false, location: null,
+      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '', decisaoPorCristo: false, location: null, marketingOptIn: false,
     }))).rejects.toThrow('Limite excedido')
   })
+
+  describe('backend copy (POST /forms/submit-form)', () => {
+    const form = {
+      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '', decisaoPorCristo: false, location: null, marketingOptIn: true,
+    }
+    const ok = () => new Response(JSON.stringify({ success: true, message: 'ok' }), { status: 200 })
+
+    it('is sent after Web3Forms succeeds, carrying the explicit opt-in', async () => {
+      const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(ok()))
+      const { result } = renderHook(() => useFormSubmission(), { wrapper })
+
+      await act(() => result.current.mutateAsync(form))
+
+      expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
+        'https://api.web3forms.com/submit',
+        'http://api.test/forms/submit-form',
+      ])
+      expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({ email: 'maria@email.com', marketingOptIn: true })
+    })
+
+    it('is not sent when Web3Forms fails', async () => {
+      const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+        new Response(JSON.stringify({ success: false, message: 'Chave inválida' }), { status: 200 })
+      )
+      vi.spyOn(console, 'error').mockImplementation(() => {})
+      const { result } = renderHook(() => useFormSubmission(), { wrapper })
+
+      await expect(act(() => result.current.mutateAsync(form))).rejects.toThrow('Chave inválida')
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+
+    it('never delays or fails the visitor: the answer is Web3Forms\' even while the backend hangs', async () => {
+      vi.spyOn(globalThis, 'fetch')
+        .mockImplementationOnce(() => Promise.resolve(ok()))
+        .mockImplementationOnce(() => new Promise<Response>(() => {}))
+      const { result } = renderHook(() => useFormSubmission(), { wrapper })
+
+      await expect(act(() => result.current.mutateAsync(form))).resolves.toEqual({ success: true, message: 'ok' })
+    })
+  })
 })
+
