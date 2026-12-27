@@ -21,7 +21,9 @@ const FIELD_ID = 'form-contato'
 
 const inputClass = 'pl-9'
 const checkboxLabelClass =
+  // Stryker disable next-line StringLiteral: styling only, checked by the visual baselines, not by unit tests.
   'flex cursor-pointer items-start gap-3 rounded-lg border bg-background p-3 text-sm transition-colors hover:border-primary/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring'
+// Stryker disable next-line StringLiteral: styling only, checked by the visual baselines, not by unit tests.
 const checkboxClass = 'mt-0.5 size-5 shrink-0 cursor-pointer accent-primary'
 
 /** "Fale conosco": sent to the team through Web3Forms; the result is shown in a dialog. */
