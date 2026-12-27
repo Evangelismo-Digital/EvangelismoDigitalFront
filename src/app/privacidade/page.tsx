@@ -8,7 +8,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { buildMetadata, type PageSeo } from '@/lib/seo'
 import { pageGraph } from '@/lib/structuredData'
 
-const PRIVACY_POLICY_UPDATED = '12 de dezembro de 2026'
+const PRIVACY_POLICY_UPDATED = '26 de dezembro de 2026'
 
 const SEO: PageSeo = {
   title: 'Política de privacidade',
@@ -123,7 +123,10 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Formulário de contato:</strong> nome, sobrenome, e-mail, telefone (se informado) e as informações que você escolher
-              enviar chegam à nossa equipe pelo mesmo serviço.
+              enviar chegam à nossa equipe pelo mesmo serviço. Uma cópia fica guardada no nosso banco de dados, com a data e o endereço IP
+              do envio. Se você marcar a opção de receber e-mails do ApologetIA, enviamos também o seu nome, sobrenome e e-mail ao Constant
+              Contact, o serviço que usamos para mandar esses e-mails. Você pode cancelar a qualquer momento pelo link no final de cada
+              e-mail.
             </li>
             <li>
               <strong>Resultados da busca no seu navegador:</strong> para agilizar novas buscas, as igrejas encontradas ficam guardadas no
@@ -152,7 +155,8 @@ export default function PrivacyPage() {
           <h2>Base legal</h2>
           <p>
             Os cookies de medição dependem do seu consentimento (art. 7º, I, da LGPD), que você pode retirar a qualquer momento. Os dados
-            dos formulários são tratados para atender ao pedido que você mesmo faz ao enviá-los.
+            dos formulários são tratados para atender ao pedido que você mesmo faz ao enviá-los. Os e-mails do ApologetIA dependem do seu
+            consentimento, dado ao marcar a opção no formulário.
           </p>
 
           <h2>Por quanto tempo guardamos</h2>
@@ -160,6 +164,11 @@ export default function PrivacyPage() {
             <li>Registros de páginas lidas e de visitas: até 425 dias.</li>
             <li>O identificador do navegador: apagado após 395 dias sem nenhuma visita.</li>
             <li>A sua escolha sobre cookies: 12 meses, depois perguntamos de novo.</li>
+            <li>
+              Os dados do formulário de contato: sem prazo definido. Não são apagados automaticamente; você pode pedir a eliminação quando
+              quiser.
+            </li>
+            <li>Registros de acesso de quem tem conta (data, endereço IP e navegador): 6 meses.</li>
           </ul>
 
           <h2>Como mudar sua escolha</h2>
@@ -180,8 +189,8 @@ export default function PrivacyPage() {
 
           <h2>Com quem compartilhamos</h2>
           <p>
-            Somente com os serviços que fazem o site funcionar: a hospedagem do site e da nossa API e o Web3Forms (envio dos formulários).
-            Não vendemos dados pessoais.
+            Somente com os serviços que fazem o site funcionar: a hospedagem do site e da nossa API, o Web3Forms (envio dos formulários) e
+            o Constant Contact (envio de e-mails, somente para quem marcou a opção). Não vendemos dados pessoais.
           </p>
 
           <h2>Alterações</h2>

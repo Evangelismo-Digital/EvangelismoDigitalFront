@@ -22,7 +22,8 @@ test.describe('Contact Form Component & Section', () => {
     const lastNameInput = section.getByLabel(/Sobrenome:/);
     const emailInput = section.getByLabel(/Email:/);
     const phoneInput = section.getByLabel(/Telefone \(opcional\):/);
-    const checkbox = section.getByRole('checkbox');
+    const checkbox = section.getByRole('checkbox', { name: /Tomou uma decisão por Jesus/ });
+    const marketingOptIn = section.getByRole('checkbox', { name: /Quero receber e-mails do ApologetIA/ });
     const submitButton = section.getByRole('button', { name: /Enviar/ });
 
     await expect(nameInput).toBeVisible();
@@ -30,6 +31,8 @@ test.describe('Contact Form Component & Section', () => {
     await expect(emailInput).toBeVisible();
     await expect(phoneInput).toBeVisible();
     await expect(checkbox).toBeVisible();
+    await expect(marketingOptIn).toBeVisible();
+    await expect(marketingOptIn).not.toBeChecked();
     await expect(submitButton).toBeVisible();
 
     // Verify phone mask interaction

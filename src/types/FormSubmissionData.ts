@@ -6,4 +6,6 @@ export interface FormSubmissionData {
     phone: string;
     decisaoPorCristo: boolean;
     location: string | null;
+    /** The visitor ticked the marketing e-mail checkbox (unticked by default). */
+    marketingOptIn: boolean;
 }

@@ -199,7 +199,11 @@ test.describe('keyboard and focus @a11y @keyboard', () => {
     await page.keyboard.press('Tab')
     await page.keyboard.press('Tab')
     await page.keyboard.press('Space')
-    await expect(page.locator('#contato').getByRole('checkbox')).toBeChecked()
+    await expect(page.getByRole('checkbox', { name: 'Tomou uma decisão por Jesus' })).toBeChecked()
+    await page.keyboard.press('Tab')
+    const marketingOptIn = page.getByRole('checkbox', { name: 'Quero receber e-mails do' })
+    await expect(marketingOptIn).toBeFocused()
+    await expect(marketingOptIn).not.toBeChecked()
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
 
