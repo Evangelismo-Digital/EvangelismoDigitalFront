@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CircleAlert, CircleCheck, Loader2, Mail, Phone, Send, User } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { FormField } from '@/components/contact/FormField'
 import { ResultDialog } from '@/components/contact/ResultDialog'
 import { Button } from '@/components/ui/button'
@@ -20,6 +20,11 @@ export const DEFAULT_ERROR_MESSAGE = 'Erro ao enviar formulário. Tente novament
 const FIELD_ID = 'form-contato'
 
 const inputClass = 'pl-9'
+const checkboxLabelClass =
+  // Stryker disable next-line StringLiteral: styling only, checked by the visual baselines, not by unit tests.
+  'flex cursor-pointer items-start gap-3 rounded-lg border bg-background p-3 text-sm transition-colors hover:border-primary/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring'
+// Stryker disable next-line StringLiteral: styling only, checked by the visual baselines, not by unit tests.
+const checkboxClass = 'mt-0.5 size-5 shrink-0 cursor-pointer accent-primary'
 
 /** "Fale conosco": sent to the team through Web3Forms; the result is shown in a dialog. */
 export function ContactForm() {
@@ -28,6 +33,7 @@ export function ContactForm() {
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
     reset,
@@ -40,6 +46,7 @@ export function ContactForm() {
   })
 
   const phoneField = register('phone')
+  const decided = useWatch({ control, name: 'decisaoPorCristo' })
   const submission = useFormSubmission()
   // One `form_start` per filling-in, on the first keystroke; analytics only runs with consent.
   const started = useRef(false)
@@ -57,6 +64,7 @@ export function ContactForm() {
       email: data.email,
       phone: data.phone,
       decisaoPorCristo: !!data.decisaoPorCristo,
+      religiousDataConsent: data.religiousDataConsent === true,
       location: '',
       marketingOptIn: data.marketingOptIn === true,
     }
@@ -155,14 +163,39 @@ export function ContactForm() {
           />
         </FormField>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-lg border bg-background p-3 text-sm transition-colors hover:border-primary/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring">
-          <input type="checkbox" className="mt-0.5 size-5 shrink-0 cursor-pointer accent-primary" {...register('decisaoPorCristo')} />
+        <label className={checkboxLabelClass}>
+          <input type="checkbox" className={checkboxClass} {...register('decisaoPorCristo')} />
           <span className="font-medium text-foreground">Tomou uma decisão por Jesus hoje? Clique aqui.</span>
         </label>
 
+        {/* The answer above is religious, so sensitive data (LGPD, art. 11): it needs its own 18+ consent
+            (text version 2026-12-v1 in the backend). Unticking the decision forgets this box. */}
+        {decided && (
+          <div className="flex flex-col gap-1.5">
+            <label className={checkboxLabelClass}>
+              <input
+                type="checkbox"
+                className={checkboxClass}
+                aria-required="true"
+                aria-invalid={errors.religiousDataConsent ? true : undefined}
+                aria-describedby={describedBy('religiousDataConsent')}
+                {...register('religiousDataConsent', { shouldUnregister: true })}
+              />
+              <span className="text-foreground">
+                Sou maior de 18 anos e autorizo o ApologetIA a usar esta informação religiosa para entrar em contato comigo, conforme a LGPD.
+              </span>
+            </label>
+            {errors.religiousDataConsent && (
+              <p id={`${FIELD_ID}-religiousdataconsent-error`} role="alert" className="text-sm font-medium text-destructive">
+                {errors.religiousDataConsent.message}
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Marketing e-mail consent (text version 2026-12-v1 in the backend): unticked by default. */}
-        <label className="flex cursor-pointer items-start gap-3 rounded-lg border bg-background p-3 text-sm transition-colors hover:border-primary/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring">
-          <input type="checkbox" className="mt-0.5 size-5 shrink-0 cursor-pointer accent-primary" {...register('marketingOptIn')} />
+        <label className={checkboxLabelClass}>
+          <input type="checkbox" className={checkboxClass} {...register('marketingOptIn')} />
           <span className="text-foreground">
             Quero receber e-mails do ApologetIA com novidades e conteúdos. Posso cancelar a inscrição a qualquer momento.
           </span>

@@ -1,4 +1,6 @@
 import { type Page } from '@playwright/test'
+import { expectNoAxeViolations } from './support/axe';
+import { mockNetwork } from './support/network';
 import { expect, test } from './support/test';
 
 const expectNoHorizontalOverflow = async (page: Page) => {
@@ -51,6 +53,31 @@ test.describe('Contact Form Component & Section', () => {
     await expectNoHorizontalOverflow(page);
 
     await section.screenshot({ path: testInfo.outputPath('contact-form-section.png') });
+  });
+
+  test('a decision for Jesus asks for the 18+ consent, and is not sent without it', async ({ page }, testInfo) => {
+    await mockNetwork(page);
+    await page.goto('/');
+    const section = page.locator('#contato');
+    const consent = section.getByRole('checkbox', { name: /Sou maior de 18 anos e autorizo/ });
+    await expect(consent).toHaveCount(0);
+
+    await section.getByLabel(/Nome:/).fill('Maria');
+    await section.getByLabel(/Sobrenome:/).fill('Silva');
+    await section.getByLabel(/Email:/).fill('maria@email.com');
+    await section.getByRole('checkbox', { name: /Tomou uma decisão por Jesus/ }).check();
+    await section.getByRole('button', { name: /Enviar/ }).click();
+
+    await expect(section.getByText(/confirme que você é maior de 18 anos/)).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expectNoHorizontalOverflow(page);
+    await expectNoAxeViolations(page);
+    await section.screenshot({ path: testInfo.outputPath('contact-form-religious-consent.png') });
+
+    await consent.check();
+    await expect(section.getByText(/confirme que você é maior de 18 anos/)).toHaveCount(0);
+    await section.getByRole('button', { name: /Enviar/ }).click();
+    await expect(page.getByRole('dialog', { name: 'Formulário enviado!' })).toBeVisible();
   });
 
   test('renders the contact form properly on the article page', async ({ page }, testInfo) => {

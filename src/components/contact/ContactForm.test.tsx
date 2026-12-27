@@ -200,6 +200,101 @@ describe('FormContato fields and accessibility', () => {
   })
 })
 
+describe('FormContato consent for the religious information (LGPD, art. 11)', () => {
+  const DECISION = 'Tomou uma decisão por Jesus hoje? Clique aqui.'
+  const CONSENT =
+    'Sou maior de 18 anos e autorizo o ApologetIA a usar esta informação religiosa para entrar em contato comigo, conforme a LGPD.'
+  const REQUIRED = 'Para enviar esta informação, confirme que você é maior de 18 anos e autoriza o uso. Se preferir, desmarque a opção acima.'
+  const ok = () => Promise.resolve(new Response(JSON.stringify({ success: true, message: 'ok' }), { status: 200 }))
+  const bodies = (fetchMock: { mock: { calls: unknown[][] } }) =>
+    fetchMock.mock.calls.map(([, init]) => JSON.parse(String((init as RequestInit).body)) as Record<string, unknown>)
+
+  it('asks for it only once the decision box is ticked, unticked by default', async () => {
+    const user = renderForm()
+    expect(screen.queryByRole('checkbox', { name: CONSENT })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('checkbox', { name: DECISION }))
+
+    const box = screen.getByRole('checkbox', { name: CONSENT })
+    expect(box).not.toBeChecked()
+    expect(box).toHaveAttribute('aria-required', 'true')
+    expect(box).not.toHaveAttribute('aria-invalid')
+    expect(box).not.toHaveAttribute('aria-describedby')
+    expect(screen.queryByText(REQUIRED)).not.toBeInTheDocument()
+  })
+
+  it('sends nothing while the decision is ticked without the consent, and says why', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(ok)
+    const user = renderForm()
+    await user.click(screen.getByRole('checkbox', { name: DECISION }))
+
+    await fillAndSend(user)
+
+    const error = await screen.findByText(REQUIRED)
+    expect(error).toHaveAttribute('role', 'alert')
+    const box = screen.getByRole('checkbox', { name: CONSENT })
+    expect(box).toHaveAttribute('aria-invalid', 'true')
+    expect(box).toHaveAccessibleDescription(REQUIRED)
+    expect(box).toHaveFocus()
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('says so together with the other mistakes, not after they are fixed', async () => {
+    const user = renderForm()
+    await user.click(screen.getByRole('checkbox', { name: DECISION }))
+
+    await user.click(screen.getByRole('button', { name: /Enviar/ }))
+
+    expect(await screen.findByText(REQUIRED)).toBeInTheDocument()
+    expect(screen.getByText('Digite um nome.')).toBeInTheDocument()
+  })
+
+  it('sends the decision and the consent, to the team and to the backend, when both are ticked', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(ok)
+    const user = renderForm()
+    await user.click(screen.getByRole('checkbox', { name: DECISION }))
+    await user.click(screen.getByRole('checkbox', { name: CONSENT }))
+
+    await fillAndSend(user)
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
+    const [team, backend] = bodies(fetchMock)
+    expect(team).toMatchObject({ decisao_por_cristo: 'Sim', maior_de_18_e_autoriza_uso: 'Sim' })
+    expect(backend).toMatchObject({ decisaoPorCristo: true, religiousDataConsent: true })
+  })
+
+  it('never sends a consent for a decision that was unticked, and asks again if it is ticked back', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(ok)
+    const user = renderForm()
+    const decision = screen.getByRole('checkbox', { name: DECISION })
+    await user.click(decision)
+    await user.click(screen.getByRole('checkbox', { name: CONSENT }))
+    await user.click(decision)
+    await user.click(decision)
+    expect(screen.getByRole('checkbox', { name: CONSENT })).not.toBeChecked()
+    await user.click(decision)
+
+    await fillAndSend(user)
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
+    expect(bodies(fetchMock)[1]).toMatchObject({ decisaoPorCristo: false })
+    expect(bodies(fetchMock)[1]).not.toHaveProperty('religiousDataConsent')
+  })
+
+  it('goes away with the decision after a successful send', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(ok)
+    const user = renderForm()
+    await user.click(screen.getByRole('checkbox', { name: DECISION }))
+    await user.click(screen.getByRole('checkbox', { name: CONSENT }))
+
+    await fillAndSend(user)
+
+    await screen.findByRole('dialog', { name: 'Formulário enviado!' })
+    expect(screen.getByRole('checkbox', { name: DECISION, hidden: true })).not.toBeChecked()
+    expect(screen.queryByRole('checkbox', { name: CONSENT, hidden: true })).not.toBeInTheDocument()
+  })
+})
+
 describe('FormContato marketing e-mail opt-in', () => {
   const OPT_IN = 'Quero receber e-mails do ApologetIA com novidades e conteúdos. Posso cancelar a inscrição a qualquer momento.'
   const ok = () => Promise.resolve(new Response(JSON.stringify({ success: true, message: 'ok' }), { status: 200 }))

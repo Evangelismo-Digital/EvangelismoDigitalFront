@@ -11,7 +11,8 @@ export const BACKEND_FORM_TIMEOUT_MS = 8_000
  * outage or a timeout all resolve to `false`.
  *
  * `marketingOptIn` is sent only as the boolean `true`, and only when the
- * visitor ticked the box; the backend treats nothing else as consent.
+ * visitor ticked the box; the backend treats nothing else as consent. The same
+ * goes for `religiousDataConsent`, without which it drops `decisaoPorCristo`.
  */
 export async function submitFormToBackend(form: FormSubmissionData, apiUrl: string | undefined = API_URL): Promise<boolean> {
   if (!apiUrl) return false
@@ -36,6 +37,7 @@ function backendPayload(form: FormSubmissionData): Record<string, unknown> {
     email: form.email,
     ...(form.phone && { phone: form.phone }),
     decisaoPorCristo: form.decisaoPorCristo,
+    ...(form.religiousDataConsent && { religiousDataConsent: true }),
     ...(form.location && { location: form.location }),
     ...(form.marketingOptIn === true && { marketingOptIn: true }),
   }

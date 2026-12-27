@@ -62,7 +62,8 @@ test.describe('content without JavaScript @seo', () => {
   test('the home page says what the site is and links to articles and the church finder', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Respostas sobre Deus e a fé, e uma igreja perto de você')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dúvidas sinceras merecem respostas claras')
+    await expect(page.getByText(/^O ApologetIA ajuda você a explorar dúvidas/)).toBeVisible()
     await expect(page.getByText(/^O ApologetIA é um projeto cristão/).first()).toBeVisible()
     await expect(page.locator('main a[href="/artigos"]').first()).toBeAttached()
     await expect(page.locator('main a[href="/encontre-uma-igreja"]').first()).toBeAttached()

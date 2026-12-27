@@ -1,7 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import HomePage, { metadata } from '@/app/page'
-import { BRAND_DESCRIPTION } from '@/content/brand'
 import { renderWithProviders } from '@/test/render'
 import { setUrl } from '@/test/nextNavigation'
 
@@ -14,9 +13,8 @@ describe('home page', () => {
     renderWithProviders(<HomePage />)
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Respostas sobre Deus e a fé, e uma igreja perto de você')
-    // The same definition is reused (intro, FAQ): the first one comes right after the h1.
-    const intro = screen.getAllByText(BRAND_DESCRIPTION)[0]
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dúvidas sinceras merecem respostas claras')
+    const intro = screen.getByText('O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.')
     expect(screen.getByRole('heading', { level: 1 }).compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
@@ -96,8 +94,10 @@ describe('home page', () => {
   })
 
   it('has a title and description that say what the site offers', () => {
-    expect(metadata.title).toEqual({ absolute: 'Respostas sobre fé e uma igreja perto de você | ApologetIA' })
-    expect(metadata.description).toMatch(/^Artigos que respondem/)
+    expect(metadata.title).toEqual({ absolute: 'Respostas claras sobre Deus, a Bíblia e a fé | ApologetIA' })
+    expect(metadata.description).toBe(
+      'O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.',
+    )
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/')
   })
 })

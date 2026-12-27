@@ -8,6 +8,7 @@ const form: FormSubmissionData = {
   email: 'maria@email.com',
   phone: '21987654321',
   decisaoPorCristo: true,
+  religiousDataConsent: true,
   location: null,
   marketingOptIn: true,
 }
@@ -35,6 +36,7 @@ describe('submitFormToBackend', () => {
       email: 'maria@email.com',
       phone: '21987654321',
       decisaoPorCristo: true,
+      religiousDataConsent: true,
       marketingOptIn: true,
     })
   })
@@ -45,6 +47,14 @@ describe('submitFormToBackend', () => {
     await submitFormToBackend({ ...form, marketingOptIn: false }, 'http://api.test')
 
     expect(JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body))).not.toHaveProperty('marketingOptIn')
+  })
+
+  it('sends no religious-data consent at all when the box was not ticked', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(created())
+
+    await submitFormToBackend({ ...form, religiousDataConsent: false }, 'http://api.test')
+
+    expect(JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body))).not.toHaveProperty('religiousDataConsent')
   })
 
   it('omits a blank phone and location instead of sending empty strings', async () => {

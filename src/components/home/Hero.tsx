@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { PendingIcon } from '@/components/navigation/NavigationProgress'
 import { buttonVariants } from '@/components/ui/button'
-import { BRAND_DESCRIPTION } from '@/content/brand'
+import { HOME_INTRO } from '@/content/brand'
 import { cn } from '@/lib/utils'
 
 export function Hero() {
@@ -13,10 +13,10 @@ export function Hero() {
         <div>
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Razão & Fé</p>
           <h1 id="hero-title" className="mt-3 text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-            Respostas sobre Deus e a fé, e uma igreja perto de você
+            Dúvidas sinceras merecem respostas claras
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            {BRAND_DESCRIPTION}
+            {HOME_INTRO}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/artigos" className={cn(buttonVariants({ size: 'lg' }))}>
