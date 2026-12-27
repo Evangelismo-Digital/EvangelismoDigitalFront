@@ -28,7 +28,8 @@ describe('articles page (/artigos)', () => {
     expect(items).toHaveLength(3)
     items.forEach((item, index) => {
       const [title, href] = ARTICLES[index]
-      expect(within(item).getByRole('heading', { level: 2, name: title })).toBeInTheDocument()
+      expect(within(item).getByRole('heading', { level: 2, name: title })).toHaveClass('text-lg', 'font-semibold')
+      expect(item).not.toHaveTextContent(/Ciência e Fé|Grandes Questões|Defesa da Fé/)
       // The whole card is the click target (a stretched link): one tab stop, no hidden duplicate link.
       expect(item.querySelectorAll('a')).toHaveLength(1)
       expect(within(item).getByRole('link', { name: title })).toHaveAttribute('href', href)

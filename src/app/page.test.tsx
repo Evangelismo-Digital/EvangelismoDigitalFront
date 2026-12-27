@@ -4,12 +4,24 @@ import HomePage, { metadata } from '@/app/page'
 import { renderWithProviders } from '@/test/render'
 import { setUrl } from '@/test/nextNavigation'
 
-vi.mock('next/font/google', () => ({ Lora: () => ({ variable: 'font-lora' }) }))
+// Next compiles the font at build time. Keep the requested font faces visible in the rendered test HTML.
+vi.mock('next/font/google', () => ({
+  Lora: ({ variable, subsets, weight, style, display }: Parameters<typeof import('next/font/google').Lora>[0] = {}) => ({
+    variable: [variable, subsets, weight, style, display].flat().join(' '),
+  }),
+}))
 vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).nextNavigationMock)
 
 beforeEach(() => setUrl('/'))
 
 describe('home page', () => {
+  it('provides the Latin editorial font in both styles with fallback text while loading', () => {
+    renderWithProviders(<HomePage />)
+
+    const title = screen.getByRole('heading', { level: 1 })
+    expect(title.closest('.--font-lora')).toHaveClass('latin', '500', 'normal', 'italic', 'swap')
+  })
+
   it('says in its h1 and first paragraph what the site is and who it is for', () => {
     renderWithProviders(<HomePage />)
 
@@ -28,6 +40,9 @@ describe('home page', () => {
     expect(topics.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
       'Ciência e Fé', 'Arqueologia Bíblica', 'Defesa da Fé', 'Grandes Questões',
     ])
+    for (const item of topics.getAllByRole('listitem')) {
+      expect(item).toHaveTextContent(/\?$/)
+    }
     // The FAQ sits inside its home section: one landmark, not a section nested in another.
     expect(screen.getAllByRole('region', { name: 'Perguntas frequentes' })).toHaveLength(1)
     for (const id of ids) {
@@ -71,6 +86,9 @@ describe('home page', () => {
 
     const articles = screen.getByRole('region', { name: 'Artigos' })
     expect(articles).toHaveTextContent('Pr. Moacir Amaro')
+    for (const title of within(articles).getAllByRole('heading', { level: 3 })) {
+      expect(title).toHaveClass('font-editorial')
+    }
     expect(within(articles).getByText('Ciência e Fé')).toBeVisible()
     expect(within(articles).getByText('Defesa da Fé')).toBeVisible()
     expect(within(articles).getByText('Grandes Questões')).toBeVisible()
@@ -96,6 +114,9 @@ describe('home page', () => {
     renderWithProviders(<HomePage />)
 
     const resource = screen.getByRole('link', { name: /Apologist AI/ })
+    expect(resource).toHaveTextContent('IA de terceiros')
+    expect(resource).toHaveTextContent(/dúvidas e objeções à fé cristã/)
+    expect(screen.getByRole('link', { name: /Reasonable Faith/ })).toHaveTextContent(/ressurreição de Cristo/)
     expect(resource).toHaveAttribute('href', 'https://apologist.ai/')
     expect(resource).toHaveAttribute('target', '_blank')
     expect(resource).toHaveAttribute('rel', 'noopener noreferrer')
@@ -123,6 +144,13 @@ describe('home page', () => {
     expect(metadata.description).toBe(
       'Leia artigos de apologética cristã e explore a relação entre ciência e fé. Encontre uma igreja pelo CEP. IA conversacional em breve.',
     )
+    expect(metadata.keywords).toEqual([
+      'apologética cristã', 'ciência e fé', 'arqueologia bíblica', 'defesa da fé cristã', 'encontrar igrejas perto de mim', 'IA conversacional cristã',
+    ])
+    expect(metadata.openGraph?.images).toEqual([{
+      url: 'https://www.findhope.digital/apologetia-social.png',
+      alt: 'ApologetIA — Apologética cristã e igrejas perto de você',
+    }])
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/')
   })
 })
