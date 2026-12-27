@@ -21,8 +21,9 @@ const sendToWeb3Forms = (formData: FormSubmissionData): Promise<Web3FormsRespons
         email: formData.email,
         telefone: phone || "Não informado",
         decisao_por_cristo: formData.decisaoPorCristo ? "Sim" : "Não",
+        ...(formData.religiousDataConsent && { maior_de_18_e_autoriza_uso: "Sim" }),
         localizacao: formData.location || "Não informada",
-        message: `Novo contato recebido através do site ApologetIA:\n\nNome: ${formData.name} ${formData.lastName}\nEmail: ${formData.email}${phone ? `\nTelefone: ${phone}` : ""}\nDecisão por Cristo: ${formData.decisaoPorCristo ? "Sim" : "Não"}${formData.location ? `\nLocalização: ${formData.location}` : ""}`,
+        message: `Novo contato recebido através do site ApologetIA:\n\nNome: ${formData.name} ${formData.lastName}\nEmail: ${formData.email}${phone ? `\nTelefone: ${phone}` : ""}\nDecisão por Cristo: ${formData.decisaoPorCristo ? "Sim" : "Não"}${formData.religiousDataConsent ? "\nMaior de 18 anos e autoriza o uso da informação religiosa: Sim" : ""}${formData.location ? `\nLocalização: ${formData.location}` : ""}`,
     });
 };
 

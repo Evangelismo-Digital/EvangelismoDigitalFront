@@ -129,6 +129,11 @@ export default function PrivacyPage() {
               e-mail.
             </li>
             <li>
+              <strong>Informação religiosa:</strong> contar que você tomou uma decisão por Jesus é opcional e revela a sua fé, um dado
+              pessoal sensível. Só recebemos essa informação se você declarar que é maior de 18 anos e autorizar o uso, e a usamos apenas
+              para entrar em contato com você. Guardamos também a data dessa autorização e a versão do texto que você aceitou.
+            </li>
+            <li>
               <strong>Resultados da busca no seu navegador:</strong> para agilizar novas buscas, as igrejas encontradas ficam guardadas no
               armazenamento local do seu navegador (não é um cookie e não é enviado a ninguém) por até 7 dias.
             </li>
@@ -156,7 +161,9 @@ export default function PrivacyPage() {
           <p>
             Os cookies de medição dependem do seu consentimento (art. 7º, I, da LGPD), que você pode retirar a qualquer momento. Os dados
             dos formulários são tratados para atender ao pedido que você mesmo faz ao enviá-los. Os e-mails do ApologetIA dependem do seu
-            consentimento, dado ao marcar a opção no formulário.
+            consentimento, dado ao marcar a opção no formulário. A informação religiosa depende do seu consentimento específico (art. 11,
+            I, da LGPD), dado em uma opção separada e somente por maiores de 18 anos. Você pode retirá-lo quando quiser, pelo formulário de
+            contato.
           </p>
 
           <h2>Por quanto tempo guardamos</h2>

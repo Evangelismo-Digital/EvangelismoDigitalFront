@@ -24,7 +24,7 @@ describe('useFormSubmission', () => {
     const { result } = renderHook(() => useFormSubmission(), { wrapper })
 
     await act(() => result.current.mutateAsync({
-      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '21987654321', decisaoPorCristo: true, location: 'Niterói', marketingOptIn: false,
+      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '21987654321', decisaoPorCristo: true, religiousDataConsent: true, location: 'Niterói', marketingOptIn: false,
     }))
 
     expect(String(fetchMock.mock.calls[0][0])).toBe('https://api.web3forms.com/submit')
@@ -36,8 +36,9 @@ describe('useFormSubmission', () => {
       email: 'maria@email.com',
       telefone: '(21) 98765-4321',
       decisao_por_cristo: 'Sim',
+      maior_de_18_e_autoriza_uso: 'Sim',
       localizacao: 'Niterói',
-      message: 'Novo contato recebido através do site ApologetIA:\n\nNome: Maria Silva\nEmail: maria@email.com\nTelefone: (21) 98765-4321\nDecisão por Cristo: Sim\nLocalização: Niterói',
+      message: 'Novo contato recebido através do site ApologetIA:\n\nNome: Maria Silva\nEmail: maria@email.com\nTelefone: (21) 98765-4321\nDecisão por Cristo: Sim\nMaior de 18 anos e autoriza o uso da informação religiosa: Sim\nLocalização: Niterói',
     })
   })
 
@@ -48,12 +49,14 @@ describe('useFormSubmission', () => {
     const { result } = renderHook(() => useFormSubmission(), { wrapper })
 
     await act(() => result.current.mutateAsync({
-      name: 'João', lastName: 'Souza', email: 'joao@email.com', phone: '', decisaoPorCristo: false, location: '', marketingOptIn: false,
+      name: 'João', lastName: 'Souza', email: 'joao@email.com', phone: '', decisaoPorCristo: false, religiousDataConsent: false, location: '', marketingOptIn: false,
     }))
 
     const body = sentBody(fetchMock as unknown as ReturnType<typeof vi.fn>)
     expect(body.telefone).toBe('Não informado')
     expect(body.decisao_por_cristo).toBe('Não')
+    // Nothing religious was sent, so there is no consent to report.
+    expect(body).not.toHaveProperty('maior_de_18_e_autoriza_uso')
     expect(body.localizacao).toBe('Não informada')
     expect(body.message).toBe('Novo contato recebido através do site ApologetIA:\n\nNome: João Souza\nEmail: joao@email.com\nDecisão por Cristo: Não')
   })
@@ -66,13 +69,13 @@ describe('useFormSubmission', () => {
     const { result } = renderHook(() => useFormSubmission(), { wrapper })
 
     await expect(act(() => result.current.mutateAsync({
-      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '', decisaoPorCristo: false, location: null, marketingOptIn: false,
+      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '', decisaoPorCristo: false, religiousDataConsent: false, location: null, marketingOptIn: false,
     }))).rejects.toThrow('Limite excedido')
   })
 
   describe('backend copy (POST /forms/submit-form)', () => {
     const form = {
-      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '', decisaoPorCristo: false, location: null, marketingOptIn: true,
+      name: 'Maria', lastName: 'Silva', email: 'maria@email.com', phone: '', decisaoPorCristo: false, religiousDataConsent: false, location: null, marketingOptIn: true,
     }
     const ok = () => new Response(JSON.stringify({ success: true, message: 'ok' }), { status: 200 })
 

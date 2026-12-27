@@ -3,6 +3,9 @@ import { PHONE_INVALID_MESSAGE, isValidBrazilPhone, normalizePhone } from '@/lib
 
 const trimmed = (value: unknown) => (typeof value === 'string' ? value.trim() : value)
 
+export const RELIGIOUS_CONSENT_REQUIRED_MESSAGE =
+  'Para enviar esta informação, confirme que você é maior de 18 anos e autoriza o uso. Se preferir, desmarque a opção acima.'
+
 /** The contact form ("Fale conosco"): name, surname and email required, Brazilian phone optional. */
 export const contactFormSchema = z.object({
   name: z.preprocess(trimmed, z.string().nonempty('Digite um nome.').min(2, 'Digite um nome válido.')),
@@ -17,8 +20,13 @@ export const contactFormSchema = z.object({
     .transform(normalizePhone)
     .refine((value) => value === '' || isValidBrazilPhone(value), PHONE_INVALID_MESSAGE),
   decisaoPorCristo: z.boolean().optional(),
+  // 18+ and consent for the answer above: it is religious, so sensitive data (LGPD, art. 11).
+  religiousDataConsent: z.boolean().optional(),
   // Explicit marketing e-mail opt-in: unticked by default, never inferred from sending the form.
   marketingOptIn: z.boolean().optional(),
+}).refine((form) => !form.decisaoPorCristo || form.religiousDataConsent === true, {
+  path: ['religiousDataConsent'],
+  message: RELIGIOUS_CONSENT_REQUIRED_MESSAGE,
 })
 
 export type ContactFormInput = z.input<typeof contactFormSchema>
