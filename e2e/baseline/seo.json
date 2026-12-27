@@ -1,23 +1,23 @@
 {
   "/": {
-    "title": "Respostas claras sobre Deus, a Bíblia e a fé | ApologetIA",
+    "title": "Apologética cristã e igrejas perto de você | ApologetIA",
     "lang": "pt-BR",
     "canonical": "https://www.findhope.digital",
     "meta": {
-      "description": "O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.",
+      "description": "Leia artigos de apologética cristã e explore a relação entre ciência e fé. Encontre uma igreja pelo CEP. IA conversacional em breve.",
       "robots": "index, follow",
       "author": "ApologetIA",
       "og:type": "website",
-      "og:title": "Respostas claras sobre Deus, a Bíblia e a fé | ApologetIA",
-      "og:description": "O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.",
-      "og:image": "https://www.findhope.digital/seo-social-media-cover-img.webp",
+      "og:title": "Apologética cristã e igrejas perto de você | ApologetIA",
+      "og:description": "Leia artigos de apologética cristã e explore a relação entre ciência e fé. Encontre uma igreja pelo CEP. IA conversacional em breve.",
+      "og:image": "https://www.findhope.digital/apologetia-social.png",
       "og:url": "https://www.findhope.digital",
       "og:site_name": "ApologetIA",
       "og:locale": "pt_BR",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Respostas claras sobre Deus, a Bíblia e a fé | ApologetIA",
-      "twitter:description": "O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.",
-      "twitter:image": "https://www.findhope.digital/seo-social-media-cover-img.webp"
+      "twitter:title": "Apologética cristã e igrejas perto de você | ApologetIA",
+      "twitter:description": "Leia artigos de apologética cristã e explore a relação entre ciência e fé. Encontre uma igreja pelo CEP. IA conversacional em breve.",
+      "twitter:image": "https://www.findhope.digital/apologetia-social.png"
     },
     "jsonLd": {
       "@context": "https://schema.org",
@@ -27,10 +27,10 @@
           "@id": "https://www.findhope.digital/#organization",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.findhope.digital/logo.png"
+            "url": "https://www.findhope.digital/apologetia.png"
           },
           "sameAs": [
             "https://www.tiktok.com/@digitalevangelism1"
@@ -41,7 +41,7 @@
           "@id": "https://www.findhope.digital/#website",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -54,8 +54,8 @@
           ],
           "@id": "https://www.findhope.digital/#webpage",
           "url": "https://www.findhope.digital",
-          "name": "Respostas claras sobre Deus, a Bíblia e a fé",
-          "description": "O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.",
+          "name": "Apologética cristã e igrejas perto de você",
+          "description": "Leia artigos de apologética cristã e explore a relação entre ciência e fé. Encontre uma igreja pelo CEP. IA conversacional em breve.",
           "inLanguage": "pt-BR",
           "isPartOf": {
             "@id": "https://www.findhope.digital/#website"
@@ -66,7 +66,7 @@
               "name": "O que é o ApologetIA?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa."
+                "text": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA."
               }
             },
             {
@@ -87,10 +87,18 @@
             },
             {
               "@type": "Question",
+              "name": "A IA do ApologetIA já está disponível?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ainda não. A IA conversacional do ApologetIA chegará em breve para responder a dúvidas sobre a fé cristã. O Apologist AI, indicado nos recursos externos, é um serviço de terceiros."
+              }
+            },
+            {
+              "@type": "Question",
               "name": "Como encontro uma igreja perto de mim?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Na página \"Encontre uma igreja\", digite o seu CEP e escolha se vai a pé ou por transporte: mostramos as igrejas cadastradas mais próximas e o caminho até cada uma pelo Google Maps."
+                "text": "Na página \"Encontre uma igreja\", informe seu CEP e e-mail e escolha se vai a pé ou por transporte. Mostramos as igrejas cadastradas mais próximas e o caminho até cada uma pelo Google Maps."
               }
             },
             {
@@ -145,10 +153,10 @@
           "@id": "https://www.findhope.digital/#organization",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.findhope.digital/logo.png"
+            "url": "https://www.findhope.digital/apologetia.png"
           },
           "sameAs": [
             "https://www.tiktok.com/@digitalevangelism1"
@@ -159,7 +167,7 @@
           "@id": "https://www.findhope.digital/#website",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -228,10 +236,10 @@
           "@id": "https://www.findhope.digital/#organization",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.findhope.digital/logo.png"
+            "url": "https://www.findhope.digital/apologetia.png"
           },
           "sameAs": [
             "https://www.tiktok.com/@digitalevangelism1"
@@ -242,7 +250,7 @@
           "@id": "https://www.findhope.digital/#website",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -339,10 +347,10 @@
           "@id": "https://www.findhope.digital/#organization",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.findhope.digital/logo.png"
+            "url": "https://www.findhope.digital/apologetia.png"
           },
           "sameAs": [
             "https://www.tiktok.com/@digitalevangelism1"
@@ -353,7 +361,7 @@
           "@id": "https://www.findhope.digital/#website",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -483,10 +491,10 @@
           "@id": "https://www.findhope.digital/#organization",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.findhope.digital/logo.png"
+            "url": "https://www.findhope.digital/apologetia.png"
           },
           "sameAs": [
             "https://www.tiktok.com/@digitalevangelism1"
@@ -497,7 +505,7 @@
           "@id": "https://www.findhope.digital/#website",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -604,10 +612,10 @@
           "@id": "https://www.findhope.digital/#organization",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.findhope.digital/logo.png"
+            "url": "https://www.findhope.digital/apologetia.png"
           },
           "sameAs": [
             "https://www.tiktok.com/@digitalevangelism1"
@@ -618,7 +626,7 @@
           "@id": "https://www.findhope.digital/#website",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"
@@ -725,10 +733,10 @@
           "@id": "https://www.findhope.digital/#organization",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.findhope.digital/logo.png"
+            "url": "https://www.findhope.digital/apologetia.png"
           },
           "sameAs": [
             "https://www.tiktok.com/@digitalevangelism1"
@@ -739,7 +747,7 @@
           "@id": "https://www.findhope.digital/#website",
           "name": "ApologetIA",
           "url": "https://www.findhope.digital",
-          "description": "O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.",
+          "description": "O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.",
           "inLanguage": "pt-BR",
           "publisher": {
             "@id": "https://www.findhope.digital/#organization"

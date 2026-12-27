@@ -1,6 +1,6 @@
 import { ArrowUpRight, BookOpenText, MessageCircleQuestion } from 'lucide-react'
 import type { ComponentType } from 'react'
-import { Section, SectionHeader } from '@/components/home/Section'
+import { Section } from '@/components/home/Section'
 
 interface Resource {
   title: string
@@ -16,9 +16,9 @@ export const RESOURCES: Resource[] = [
     title: 'Apologist AI',
     domain: 'apologist.ai',
     url: 'https://apologist.ai/',
-    tag: 'Inteligência artificial',
+    tag: 'IA de terceiros',
     description:
-      'Uma inteligência artificial de apologética: faça suas perguntas sobre fé, dúvidas e objeções e receba respostas fundamentadas na Bíblia e na razão.',
+      'Converse com a inteligência artificial do Apologist AI sobre dúvidas e objeções à fé cristã.',
     Icon: MessageCircleQuestion,
   },
   {
@@ -27,20 +27,18 @@ export const RESOURCES: Resource[] = [
     url: 'https://pt.reasonablefaith.org/artigos/',
     tag: 'Artigos em português',
     description:
-      'Acervo de artigos sobre a existência de Deus, a ressurreição de Cristo e as grandes questões da filosofia e da fé, tudo em português.',
+      'Leia sobre a existência de Deus, a ressurreição de Cristo e as grandes questões da filosofia e da fé.',
     Icon: BookOpenText,
   },
 ]
 
 export function ResourcesSection() {
   return (
-    <Section id="recursos" labelledBy="mais-recursos-title" className="border-y bg-card">
-      <SectionHeader
-        id="mais-recursos-title"
-        eyebrow="Continue buscando"
-        title="Mais recursos"
-        description="Outros lugares de confiança para continuar buscando respostas."
-      />
+    <Section id="recursos" labelledBy="mais-recursos-title" className="border-y bg-[#fdfaf4] py-12 sm:py-14">
+      <h2 id="mais-recursos-title" className="text-4xl tracking-tight text-primary sm:text-5xl">
+        Recursos externos
+      </h2>
+      <p className="mt-3 leading-relaxed text-muted-foreground">Uma seleção da nossa equipe para você continuar estudando em outros sites.</p>
       <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
         {RESOURCES.map(({ title, domain, url, tag, description, Icon }) => (
           <li key={url} className="flex">
@@ -48,7 +46,7 @@ export function ResourcesSection() {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex w-full flex-col rounded-xl border bg-background p-6 transition-colors hover:border-primary/40 hover:bg-card hover:shadow-card"
+              className="group flex w-full flex-col rounded-xl border bg-card p-6 transition-colors hover:border-primary/40 hover:shadow-card"
             >
               <span className="flex items-start justify-between gap-4">
                 <span className="flex size-11 items-center justify-center rounded-lg bg-brand-soft text-brand" aria-hidden="true">

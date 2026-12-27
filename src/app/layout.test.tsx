@@ -46,7 +46,7 @@ describe('RootLayout', () => {
   })
 
   it('has the site defaults for pages without their own metadata', () => {
-    expect(metadata.title).toBe('ApologetIA')
+    expect(metadata.title).toEqual({ default: 'ApologetIA', template: '%s | ApologetIA' })
     expect(String(metadata.metadataBase)).toBe('https://www.findhope.digital/')
     expect(viewport.themeColor).toBe('#0d2b5c')
   })

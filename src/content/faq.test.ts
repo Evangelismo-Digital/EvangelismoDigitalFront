@@ -30,7 +30,7 @@ describe('home FAQ', () => {
   it('opens with the brand definition, word for word', () => {
     expect(HOME_FAQ[0]).toEqual({ question: 'O que é o ApologetIA?', answer: BRAND_DESCRIPTION })
     expect(BRAND_DESCRIPTION).toBe(
-      'O ApologetIA é um projeto cristão que ajuda você a explorar, com respeito e clareza, dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões, e a encontrar uma igreja perto de casa.',
+      'O ApologetIA é um projeto cristão que reúne artigos de apologética, recursos selecionados por nossa equipe e uma busca de igrejas por CEP. Em breve, você também poderá conversar com a nossa IA.',
     )
   })
 

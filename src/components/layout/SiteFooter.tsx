@@ -1,3 +1,5 @@
+import { ArrowUpRight } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { CookiePreferencesButton } from '@/components/consent/CookiePreferencesButton'
 import { SocialIcon, type SocialNetwork } from '@/components/layout/SocialIcons'
@@ -67,7 +69,23 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10">
+      <div className="border-y border-white/15">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-4 py-7 sm:flex-row sm:items-center sm:gap-7 sm:px-6">
+          <Image src="/faithtech-white.png" width={68} height={80} alt="FaithTech" className="h-auto w-[68px]" />
+          <div>
+            <p className="font-medium text-white">Este projeto é desenvolvido em parceria com a FaithTech Rio de Janeiro.</p>
+            <nav aria-label="FaithTech" className="mt-1 flex flex-wrap gap-x-6">
+              <a className={linkClass} href="https://www.faithtech.com.br/">
+                FaithTech Brasil <ArrowUpRight className="ml-1 size-4" aria-hidden="true" />
+              </a>
+              <a className={linkClass} href="https://www.faithtech.com/communities/rio---niteroi">
+                FaithTech Rio – Niterói <ArrowUpRight className="ml-1 size-4" aria-hidden="true" />
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <div>
         <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-on-navy-muted sm:px-6">
           {`© ${new Date().getFullYear()} ${SITE_NAME}`}
         </p>

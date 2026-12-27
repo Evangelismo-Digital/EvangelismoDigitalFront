@@ -35,7 +35,7 @@ function organization(): Organization & Node {
     name: SITE_NAME,
     url: SITE_URL,
     description: BRAND_DESCRIPTION,
-    logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png') },
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/apologetia.png') },
     sameAs: BRAND_PROFILES,
   }
 }

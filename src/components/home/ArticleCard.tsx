@@ -44,7 +44,10 @@ export function ArticleCard({
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <Heading className="text-lg leading-snug font-semibold text-primary">
+        {headingLevel === 3 && article.topic && (
+          <span className="mb-2 text-xs font-bold tracking-wider text-brand uppercase">{article.topic}</span>
+        )}
+        <Heading className={headingLevel === 3 ? 'font-editorial text-2xl leading-tight font-medium text-primary' : 'text-lg leading-snug font-semibold text-primary'}>
           {/* The stretched link makes the whole card clickable while the link's name stays the title. */}
           <Link href={href} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring">
             {article.title}

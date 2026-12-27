@@ -35,7 +35,7 @@ Only what already exists was optimized: no church pages, no geographic pages, no
 
 ### AEO principles applied (from the brief and the supplied HubSpot transcript)
 
-- **Brand recognition:** the same one-sentence definition of the project everywhere.
+- **Brand recognition:** the same definition of the project everywhere.
 - **Intent mapping:** headings and FAQs written as the long, conversational questions people ask ("Como encontrar uma igreja perto de mim?", "Não sei o meu CEP. O que faço?", "Se Deus é bom, por que o mal existe?").
 - **Presence quality (citable structure):** each answer stands alone; article summaries answer the title's question in two or three sentences; sections have stable anchors; content is server-rendered and readable without JavaScript.
 - **Earned, not bought:** everything is organic content and markup.

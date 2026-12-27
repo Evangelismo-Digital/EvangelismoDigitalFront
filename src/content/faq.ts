@@ -65,9 +65,14 @@ export const HOME_FAQ: FaqItem[] = [
     answer: 'Os artigos são escritos pelo Pr. Moacir Amaro e publicados pelo ApologetIA.',
   },
   {
+    question: 'A IA do ApologetIA já está disponível?',
+    answer:
+      'Ainda não. A IA conversacional do ApologetIA chegará em breve para responder a dúvidas sobre a fé cristã. O Apologist AI, indicado nos recursos externos, é um serviço de terceiros.',
+  },
+  {
     question: 'Como encontro uma igreja perto de mim?',
     answer:
-      'Na página "Encontre uma igreja", digite o seu CEP e escolha se vai a pé ou por transporte: mostramos as igrejas cadastradas mais próximas e o caminho até cada uma pelo Google Maps.',
+      'Na página "Encontre uma igreja", informe seu CEP e e-mail e escolha se vai a pé ou por transporte. Mostramos as igrejas cadastradas mais próximas e o caminho até cada uma pelo Google Maps.',
     link: { href: '/encontre-uma-igreja', label: 'Encontrar uma igreja' },
   },
   {
