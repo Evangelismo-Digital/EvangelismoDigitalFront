@@ -10,14 +10,14 @@ import { Section } from '@/components/home/Section'
 import { SectionScroller } from '@/components/home/SectionScroller'
 import { Faq } from '@/components/seo/Faq'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { HOME_INTRO } from '@/content/brand'
 import { HOME_FAQ } from '@/content/faq'
 import { buildMetadata, type PageSeo } from '@/lib/seo'
 import { homePageGraph } from '@/lib/structuredData'
 
 const SEO: PageSeo = {
-  title: 'Respostas sobre fé e uma igreja perto de você',
-  description:
-    'Artigos que respondem, com a Bíblia e a razão, às grandes perguntas sobre Deus e a fé, e uma busca por CEP para encontrar uma igreja perto de você.',
+  title: 'Respostas claras sobre Deus, a Bíblia e a fé',
+  description: HOME_INTRO,
   path: '/',
   image: '/seo-social-media-cover-img.webp',
   imageAlt: 'ApologetIA - Compartilhando a mensagem da esperança pela internet',

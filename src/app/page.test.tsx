@@ -94,8 +94,10 @@ describe('home page', () => {
   })
 
   it('has a title and description that say what the site offers', () => {
-    expect(metadata.title).toEqual({ absolute: 'Respostas sobre fé e uma igreja perto de você | ApologetIA' })
-    expect(metadata.description).toMatch(/^Artigos que respondem/)
+    expect(metadata.title).toEqual({ absolute: 'Respostas claras sobre Deus, a Bíblia e a fé | ApologetIA' })
+    expect(metadata.description).toBe(
+      'O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.',
+    )
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/')
   })
 })

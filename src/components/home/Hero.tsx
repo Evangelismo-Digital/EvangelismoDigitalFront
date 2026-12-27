@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { PendingIcon } from '@/components/navigation/NavigationProgress'
 import { buttonVariants } from '@/components/ui/button'
+import { HOME_INTRO } from '@/content/brand'
 import { cn } from '@/lib/utils'
 
 export function Hero() {
@@ -15,7 +16,7 @@ export function Hero() {
             Dúvidas sinceras merecem respostas claras
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.
+            {HOME_INTRO}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/artigos" className={cn(buttonVariants({ size: 'lg' }))}>
