@@ -1,5 +1,5 @@
 /**
- * Who ApologetIA is, in one sentence: the single definition reused word for word by the home page,
+ * Who ApologetIA is, in one sentence: the single definition reused word for word by the home FAQ,
  * the footer, the Organization structured data and /llms.txt, so people, search engines and AI systems all
  * meet the same description.
  */
