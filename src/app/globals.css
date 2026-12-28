@@ -206,8 +206,11 @@ html[data-a11y-reduce-motion='true'] *::after {
 
 /* The block being read aloud ("Ouvir página"), so the reader can follow along. */
 [data-read-aloud-current] {
+  color: var(--foreground);
   background-color: var(--brand-soft);
+  /* Extend the highlight beyond the text without reflowing the block as speech advances. */
+  box-shadow: 0 0 0 3px var(--brand-soft);
   outline: 2px solid var(--brand);
-  outline-offset: 4px;
+  outline-offset: 3px;
   border-radius: 4px;
 }
