@@ -54,7 +54,7 @@ describe('the organization', () => {
       '@id': 'https://www.findhope.digital/#organization',
       name: 'ApologetIA',
       url: 'https://www.findhope.digital',
-      logo: { '@type': 'ImageObject', url: 'https://www.findhope.digital/logo.png' },
+      logo: { '@type': 'ImageObject', url: 'https://www.findhope.digital/apologetia.png' },
       sameAs: ['https://www.tiktok.com/@digitalevangelism1'],
     })
     expect(organization.description).toMatch(/^O ApologetIA é um projeto cristão/)

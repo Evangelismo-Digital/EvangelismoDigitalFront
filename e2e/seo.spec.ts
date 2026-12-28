@@ -62,8 +62,8 @@ test.describe('content without JavaScript @seo', () => {
   test('the home page says what the site is and links to articles and the church finder', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dúvidas sinceras merecem respostas claras')
-    await expect(page.getByText(/^O ApologetIA ajuda você a explorar dúvidas/)).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Respostas para as grandes questões da fé')
+    await expect(page.getByText(/^Explore a fé cristã com artigos e recursos/)).toBeVisible()
     await expect(page.getByText(/^O ApologetIA é um projeto cristão/).first()).toBeVisible()
     await expect(page.locator('main a[href="/artigos"]').first()).toBeAttached()
     await expect(page.locator('main a[href="/encontre-uma-igreja"]').first()).toBeAttached()
@@ -117,6 +117,23 @@ test.describe('head and structured data @seo', () => {
     }
     expect(titles.size).toBe(PUBLIC_PAGES.length)
     expect(descriptions.size).toBe(PUBLIC_PAGES.length)
+  })
+
+  test('home search and social previews distinguish live services from the future assistant', async ({ page, request }) => {
+    await page.goto('/')
+    const title = 'Apologética cristã e igrejas perto de você | ApologetIA'
+    await expect(page).toHaveTitle(title)
+    await expect(page.locator('meta[name="keywords"]')).toHaveAttribute('content', /ciência e fé.*arqueologia bíblica.*defesa da fé.*encontrar igrejas/)
+    for (const key of ['og', 'twitter']) {
+      const attribute = key === 'og' ? 'property' : 'name'
+      const tag = (field: string) => page.locator(`meta[${attribute}="${key}:${field}"]`)
+      await expect(tag('title')).toHaveAttribute('content', title)
+      await expect(tag('description')).toHaveAttribute('content', /igreja.*IA conversacional em breve/)
+      await expect(tag('image')).toHaveAttribute('content', SITE + '/apologetia-social.png')
+    }
+    const image = await request.get('/apologetia-social.png')
+    expect(image.headers()['content-type']).toBe('image/png')
+    expect((await image.body()).length).toBeGreaterThan(10000)
   })
 
   test('the 404 page is not indexed', async ({ page }) => {

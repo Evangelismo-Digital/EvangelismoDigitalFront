@@ -5,7 +5,9 @@ import { BRAND_DESCRIPTION } from '@/content/brand'
 
 // next/font only works inside Next's compiler; here each font is just its CSS variable class.
 vi.mock('next/font/google', () => ({
-  DM_Sans: () => ({ variable: 'font-dm-sans' }),
+  DM_Sans: ({ subsets }: Parameters<typeof import('next/font/google').DM_Sans>[0] = {}) => ({
+    variable: `font-dm-sans-${subsets?.join('-')}`,
+  }),
   Atkinson_Hyperlegible: () => ({ variable: 'font-readable' }),
   Sora: () => ({ variable: 'font-sora' }),
 }))
@@ -19,9 +21,9 @@ describe('RootLayout', () => {
   )
   const doc = new DOMParser().parseFromString(html, 'text/html')
 
-  it('declares the page language and both font variables', () => {
+  it('declares Brazilian Portuguese and preloads only the Latin subset for body text', () => {
     expect(doc.documentElement.getAttribute('lang')).toBe('pt-BR')
-    expect(doc.documentElement.className).toBe('font-dm-sans font-readable font-sora')
+    expect(doc.documentElement.className).toBe('font-dm-sans-latin font-readable font-sora')
   })
 
   it('applies saved accessibility preferences in <head>, before anything is painted', () => {
@@ -46,7 +48,7 @@ describe('RootLayout', () => {
   })
 
   it('has the site defaults for pages without their own metadata', () => {
-    expect(metadata.title).toBe('ApologetIA')
+    expect(metadata.title).toEqual({ default: 'ApologetIA', template: '%s | ApologetIA' })
     expect(String(metadata.metadataBase)).toBe('https://www.findhope.digital/')
     expect(viewport.themeColor).toBe('#0d2b5c')
   })

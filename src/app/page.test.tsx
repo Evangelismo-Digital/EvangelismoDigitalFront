@@ -4,17 +4,30 @@ import HomePage, { metadata } from '@/app/page'
 import { renderWithProviders } from '@/test/render'
 import { setUrl } from '@/test/nextNavigation'
 
+// Next compiles the font at build time. Keep the requested font faces visible in the rendered test HTML.
+vi.mock('next/font/google', () => ({
+  Lora: ({ variable, subsets, weight, style, display }: Parameters<typeof import('next/font/google').Lora>[0] = {}) => ({
+    variable: [variable, subsets, weight, style, display].flat().join(' '),
+  }),
+}))
 vi.mock('next/navigation', async () => (await import('@/test/nextNavigation')).nextNavigationMock)
 
 beforeEach(() => setUrl('/'))
 
 describe('home page', () => {
+  it('provides the Latin editorial font in both styles with fallback text while loading', () => {
+    renderWithProviders(<HomePage />)
+
+    const title = screen.getByRole('heading', { level: 1 })
+    expect(title.closest('.--font-lora')).toHaveClass('latin', '500', 'normal', 'italic', 'swap')
+  })
+
   it('says in its h1 and first paragraph what the site is and who it is for', () => {
     renderWithProviders(<HomePage />)
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dúvidas sinceras merecem respostas claras')
-    const intro = screen.getByText('O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Respostas para as grandes questões da fé')
+    const intro = screen.getByText('Explore a fé cristã com artigos e recursos selecionados pela nossa equipe. Encontre uma igreja perto de você.')
     expect(screen.getByRole('heading', { level: 1 }).compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
@@ -22,7 +35,14 @@ describe('home page', () => {
     const { container } = renderWithProviders(<HomePage />)
 
     const ids = [...container.querySelectorAll('section[id]')].map((section) => section.id)
-    expect(ids).toEqual(['artigos', 'recursos', 'quem-somos', 'contato', 'perguntas-frequentes', 'encontre-uma-igreja'])
+    expect(ids).toEqual(['temas', 'artigos', 'recursos', 'ia-conversacional', 'quem-somos', 'contato', 'perguntas-frequentes', 'encontre-uma-igreja'])
+    const topics = within(screen.getByRole('region', { name: 'Temas da apologética cristã' }))
+    expect(topics.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      'Ciência e Fé', 'Arqueologia Bíblica', 'Defesa da Fé', 'Grandes Questões',
+    ])
+    for (const item of topics.getAllByRole('listitem')) {
+      expect(item).toHaveTextContent(/\?$/)
+    }
     // The FAQ sits inside its home section: one landmark, not a section nested in another.
     expect(screen.getAllByRole('region', { name: 'Perguntas frequentes' })).toHaveLength(1)
     for (const id of ids) {
@@ -47,6 +67,7 @@ describe('home page', () => {
     expect(finder.id).toBe('encontre-uma-igreja')
     expect(within(finder).getByRole('heading', { level: 2, name: 'Encontre uma igreja perto de você' })).toBeInTheDocument()
     expect(within(finder).getByText('Comunidade')).toBeInTheDocument()
+    expect(finder).toHaveTextContent('Informe seu CEP e e-mail e escolha se vai a pé ou por transporte. Veja as igrejas cadastradas mais próximas e como chegar até elas.')
     expect(within(finder).getByLabelText('CEP', { exact: true })).toBeInTheDocument()
     expect(within(finder).getByRole('button', { name: /Buscar igrejas/ })).toHaveAttribute('type', 'submit')
     // One church search per page: the old teaser that linked away is gone.
@@ -63,15 +84,39 @@ describe('home page', () => {
   it('links every article card to its article, under the article’s own title', () => {
     renderWithProviders(<HomePage />)
 
+    const articles = screen.getByRole('region', { name: 'Artigos' })
+    expect(articles).toHaveTextContent('Pr. Moacir Amaro')
+    for (const title of within(articles).getAllByRole('heading', { level: 3 })) {
+      expect(title).toHaveClass('font-editorial')
+    }
+    expect(within(articles).getByText('Ciência e Fé')).toBeVisible()
+    expect(within(articles).getByText('Defesa da Fé')).toBeVisible()
+    expect(within(articles).getByText('Grandes Questões')).toBeVisible()
     expect(screen.getByRole('link', { name: 'Deus existe?' })).toHaveAttribute('href', '/artigo/deus-existe')
     expect(screen.getByRole('link', { name: 'Todos os caminhos levam a Deus?' })).toHaveAttribute('href', '/artigo/todos-os-caminhos-levam-a-deus')
     expect(screen.getByRole('link', { name: 'Se Deus é bom, por que o mal existe?' })).toHaveAttribute('href', '/artigo/se-deus-e-bom-por-que-existe-o-mal')
+  })
+
+  it('distinguishes the forthcoming assistant from the only two approved external resources', () => {
+    renderWithProviders(<HomePage />)
+
+    const preview = within(screen.getByRole('region', { name: 'IA conversacional' }))
+    expect(preview.getByText('Em breve')).toBeVisible()
+    expect(preview.getByText('No futuro, traremos aqui uma IA treinada em defesa da fé cristã, ciência e fé e outras grandes questões do cristianismo.')).toBeVisible()
+    expect(preview.queryByRole('textbox')).toBeNull()
+    const resources = within(screen.getByRole('region', { name: 'Recursos externos' }))
+    expect(resources.getAllByRole('link').map((link) => link.getAttribute('href')).sort()).toEqual([
+      'https://apologist.ai/', 'https://pt.reasonablefaith.org/artigos/',
+    ])
   })
 
   it('opens the external resources in a new tab and says so', () => {
     renderWithProviders(<HomePage />)
 
     const resource = screen.getByRole('link', { name: /Apologist AI/ })
+    expect(resource).toHaveTextContent('IA de terceiros')
+    expect(resource).toHaveTextContent(/dúvidas e objeções à fé cristã/)
+    expect(screen.getByRole('link', { name: /Reasonable Faith/ })).toHaveTextContent(/ressurreição de Cristo/)
     expect(resource).toHaveAttribute('href', 'https://apologist.ai/')
     expect(resource).toHaveAttribute('target', '_blank')
     expect(resource).toHaveAttribute('rel', 'noopener noreferrer')
@@ -85,6 +130,7 @@ describe('home page', () => {
     const questions = faq.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)
     expect(questions).toContain('O que é o ApologetIA?')
     expect(questions).toContain('Quem escreve os artigos?')
+    expect(questions).toContain('A IA do ApologetIA já está disponível?')
 
     const scripts = container.querySelectorAll('script[type="application/ld+json"]')
     expect(scripts).toHaveLength(1)
@@ -94,10 +140,17 @@ describe('home page', () => {
   })
 
   it('has a title and description that say what the site offers', () => {
-    expect(metadata.title).toEqual({ absolute: 'Respostas claras sobre Deus, a Bíblia e a fé | ApologetIA' })
+    expect(metadata.title).toEqual({ absolute: 'Apologética cristã e igrejas perto de você | ApologetIA' })
     expect(metadata.description).toBe(
-      'O ApologetIA ajuda você a explorar dúvidas sobre a existência de Deus, a confiabilidade da Bíblia e outras grandes questões.',
+      'Leia artigos de apologética cristã e explore a relação entre ciência e fé. Encontre uma igreja pelo CEP. IA conversacional em breve.',
     )
+    expect(metadata.keywords).toEqual([
+      'apologética cristã', 'ciência e fé', 'arqueologia bíblica', 'defesa da fé cristã', 'encontrar igrejas perto de mim', 'IA conversacional cristã',
+    ])
+    expect(metadata.openGraph?.images).toEqual([{
+      url: 'https://www.findhope.digital/apologetia-social.png',
+      alt: 'ApologetIA — Apologética cristã e igrejas perto de você',
+    }])
     expect(metadata.alternates?.canonical).toBe('https://www.findhope.digital/')
   })
 })

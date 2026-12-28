@@ -15,7 +15,7 @@ export interface PageSeo {
   author?: string
 }
 
-const fullTitle = (title: string) => `${title} | ${SITE_NAME}`
+export const TITLE_TEMPLATE = `%s | ${SITE_NAME}`
 
 /** The articles feed, linked from every page (repeated here: a page's `alternates` replaces the layout's). */
 export const FEED_LINK = { 'application/rss+xml': [{ url: '/feed.xml', title: `${SITE_NAME}: artigos` }] }
@@ -34,7 +34,7 @@ export function buildMetadata({
   datePublished,
   dateModified,
 }: PageSeo): Metadata {
-  const titleText = fullTitle(title)
+  const titleText = TITLE_TEMPLATE.replace('%s', () => title)
   const url = absoluteUrl(path)
   const imageUrl = absoluteUrl(image ?? DEFAULT_SHARE_IMAGE)
 

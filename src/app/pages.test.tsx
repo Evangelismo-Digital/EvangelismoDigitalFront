@@ -43,6 +43,7 @@ describe('not-found page', () => {
     // The way back is the page's one large (48px) button.
     expect(screen.getByRole('link', { name: /Ver os artigos/ })).toHaveClass('h-12', 'bg-primary')
     expect(screen.getByRole('link', { name: 'Ir para o início' })).toHaveAttribute('href', '/')
+    expect(notFoundMetadata.title).toEqual({ absolute: 'Página não encontrada | ApologetIA' })
     expect(notFoundMetadata.robots).toEqual({ index: false, follow: true })
   })
 })

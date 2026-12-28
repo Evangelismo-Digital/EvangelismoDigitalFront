@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { ArticleCard } from '@/components/home/ArticleCard'
 import { PendingIcon } from '@/components/navigation/NavigationProgress'
-import { Section, SectionHeader } from '@/components/home/Section'
+import { Section } from '@/components/home/Section'
 import { Button } from '@/components/ui/button'
 import { articlesIndex, type ArticleSummary } from '@/content/articlesIndex'
 import { cn } from '@/lib/utils'
@@ -21,13 +21,19 @@ export function ArticlesSection({ articles = articlesIndex }: { articles?: Artic
   const goTo = (target: number) => setPage(Math.min(Math.max(1, target), totalPages))
 
   return (
-    <Section id="artigos" labelledBy="artigos-title">
-      <SectionHeader
-        id="artigos-title"
-        eyebrow="Leia e reflita"
-        title="Artigos"
-        description="Reflexões curtas e claras sobre fé, razão e o sentido da vida. Clique para ler!"
-      />
+    <Section id="artigos" labelledBy="artigos-title" className="bg-card">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 id="artigos-title" className="text-4xl tracking-tight text-primary sm:text-5xl">Artigos</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Reflexões do Pr. Moacir Amaro sobre fé, razão e a vida cristã.</p>
+        </div>
+        <Link href="/artigos" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:text-brand hover:underline">
+          Ver todos os artigos
+          <PendingIcon href="/artigos" className="size-4">
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </PendingIcon>
+        </Link>
+      </div>
 
       <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         {visible.map((article) => (
@@ -38,15 +44,6 @@ export function ArticlesSection({ articles = articlesIndex }: { articles?: Artic
           </li>
         ))}
       </ul>
-
-      <p className="mt-8">
-        <Link href="/artigos" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:text-brand hover:underline">
-          Ver todos os artigos
-          <PendingIcon href="/artigos" className="size-4">
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </PendingIcon>
-        </Link>
-      </p>
 
       {totalPages > 1 && (
         <nav aria-label="Páginas de artigos" className="mt-10 flex justify-center">
