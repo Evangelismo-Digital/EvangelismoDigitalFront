@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test'
+import { expectNoAxeViolations } from './support/axe'
 import { expect, test } from './support/test'
 import { mockNetwork } from './support/network'
 import { openPage } from './support/page'
@@ -44,9 +46,9 @@ test.describe('accessibility preferences @a11y', () => {
 })
 
 test.describe('read aloud @a11y', () => {
-  test('reads the page content in order, skipping forms and navigation, and can be stopped', async ({ page }) => {
-    // Headless browsers have no voices: record what would be spoken and finish each utterance at once.
-    await page.addInitScript(() => {
+  // Simulate the browser voice, holding a block open for inspection until the user stops.
+  async function installSpeech(page: Page, holdAt: string | number) {
+    await page.addInitScript((holdAt) => {
       const spoken: string[] = []
       ;(window as unknown as { __spoken: string[] }).__spoken = spoken
       class Utterance {
@@ -68,7 +70,7 @@ test.describe('read aloud @a11y', () => {
             setTimeout(() => {
               if (cancelled) return
               u.onstart?.()
-              if (spoken.length < 4) setTimeout(() => u.onend?.(), 20)
+              if (spoken.length !== holdAt && u.text !== holdAt) setTimeout(() => u.onend?.(), 20)
             }, 0)
           },
           cancel() {
@@ -78,7 +80,36 @@ test.describe('read aloud @a11y', () => {
           resume() {},
         },
       })
+    }, holdAt)
+  }
+
+  for (const { text, highContrast } of [
+    { text: 'Ciência e Fé', highContrast: false },
+    { text: 'O que a origem do universo nos diz sobre Deus?', highContrast: true },
+  ]) {
+    test(`keeps the spoken topic legible on navy and restores its color after stopping (high contrast: ${highContrast})`, async ({ page }) => {
+      await installSpeech(page, text)
+      await openPage(page, '/')
+      if (highContrast) {
+        await page.getByRole('button', { name: 'Preferências de acessibilidade' }).click()
+        await page.getByRole('switch', { name: 'Alto contraste' }).click()
+        await page.keyboard.press('Escape')
+        await expect(page.locator('html')).toHaveAttribute('data-a11y-contrast', 'high')
+      }
+
+      const block = page.locator('#temas').getByText(text, { exact: true })
+      const originalColor = await block.evaluate((el) => getComputedStyle(el).color)
+      await page.getByRole('button', { name: 'Ouvir página' }).click()
+      await expect(block).toHaveAttribute('data-read-aloud-current', '')
+      await expectNoAxeViolations(page, '#temas')
+
+      await page.getByRole('button', { name: 'Parar', exact: true }).click()
+      await expect(block).toHaveCSS('color', originalColor)
     })
+  }
+
+  test('reads the page content in order, skipping forms and navigation, and can be stopped', async ({ page }) => {
+    await installSpeech(page, 4)
     await openPage(page, '/artigo/todos-os-caminhos-levam-a-deus')
 
     await page.getByRole('button', { name: 'Ouvir página' }).click()
@@ -91,6 +122,7 @@ test.describe('read aloud @a11y', () => {
     expect(spoken[1]).toBe('Todos os caminhos levam a Deus?')
     expect(spoken.join(' ')).not.toMatch(/Navegação principal|Nome:|Buscar igrejas/)
     await expect(page.locator('[data-read-aloud-current]')).toHaveCount(1)
+    await expectNoAxeViolations(page, '[data-read-aloud-current]')
 
     await player.getByRole('button', { name: /Pausar/ }).click()
     await expect(player.getByRole('status')).toHaveText('Leitura pausada')
