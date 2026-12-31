@@ -1,11 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { sendChurchSearchLead } from '@/services/churchSearchLead.service'
 
+const envState = vi.hoisted(() => ({
+  API_URL: 'http://api.test' as string | undefined,
+}))
+
 vi.mock('@/lib/env', () => ({
-  API_URL: 'http://api.test',
+  get API_URL() {
+    return envState.API_URL
+  },
 }))
 
 afterEach(() => {
+  envState.API_URL = 'http://api.test'
   vi.restoreAllMocks()
 })
 
@@ -84,5 +91,32 @@ describe('sendChurchSearchLead', () => {
         nearestChurchName: null,
       }),
     ).rejects.toThrow(/Timed out/)
+  })
+
+  it('trims whitespace and multiple trailing slashes from the API base URL and rejects empty URLs', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), { status: 202 }),
+    )
+    const sample = {
+      email: 'maria@email.com',
+      phone: '',
+      cep: '24020085',
+      mode: 'pedestrian' as const,
+      nearestChurchName: null,
+    }
+
+    await sendChurchSearchLead(sample, '  http://api.test///  ')
+    expect(fetchMock.mock.calls[0][0]).toBe('http://api.test/churches/search-leads')
+
+    for (const missing of ['', '   ']) {
+      await expect(sendChurchSearchLead(sample, missing)).rejects.toThrow(
+        'URL da API não configurada para envio da busca de igreja (CONFIG_API_URL).',
+      )
+    }
+    envState.API_URL = undefined
+    await expect(sendChurchSearchLead(sample)).rejects.toThrow(
+      'URL da API não configurada para envio da busca de igreja (CONFIG_API_URL).',
+    )
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })

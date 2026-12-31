@@ -181,6 +181,39 @@ describe('ChurchListView', () => {
           distanceMeters: 1200,
         }),
       ),
+      toChurchItem(
+        backendChurch({
+          publicId: 'phone-only',
+          name: 'Igreja Só Telefone',
+          denomination: undefined,
+          phone: '21987654321',
+          website: null,
+          distanceKm: 1.5,
+          distanceMeters: 1500,
+        }),
+      ),
+      toChurchItem(
+        backendChurch({
+          publicId: 'web-only',
+          name: 'Igreja Só Site',
+          denomination: undefined,
+          phone: null,
+          website: 'https://sub.www.igreja.org',
+          distanceKm: 1.8,
+          distanceMeters: 1800,
+        }),
+      ),
+      toChurchItem(
+        backendChurch({
+          publicId: 'bad-url',
+          name: 'Igreja URL Bruta',
+          denomination: undefined,
+          phone: null,
+          website: 'not-a-valid-url',
+          distanceKm: 2.1,
+          distanceMeters: 2100,
+        }),
+      ),
     ]
 
     const { container } = renderList(enriched)
@@ -188,10 +221,22 @@ describe('ChurchListView', () => {
     expect(container.querySelectorAll('a a')).toHaveLength(0)
     expect(within(stops()[0]).getByText('IPB')).toBeInTheDocument()
     expect(within(stops()[0]).getByRole('link', { name: /\(17\) 3322-2729/ })).toHaveAttribute('href', 'tel:1733222729')
-    expect(within(stops()[0]).getByRole('link', { name: /ipbarretos\.com\.br/ })).toHaveAttribute(
+    expect(within(stops()[0]).getByRole('link', { name: 'ipbarretos.com.br' })).toHaveAttribute(
       'href',
       'https://www.ipbarretos.com.br',
     )
     expect(within(stops()[1]).queryByText('OTHER')).not.toBeInTheDocument()
+    expect(stops()[1].querySelectorAll('[data-slot="badge"]')).toHaveLength(0)
+    expect(stops()[1].querySelector('div.mt-2')).toBeNull()
+    expect(within(stops()[2]).getByRole('link', { name: /\(21\) 98765-4321/ })).toHaveAttribute('href', 'tel:21987654321')
+    expect(stops()[2].querySelectorAll('[data-slot="badge"]')).toHaveLength(0)
+    expect(within(stops()[3]).getByRole('link', { name: 'sub.www.igreja.org' })).toHaveAttribute(
+      'href',
+      'https://sub.www.igreja.org',
+    )
+    expect(within(stops()[4]).getByRole('link', { name: 'not-a-valid-url' })).toHaveAttribute(
+      'href',
+      'not-a-valid-url',
+    )
   })
 })

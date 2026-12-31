@@ -47,6 +47,9 @@ describe('FormContato analytics (only reaches the backend with consent)', () => 
 
     await fillAndSend(user)
 
+    const dialog = await screen.findByRole('dialog', { name: 'Formulário enviado!' })
+    expect(dialog).toHaveTextContent('Seus dados foram recebidos com sucesso.')
+    expect(dialog).toHaveTextContent('Maria Silva')
     await waitFor(() => expect(formEvents()).toHaveLength(2))
     expect(formEvents()).toEqual([
       { eventType: 'form_start', path: '/artigo/oMal', payload: { form: 'contato-artigo' } },

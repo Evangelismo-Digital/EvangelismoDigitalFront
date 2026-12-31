@@ -93,8 +93,9 @@ describe('useFormSubmission (Web3Forms muted by default — backend primary)', (
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(ok()))
     const { result } = renderHook(() => useFormSubmission(), { wrapper })
 
-    await act(() => result.current.mutateAsync(sampleForm))
+    const outcome = await act(() => result.current.mutateAsync(sampleForm))
 
+    expect(outcome).toEqual({ status: 'created' })
     expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
       'https://api.web3forms.com/submit',
       'http://api.test/forms/submit-form',
