@@ -145,7 +145,10 @@ test.describe('Find nearest church', () => {
     expect(backendUrls).toEqual([NEAREST_URL])
     // Every search is reported.
     await expect.poll(() => leads.length).toBe(1)
-    expect(leads[0]).toMatchObject({ email: 'maria@email.com', cep: '24020-085', igreja_mais_proxima: 'Igreja Batista Central' })
+    expect(leads[0]).toMatchObject({
+      url: `${E2E_API_URL}/churches/search-leads`,
+      body: { email: 'maria@email.com', cep: '24020085', mode: 'pedestrian', nearestChurchName: 'Igreja Batista Central' },
+    })
 
     await expect(page.getByRole('region', { name: 'Igrejas mais próximas' }).getByText('CEP 24020-085')).toBeVisible()
     await expect(cards(page).getByRole('heading', { level: 4 })).toHaveText(churches.map((c) => c.name))

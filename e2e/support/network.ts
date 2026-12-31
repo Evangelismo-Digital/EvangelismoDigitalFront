@@ -16,6 +16,11 @@ export async function mockNetwork(page: Page, nearest: (route: Route) => Promise
       ? route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } })
       : route.fulfill(json({ ok: true }, 202)),
   )
+  await page.route(`${E2E_API_URL}/forms/submit-form`, (route) =>
+    route.request().method() === 'OPTIONS'
+      ? route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } })
+      : route.fulfill(json({ ok: true }, 201)),
+  )
   await page.route(`${E2E_API_URL}/churches/nearest**`, nearest)
   await page.route('https://api.web3forms.com/**', (route) =>
     route.request().method() === 'OPTIONS'
