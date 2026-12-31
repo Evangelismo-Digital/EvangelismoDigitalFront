@@ -1,40 +1,47 @@
-import { formatCep } from '@/services/nearestChurches.service';
-import { postToWeb3Forms, Web3FormsResponse } from '@/services/web3forms.service';
-import { TRAVEL_MODES, TravelMode } from '@/lib/travelMode';
-import { formatPhone } from '@/lib/phone';
+import { API_URL } from '@/lib/env'
+import type { TravelMode } from '@/lib/travelMode'
 
-export const NO_CHURCH_FOUND_TEXT = 'nenhuma encontrada';
-
-export const NO_PHONE_TEXT = 'não informado';
+export const CHURCH_SEARCH_LEAD_TIMEOUT_MS = 8_000
 
 export interface ChurchSearchLead {
-    email: string;
-    /** Digits only; empty when not given. */
-    phone: string;
-    cep: string;
-    mode: TravelMode;
-    /** `null` when the search failed or found nothing. */
-    nearestChurchName: string | null;
+  email: string
+  /** Digits only; empty when not given. */
+  phone: string
+  cep: string
+  mode: TravelMode
+  /** `null` when the search failed or found nothing. */
+  nearestChurchName: string | null
 }
 
-export function buildChurchSearchLeadFields(lead: ChurchSearchLead): Record<string, string> {
-    const cep = formatCep(lead.cep);
-    const nearestChurch = lead.nearestChurchName ?? NO_CHURCH_FOUND_TEXT;
-    const travel = TRAVEL_MODES[lead.mode].distanceSuffix;
-    const phone = lead.phone ? formatPhone(lead.phone) : NO_PHONE_TEXT;
-
-    return {
-        subject: `Busca de igreja - CEP ${cep}`,
-        from_name: 'ApologetIA',
-        email: lead.email,
-        telefone: phone,
-        cep,
-        como_vai: travel,
-        igreja_mais_proxima: nearestChurch,
-        message: `Nova busca de igreja pelo site ApologetIA:\n\nEmail: ${lead.email}\nTelefone: ${phone}\nCEP: ${cep}\nComo vai: ${travel}\nIgreja mais próxima: ${nearestChurch}`,
-    };
+function resolveEndpoint(apiBaseUrl: string | undefined): string {
+  const trimmed = (apiBaseUrl ?? '').trim().replace(/\/+$/, '')
+  if (!trimmed) {
+    throw new Error('URL da API não configurada para envio da busca de igreja (CONFIG_API_URL).')
+  }
+  return `${trimmed}/churches/search-leads`
 }
 
-export function sendChurchSearchLead(lead: ChurchSearchLead): Promise<Web3FormsResponse> {
-    return postToWeb3Forms(buildChurchSearchLeadFields(lead));
+export async function sendChurchSearchLead(lead: ChurchSearchLead, apiBaseUrl = API_URL): Promise<void> {
+  const endpoint = resolveEndpoint(apiBaseUrl)
+  const payload = {
+    email: lead.email,
+    ...(lead.phone ? { phone: lead.phone } : {}),
+    cep: lead.cep,
+    mode: lead.mode,
+    nearestChurchName: lead.nearestChurchName,
+  }
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(CHURCH_SEARCH_LEAD_TIMEOUT_MS),
+  })
+
+  if (!response.ok) {
+    throw new Error(`Falha ao registrar busca de igreja no backend (HTTP ${response.status}).`)
+  }
 }

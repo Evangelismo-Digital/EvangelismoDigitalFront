@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page, type Route } from '@playwright/test'
 import { expect, test } from './support/test'
-import { E2E_API_URL, E2E_WEB3FORMS_KEY } from '../playwright.config'
+import { E2E_API_URL } from '../playwright.config'
 import { churches, nearestResponse } from './fixtures/churches'
 import { tapThrough } from './tapThrough'
 
@@ -16,21 +16,21 @@ const json = (body: unknown, status = 200): Parameters<Route['fulfill']>[0] => (
   body: JSON.stringify(body),
 })
 
-/** Mocks the backend, Web3Forms and Google Maps; returns the request logs. */
+/** Mocks the backend (nearest churches + search leads) and Google Maps; returns the request logs. */
 const mockNetwork = async (page: Page, nearest: Handler = (route) => route.fulfill(json(nearestResponse()))) => {
   const backendUrls: string[] = []
-  const leads: Record<string, string>[] = []
+  const leads: Array<{ url: string; body: Record<string, unknown> }> = []
 
-  await page.route(`${E2E_API_URL}/**`, async (route) => {
-    backendUrls.push(route.request().url())
-    await nearest(route)
-  })
-  await page.route('https://api.web3forms.com/**', async (route) => {
+  await page.route(`${E2E_API_URL}/churches/search-leads`, async (route) => {
     if (route.request().method() === 'OPTIONS') {
       return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } })
     }
-    leads.push(route.request().postDataJSON())
-    return route.fulfill(json({ success: true, message: 'ok' }))
+    leads.push({ url: route.request().url(), body: route.request().postDataJSON() })
+    return route.fulfill(json({ ok: true }, 202))
+  })
+  await page.route(`${E2E_API_URL}/churches/nearest**`, async (route) => {
+    backendUrls.push(route.request().url())
+    await nearest(route)
   })
   await page.context().route('https://www.google.com/maps/**', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Google Maps (stub)</title>' })
@@ -145,7 +145,10 @@ test.describe('Find nearest church', () => {
     expect(backendUrls).toEqual([NEAREST_URL])
     // Every search is reported.
     await expect.poll(() => leads.length).toBe(1)
-    expect(leads[0]).toMatchObject({ email: 'maria@email.com', cep: '24020-085', igreja_mais_proxima: 'Igreja Batista Central' })
+    expect(leads[0]).toMatchObject({
+      url: `${E2E_API_URL}/churches/search-leads`,
+      body: { email: 'maria@email.com', cep: '24020085', mode: 'pedestrian', nearestChurchName: 'Igreja Batista Central' },
+    })
 
     await expect(page.getByRole('region', { name: 'Igrejas mais próximas' }).getByText('CEP 24020-085')).toBeVisible()
     await expect(cards(page).getByRole('heading', { level: 4 })).toHaveText(churches.map((c) => c.name))
@@ -249,13 +252,13 @@ test.describe('Find nearest church', () => {
 
     await expect(cards(page)).toHaveCount(5)
     await expect.poll(() => leads.length).toBe(1)
-    expect(leads[0]).toMatchObject({
-      access_key: E2E_WEB3FORMS_KEY,
-      subject: 'Busca de igreja - CEP 24020-085',
+    expect(leads[0].url).toBe(`${E2E_API_URL}/churches/search-leads`)
+    expect(leads[0].body).toMatchObject({
       email: 'maria@email.com',
-      telefone: '(21) 98765-4321',
-      como_vai: 'a pé',
-      igreja_mais_proxima: 'Igreja Batista Central',
+      phone: '21987654321',
+      cep: '24020085',
+      mode: 'pedestrian',
+      nearestChurchName: 'Igreja Batista Central',
     })
   })
 

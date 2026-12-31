@@ -119,14 +119,14 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Busca de igrejas:</strong> o CEP, o e-mail e, se você quiser, o telefone que você informa são enviados à nossa equipe
-              para que possamos ajudar você a conhecer uma igreja. O envio usa o serviço Web3Forms.
+              para que possamos ajudar você a conhecer uma igreja, pela nossa infraestrutura de e-mail na Cloudflare.
             </li>
             <li>
               <strong>Formulário de contato:</strong> nome, sobrenome, e-mail, telefone (se informado) e as informações que você escolher
-              enviar chegam à nossa equipe pelo mesmo serviço. Uma cópia fica guardada no nosso banco de dados, com a data e o endereço IP
-              do envio. Se você marcar a opção de receber e-mails do ApologetIA, enviamos também o seu nome, sobrenome e e-mail ao Constant
-              Contact, o serviço que usamos para mandar esses e-mails. Você pode cancelar a qualquer momento pelo link no final de cada
-              e-mail.
+              enviar são encaminhados à nossa equipe pelo serviço de e-mail transacional Brevo e guardados no nosso banco de dados, com a
+              data e o endereço IP do envio. Se você marcar a opção de receber e-mails do ApologetIA, enviamos também o seu nome, sobrenome
+              e e-mail ao Constant Contact, o serviço que usamos para mandar esses e-mails. Você pode cancelar a qualquer momento pelo link
+              no final de cada e-mail.
             </li>
             <li>
               <strong>Informação religiosa:</strong> contar que você tomou uma decisão por Jesus é opcional e revela a sua fé, um dado
@@ -196,8 +196,9 @@ export default function PrivacyPage() {
 
           <h2>Com quem compartilhamos</h2>
           <p>
-            Somente com os serviços que fazem o site funcionar: a hospedagem do site e da nossa API, o Web3Forms (envio dos formulários) e
-            o Constant Contact (envio de e-mails, somente para quem marcou a opção). Não vendemos dados pessoais.
+            Somente com os serviços que fazem o site funcionar: a hospedagem do site e da nossa API, a Cloudflare (roteamento e envio de
+            notificações de busca de igrejas), o Brevo (envio de e-mails de contato e boas-vindas) e o Constant Contact (envio de e-mails,
+            somente para quem marcou a opção). Não vendemos dados pessoais.
           </p>
 
           <h2>Alterações</h2>

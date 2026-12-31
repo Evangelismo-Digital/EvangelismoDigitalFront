@@ -32,6 +32,8 @@ export const CEPS = {
   icarai: '24230100',
   rioCentro: '20031050',
   saoPaulo: '01310100',
+  /** Fernando de Noronha (PE) — ~350 km off the coast, beyond both walking (10 km) and driving (150 km) caps. */
+  fernandoDeNoronha: '53990000',
   inexistent: '00000000',
   /** Well-formed but nonexistent; one geocoder used to place it in Paraná, which the backend now rejects. */
   fakeCep: '99999999',

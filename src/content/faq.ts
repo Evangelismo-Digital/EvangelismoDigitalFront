@@ -43,7 +43,7 @@ export const CHURCH_FINDER_FAQ: FaqItem[] = [
   {
     question: 'O que acontece com os meus dados?',
     answer:
-      'O CEP, o e-mail e o telefone vão apenas para a equipe do ApologetIA, pelo serviço Web3Forms, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade.',
+      'O CEP, o e-mail e o telefone vão apenas para a equipe do ApologetIA, pela nossa infraestrutura na Cloudflare, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade.',
     link: { href: '/privacidade', label: 'Ler a Política de privacidade' },
   },
 ]

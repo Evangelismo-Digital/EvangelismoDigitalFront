@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { submitFormToBackend, BACKEND_FORM_TIMEOUT_MS } from '@/services/backendFormSubmission.service'
+import {
+  submitFormToBackend,
+  submitFormToBackendPrimary,
+  BACKEND_FORM_TIMEOUT_MS,
+} from '@/services/backendFormSubmission.service'
 import type { FormSubmissionData } from '@/types/FormSubmissionData'
 
 const form: FormSubmissionData = {
@@ -102,5 +106,64 @@ describe('submitFormToBackend', () => {
 
   it('gives up after its timeout', () => {
     expect(BACKEND_FORM_TIMEOUT_MS).toBe(8_000)
+  })
+})
+
+describe('submitFormToBackendPrimary', () => {
+  it('returns created on 201', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(created())
+
+    await expect(submitFormToBackendPrimary(form, 'http://api.test')).resolves.toEqual({ status: 'created' })
+  })
+
+  it('returns already_submitted on 409 without throwing', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ message: 'Formulário já enviado' }), { status: 409 }),
+    )
+
+    await expect(submitFormToBackendPrimary(form, 'http://api.test')).resolves.toEqual({ status: 'already_submitted' })
+  })
+
+  it('throws the default error when no backend URL is configured', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+
+    await expect(submitFormToBackendPrimary(form, '')).rejects.toThrow(
+      'Erro ao enviar formulário. Tente novamente mais tarde.',
+    )
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('throws the server error message on 400/500, falls back on invalid/blank payloads, and rejects on network errors', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ message: 'E-mail inválido' }), { status: 400 }),
+    )
+    await expect(submitFormToBackendPrimary(form, 'http://api.test')).rejects.toThrow('E-mail inválido')
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('not json', { status: 500 }))
+    await expect(submitFormToBackendPrimary(form, 'http://api.test')).rejects.toThrow(
+      'Erro ao enviar formulário. Tente novamente mais tarde.',
+    )
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('null', { status: 500 }))
+    await expect(submitFormToBackendPrimary(form, 'http://api.test')).rejects.toThrow(
+      'Erro ao enviar formulário. Tente novamente mais tarde.',
+    )
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ message: 123 }), { status: 500 }),
+    )
+    await expect(submitFormToBackendPrimary(form, 'http://api.test')).rejects.toThrow(
+      'Erro ao enviar formulário. Tente novamente mais tarde.',
+    )
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ message: '   ' }), { status: 500 }),
+    )
+    await expect(submitFormToBackendPrimary(form, 'http://api.test')).rejects.toThrow(
+      'Erro ao enviar formulário. Tente novamente mais tarde.',
+    )
+
+    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    await expect(submitFormToBackendPrimary(form, 'http://api.test')).rejects.toThrow()
   })
 })

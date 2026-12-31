@@ -28,7 +28,8 @@ describe('toChurchItem', () => {
       distanceMeters: 450,
     }
 
-    expect(toChurchItem(backend)).toEqual({
+    const item = toChurchItem(backend)
+    expect(item).toStrictEqual({
       id: 'pub-1',
       name: 'Igreja Central',
       address: null,
@@ -36,6 +37,10 @@ describe('toChurchItem', () => {
       longitude: -43.1,
       distanceKm: 0.45,
     })
+    expect('denomination' in item).toBe(false)
+    expect('phone' in item).toBe(false)
+    expect('email' in item).toBe(false)
+    expect('website' in item).toBe(false)
   })
 })
 

@@ -23,6 +23,7 @@ const prepare = async (page: Page) => {
     const path = new URL(response.url()).pathname
     if (path.startsWith('/analytics/')) statuses.push([path, response.status()])
   })
+  await page.route(`${REAL_API_URL}/churches/search-leads`, (route) => route.fulfill({ status: 202, body: '{"ok":true}' }))
   await page.route('https://api.web3forms.com/**', (route) => route.fulfill({ status: 200, body: '{"success":true}' }))
   return statuses
 }

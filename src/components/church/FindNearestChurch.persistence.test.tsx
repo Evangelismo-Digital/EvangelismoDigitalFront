@@ -10,7 +10,7 @@ import { parseNearestChurches } from '@/services/nearestChurches.service'
 import { jsonResponse, nearestResponse } from '@/test/churchFixtures'
 import { createMemoryStorage } from '@/test/memoryStorage'
 
-vi.mock('@/lib/env', () => ({ API_URL: 'http://api.test', WEB3FORMS_ACCESS_KEY: 'test-key' }))
+vi.mock('@/lib/env', () => ({ API_URL: 'http://api.test' }))
 
 const HOUR_MS = 60 * 60 * 1000
 
@@ -18,7 +18,7 @@ let storage: Storage
 let backend: () => Response | Promise<Response>
 let fetchMock: MockInstance<typeof fetch>
 
-const backendCalls = () => fetchMock.mock.calls.filter(([url]) => String(url).startsWith('http://api.test/'))
+const backendCalls = () => fetchMock.mock.calls.filter(([url]) => String(url).startsWith('http://api.test/churches/nearest'))
 
 /** Mounts the section the way main.tsx does, as a fresh "visit" sharing `storage`. */
 const visit = () => {
@@ -53,7 +53,7 @@ beforeEach(() => {
   storage = createMemoryStorage()
   backend = () => jsonResponse(nearestResponse())
   fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) =>
-    String(input).startsWith('https://api.web3forms.com/') ? jsonResponse({ success: true, message: 'ok' }) : backend()
+    String(input) === 'http://api.test/churches/search-leads' ? jsonResponse({ ok: true }, 202) : backend()
   )
 })
 

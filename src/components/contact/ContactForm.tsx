@@ -26,9 +26,9 @@ const checkboxLabelClass =
 // Stryker disable next-line StringLiteral: styling only, checked by the visual baselines, not by unit tests.
 const checkboxClass = 'mt-0.5 size-5 shrink-0 cursor-pointer accent-primary'
 
-/** "Fale conosco": sent to the team through Web3Forms; the result is shown in a dialog. */
+/** "Fale conosco": sent to the backend (Brevo outbox by default; legacy Web3Forms via env flag); the result is shown in a dialog. */
 export function ContactForm() {
-  const [successData, setSuccessData] = useState<ContactFormData | null>(null)
+  const [successData, setSuccessData] = useState<{ data: ContactFormData; alreadySubmitted: boolean } | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const {
@@ -70,12 +70,12 @@ export function ContactForm() {
     }
 
     try {
-      await submission.mutateAsync(payload)
+      const outcome = await submission.mutateAsync(payload)
       track(contactFormSubmitEvent(window.location.pathname, true))
       started.current = false
       reset()
       setErrorMessage(null)
-      setSuccessData(data)
+      setSuccessData({ data, alreadySubmitted: outcome.status === 'already_submitted' })
     } catch (err: unknown) {
       console.error('Error submitting form: ', err)
       track(contactFormSubmitEvent(window.location.pathname, false))
@@ -221,16 +221,20 @@ export function ContactForm() {
         onClose={() => setSuccessData(null)}
         tone="success"
         icon={<CircleCheck />}
-        title="Formulário enviado!"
-        description="Seus dados foram recebidos com sucesso."
+        title={successData?.alreadySubmitted ? 'Contato já recebido!' : 'Formulário enviado!'}
+        description={
+          successData?.alreadySubmitted
+            ? 'Já recebemos seu contato com este e-mail! Nossa equipe entrará em contato em breve.'
+            : 'Seus dados foram recebidos com sucesso.'
+        }
         closeLabel="OK"
       >
         {successData && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg bg-muted p-4 text-sm">
             <dt className="font-semibold">Nome:</dt>
-            <dd className="break-words">{`${successData.name} ${successData.lastName}`}</dd>
+            <dd className="break-words">{`${successData.data.name} ${successData.data.lastName}`}</dd>
             <dt className="font-semibold">Email:</dt>
-            <dd className="break-all">{successData.email}</dd>
+            <dd className="break-all">{successData.data.email}</dd>
           </dl>
         )}
       </ResultDialog>

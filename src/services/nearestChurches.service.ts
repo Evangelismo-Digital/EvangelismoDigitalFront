@@ -31,7 +31,11 @@ export class NearestChurchesError extends Error {
 const churchSchema = z.object({
     publicId: z.string().min(1),
     name: z.string().min(1),
+    denomination: z.string().min(1).optional(),
     address: z.string().nullable(),
+    phone: z.string().nullable().optional(),
+    email: z.string().nullable().optional(),
+    website: z.string().nullable().optional(),
     lat: z.number().finite().min(-90).max(90),
     lon: z.number().finite().min(-180).max(180),
     distanceKm: z.number().finite().nonnegative(),
