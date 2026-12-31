@@ -2,17 +2,28 @@ import { useMutation } from "@tanstack/react-query";
 import { FormSubmissionData } from "@/types/FormSubmissionData";
 import { postToWeb3Forms, Web3FormsResponse } from "@/services/web3forms.service";
 import { formatPhone } from "@/lib/phone";
-import { submitFormToBackend } from "@/services/backendFormSubmission.service";
+import { WEB3FORMS_CONTACT_FORM_ENABLED } from "@/lib/env";
+import {
+    submitFormToBackend,
+    submitFormToBackendPrimary,
+    type BackendFormSubmissionResult,
+} from "@/services/backendFormSubmission.service";
 
-const formSubmission = async (formData: FormSubmissionData): Promise<Web3FormsResponse> => {
-    const response = await sendToWeb3Forms(formData);
-    // Only once the visitor has their answer, and never awaited: the backend copy
-    // (which carries the marketing opt-in) is best-effort and can't delay or fail it.
-    void submitFormToBackend(formData);
-    return response;
+export type FormSubmissionResult = BackendFormSubmissionResult;
+
+const formSubmission = async (formData: FormSubmissionData): Promise<FormSubmissionResult> => {
+    if (WEB3FORMS_CONTACT_FORM_ENABLED) {
+        await sendToWeb3Forms(formData);
+        // Only once the visitor has their answer, and never awaited: the backend copy
+        // (which carries the marketing opt-in) is best-effort and can't delay or fail it.
+        void submitFormToBackend(formData);
+        return { status: "created" };
+    }
+
+    return submitFormToBackendPrimary(formData);
 };
 
-const sendToWeb3Forms = (formData: FormSubmissionData): Promise<Web3FormsResponse> => {
+export const sendToWeb3Forms = (formData: FormSubmissionData): Promise<Web3FormsResponse> => {
     const phone = formData.phone ? formatPhone(formData.phone) : "";
     return postToWeb3Forms({
         subject: `Novo contato - ${formData.name} ${formData.lastName}`,

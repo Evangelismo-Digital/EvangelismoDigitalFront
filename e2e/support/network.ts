@@ -11,7 +11,12 @@ export const json = (body: unknown, status = 200): Parameters<Route['fulfill']>[
 
 /** Every outside service the pages talk to, answered locally: backend, Web3Forms, analytics and Google Maps. */
 export async function mockNetwork(page: Page, nearest: (route: Route) => Promise<void> | void = (route) => route.fulfill(json(nearestResponse()))) {
-  await page.route(`${E2E_API_URL}/**`, nearest)
+  await page.route(`${E2E_API_URL}/churches/search-leads`, (route) =>
+    route.request().method() === 'OPTIONS'
+      ? route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } })
+      : route.fulfill(json({ ok: true }, 202)),
+  )
+  await page.route(`${E2E_API_URL}/churches/nearest**`, nearest)
   await page.route('https://api.web3forms.com/**', (route) =>
     route.request().method() === 'OPTIONS'
       ? route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } })

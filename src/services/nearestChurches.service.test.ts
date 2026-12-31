@@ -91,6 +91,26 @@ describe('parseNearestChurches', () => {
     })
   })
 
+  it('maps denomination, phone, email, and website when sent by the backend', () => {
+    const { churches } = parseNearestChurches(
+      nearestResponse([
+        backendChurch({
+          denomination: 'IPB',
+          phone: '1733222729',
+          email: 'contato@ipb.org.br',
+          website: 'https://ipb.org.br',
+        }),
+      ]),
+    )
+
+    expect(churches[0]).toMatchObject({
+      denomination: 'IPB',
+      phone: '1733222729',
+      email: 'contato@ipb.org.br',
+      website: 'https://ipb.org.br',
+    })
+  })
+
   it('sorts unsorted input and keeps at most MAX_CHURCHES', () => {
     const many = [...fiveBackendChurches(), backendChurch({ publicId: 'church-0', distanceKm: 0.1, distanceMeters: 100 })].reverse()
 

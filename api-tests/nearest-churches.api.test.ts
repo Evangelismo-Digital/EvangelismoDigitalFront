@@ -18,7 +18,11 @@ const responseContract = z.object({
   nearestChurchesInfo: z.array(z.object({
     publicId: z.string().uuid(),
     name: z.string().min(1),
+    denomination: z.string().min(1),
     address: z.string().min(1).nullable(),
+    phone: z.string().nullable(),
+    email: z.string().nullable(),
+    website: z.string().nullable(),
     lat: z.number().min(-90).max(90),
     lon: z.number().min(-180).max(180),
     distanceKm: z.number().nonnegative(),
@@ -47,6 +51,8 @@ describe(`GET ${API_BASE_URL}/churches/nearest — success contract`, () => {
     [CEPS.icarai, 'pedestrian'],
     [CEPS.rioCentro, 'pedestrian'],
     [CEPS.rioCentro, 'transport'],
+    [CEPS.saoPaulo, 'pedestrian'],
+    [CEPS.saoPaulo, 'transport'],
   ] as const)('CEP %s by %s matches the contract the frontend relies on', async (cep, mode) => {
     const { status, body } = await getNearest(`cep=${cep}&mode=${mode}`)
 
@@ -121,8 +127,10 @@ describe('real data shown in the cards', () => {
       expect(church.lon, church.name).toBeLessThan(-40.9)
       expect(church.name.trim(), church.name).toBe(church.name)
       expect(church.name, 'shown as-is, so never all lowercase').not.toBe(church.name.toLowerCase())
-      // One format for every card: "Rua, nº - Bairro, Cidade - UF".
-      expect(church.address, church.name).toMatch(/^[^,]+, [^,]+ - [^,]+, [^,]+ - RJ$/)
+      // One format for every card: "Rua, nº - Bairro, Cidade - UF" (or "Rua, nº - Cidade - UF", plus Quadra/Lote).
+      expect(church.address, church.name).toMatch(
+        /^[^,]+, (?:\d+[A-Za-z0-9/-]*|(?:Qd\.?|Quadra|Lt\.?|Lotes?|Ch[áa]cara|[ÁA]rea Especial|Conj\.?|Conjunto) [A-Za-zÀ-ÿ0-9/.]+(?:-[A-Za-zÀ-ÿ0-9/.]+)?(?: [A-Za-zÀ-ÿ0-9/.]+(?:-[A-Za-zÀ-ÿ0-9/.]+)?)*) - (?:[^,]+, )?(?:[^,-]|-(?!\s))+ - RJ$/,
+      )
       const [item] = parseNearestChurches({ nearestChurchesInfo: [church] }).churches
       expect(buildGoogleMapsUrl(item)).toMatch(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=-2\d\.\d{6}%2C-4\d\.\d{6}$/)
     }
@@ -149,8 +157,11 @@ describe('route origin', () => {
     for (const cep of [CEPS.niteroiCentro, CEPS.icarai, CEPS.rioCentro]) {
       const data = responseContract.parse((await getNearest(`cep=${cep}&mode=pedestrian`)).body)
       for (const church of data.nearestChurchesInfo) {
-        // 1 % slack for the router snapping both ends onto the street network.
-        expect(church.distanceKm, `${cep} → ${church.name}`).toBeGreaterThanOrEqual(straightLineKm(data.origin, church) * 0.99)
+        // 1 % + 50 m slack for the router snapping both ends onto the street network
+        // (noticeable when a church sits on the very same block as the searched CEP).
+        expect(church.distanceKm, `${cep} → ${church.name}`).toBeGreaterThanOrEqual(
+          Math.max(0, straightLineKm(data.origin, church) * 0.99 - 0.05),
+        )
       }
     }
   })
@@ -169,7 +180,7 @@ describe('walking routes', () => {
 
     expect(data.nearestChurchesInfo.length).toBeGreaterThan(0)
     for (const church of data.nearestChurchesInfo) {
-      expect(church.address, church.name).toMatch(/, Niterói - RJ$/)
+      expect(church.address, church.name).toMatch(/, Niter[oó]i - RJ$/)
     }
   })
 })
@@ -182,7 +193,18 @@ describe('frontend API client against the real backend', () => {
     expect(churches.length).toBeGreaterThan(0)
     expect(churches.length).toBeLessThanOrEqual(MAX_CHURCHES)
     for (const church of churches) {
-      expect(Object.keys(church).sort()).toEqual(['address', 'distanceKm', 'id', 'latitude', 'longitude', 'name'])
+      expect(Object.keys(church).sort()).toEqual([
+        'address',
+        'denomination',
+        'distanceKm',
+        'email',
+        'id',
+        'latitude',
+        'longitude',
+        'name',
+        'phone',
+        'website',
+      ])
       expect(church.id).toMatch(/^[0-9a-f-]{36}$/)
     }
   })
@@ -204,13 +226,14 @@ describe('frontend API client against the real backend', () => {
   })
 
   // On foot this used to answer 503 (Geoapify refuses walking matrices over 100 km), which hid the
-  // "Ver igrejas de carro" fallback behind "verifique sua conexão".
+  // "Ver igrejas de carro" fallback behind "verifique sua conexão". With national IPB/CBN coverage
+  // now in place across mainland Brazil, Fernando de Noronha (~350 km offshore) exercises the far-CEP path.
   it.each(['transport', 'pedestrian'] as const)('maps a CEP too far from every church by %s to "no-churches"', async (mode) => {
-    const { status, body } = await getNearest(`cep=${CEPS.saoPaulo}&mode=${mode}`)
+    const { status, body } = await getNearest(`cep=${CEPS.fernandoDeNoronha}&mode=${mode}`)
     expect(status).toBe(404)
     expect(body).toMatchObject({ code: 'NO_NEARBY_CHURCHES_FOUND' })
 
-    await expectKind(fetchNearestChurches({ cep: CEPS.saoPaulo, mode }, undefined, API_BASE_URL), 'no-churches')
+    await expectKind(fetchNearestChurches({ cep: CEPS.fernandoDeNoronha, mode }, undefined, API_BASE_URL), 'no-churches')
   })
 
   it('maps a malformed CEP (400 VALIDATION_ERROR) to "cep-not-found"', async () => {

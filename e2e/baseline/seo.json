@@ -437,7 +437,7 @@
               "name": "O que acontece com os meus dados?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "O CEP, o e-mail e o telefone vão apenas para a equipe do ApologetIA, pelo serviço Web3Forms, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade."
+                "text": "O CEP, o e-mail e o telefone vão apenas para a equipe do ApologetIA, pela nossa infraestrutura na Cloudflare, para ajudar você a encontrar uma igreja. Os detalhes estão na Política de privacidade."
               }
             }
           ]

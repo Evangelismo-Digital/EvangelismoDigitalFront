@@ -7,19 +7,19 @@ import { NEAREST_CHURCHES_MESSAGES } from '@/services/nearestChurches.service'
 import { jsonResponse, nearestResponse } from '@/test/churchFixtures'
 import { track } from '@/lib/analytics/analytics'
 
-vi.mock('@/lib/env', () => ({ API_URL: 'http://api.test', WEB3FORMS_ACCESS_KEY: 'test-key' }))
+vi.mock('@/lib/env', () => ({ API_URL: 'http://api.test' }))
 // Analytics only runs with consent; here it is a spy so the reported search can be checked.
 vi.mock('@/lib/analytics/analytics', () => ({ track: vi.fn() }))
 
 type Route = (url: string) => Response | Promise<Response>
 
 let backend: Route
-let web3forms: Route
+let searchLeadEndpoint: Route
 let fetchMock: MockInstance<typeof fetch>
 
-const backendCalls = () => fetchMock.mock.calls.filter(([url]) => String(url).startsWith('http://api.test/'))
-const web3formsCalls = () => fetchMock.mock.calls.filter(([url]) => String(url).startsWith('https://api.web3forms.com/'))
-const leadBody = (call = 0) => JSON.parse(String(web3formsCalls()[call][1]?.body))
+const backendCalls = () => fetchMock.mock.calls.filter(([url]) => String(url).startsWith('http://api.test/churches/nearest'))
+const notifyCalls = () => fetchMock.mock.calls.filter(([url]) => String(url) === 'http://api.test/churches/search-leads')
+const leadBody = (call = 0) => JSON.parse(String(notifyCalls()[call][1]?.body))
 
 const renderSection = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } })
@@ -50,10 +50,10 @@ const search = async (user: ReturnType<typeof userEvent.setup>, cep: string, ema
 
 beforeEach(() => {
   backend = () => jsonResponse(nearestResponse())
-  web3forms = () => jsonResponse({ success: true, message: 'ok' })
+  searchLeadEndpoint = () => jsonResponse({ ok: true }, 202)
   fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
     const url = String(input)
-    return url.startsWith('https://api.web3forms.com/') ? web3forms(url) : backend(url)
+    return url === 'http://api.test/churches/search-leads' ? searchLeadEndpoint(url) : backend(url)
   })
 })
 
@@ -354,9 +354,9 @@ describe('FindNearestChurch', () => {
       await user.click(screen.getByRole('radio', { name: 'Por transporte' }))
       await screen.findByText('450 m por transporte')
 
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(2))
-      expect(leadBody(0)).toMatchObject({ email: 'maria@email.com', como_vai: 'a pé' })
-      expect(leadBody(1)).toMatchObject({ email: 'maria@email.com', como_vai: 'por transporte' })
+      await waitFor(() => expect(notifyCalls()).toHaveLength(2))
+      expect(leadBody(0)).toMatchObject({ email: 'maria@email.com', mode: 'pedestrian' })
+      expect(leadBody(1)).toMatchObject({ email: 'maria@email.com', mode: 'transport' })
     })
 
     it('reports each search with the email submitted with it', async () => {
@@ -367,9 +367,9 @@ describe('FindNearestChurch', () => {
       await search(user, '24230100', 'joao@email.com')
       await screen.findByText('CEP 24230-100')
 
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(2))
-      expect(leadBody(0)).toMatchObject({ email: 'maria@email.com', cep: '24020-085' })
-      expect(leadBody(1)).toMatchObject({ email: 'joao@email.com', cep: '24230-100' })
+      await waitFor(() => expect(notifyCalls()).toHaveLength(2))
+      expect(leadBody(0)).toMatchObject({ email: 'maria@email.com', cep: '24020085' })
+      expect(leadBody(1)).toMatchObject({ email: 'joao@email.com', cep: '24230100' })
     })
 
     it('sends one lead with the nearest church when an email is given, without a second backend call', async () => {
@@ -378,14 +378,13 @@ describe('FindNearestChurch', () => {
       await search(user, '24020085', '  Maria@Email.com ')
       await screen.findByRole('region', { name: 'Igrejas mais próximas' })
 
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(1))
+      await waitFor(() => expect(notifyCalls()).toHaveLength(1))
+      expect(String(notifyCalls()[0][0])).toBe('http://api.test/churches/search-leads')
       expect(leadBody()).toMatchObject({
-        access_key: 'test-key',
-        subject: 'Busca de igreja - CEP 24020-085',
         email: 'maria@email.com',
-        cep: '24020-085',
-        como_vai: 'a pé',
-        igreja_mais_proxima: 'Igreja Batista Central',
+        cep: '24020085',
+        mode: 'pedestrian',
+        nearestChurchName: 'Igreja Batista Central',
       })
       expect(backendCalls()).toHaveLength(1)
     })
@@ -400,8 +399,8 @@ describe('FindNearestChurch', () => {
       expect(await screen.findByRole('region', { name: 'Igrejas mais próximas' })).toBeInTheDocument()
       expect(backendCalls()).toHaveLength(1)
       // Still a search: the repeat is reported too, from the saved result.
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(2))
-      expect(leadBody(1)).toMatchObject({ cep: '24020-085', igreja_mais_proxima: 'Igreja Batista Central' })
+      await waitFor(() => expect(notifyCalls()).toHaveLength(2))
+      expect(leadBody(1)).toMatchObject({ cep: '24020085', nearestChurchName: 'Igreja Batista Central' })
     })
 
     it('searches again for a different CEP', async () => {
@@ -418,8 +417,8 @@ describe('FindNearestChurch', () => {
       ])
     })
 
-    it('keeps the results when the lead fails to send', async () => {
-      web3forms = () => jsonResponse({ success: false, message: 'Chave inválida' }, 400)
+    it('keeps the results when the lead fails to send or times out', async () => {
+      searchLeadEndpoint = () => jsonResponse({ message: 'Serviço indisponível' }, 503)
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
       const { user } = renderSection()
 
@@ -428,6 +427,16 @@ describe('FindNearestChurch', () => {
       expect(await screen.findByRole('region', { name: 'Igrejas mais próximas' })).toBeInTheDocument()
       await waitFor(() =>
         expect(consoleError).toHaveBeenCalledWith('Falha ao enviar o contato da busca de igreja:', expect.any(Error))
+      )
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+
+      consoleError.mockClear()
+      searchLeadEndpoint = () => Promise.reject(new DOMException('The operation timed out', 'TimeoutError'))
+      await search(user, '24020085', 'maria@email.com')
+
+      expect(await screen.findByRole('region', { name: 'Igrejas mais próximas' })).toBeInTheDocument()
+      await waitFor(() =>
+        expect(consoleError).toHaveBeenCalledWith('Falha ao enviar o contato da busca de igreja:', expect.any(DOMException))
       )
       expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     })
@@ -615,9 +624,9 @@ describe('FindNearestChurch', () => {
         'cep=24020085&mode=pedestrian',
         'cep=24020085&mode=transport',
       ])
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(2))
-      expect(leadBody(0)).toMatchObject({ como_vai: 'a pé', igreja_mais_proxima: 'nenhuma encontrada' })
-      expect(leadBody(1)).toMatchObject({ como_vai: 'por transporte', igreja_mais_proxima: 'Igreja Batista Central' })
+      await waitFor(() => expect(notifyCalls()).toHaveLength(2))
+      expect(leadBody(0)).toMatchObject({ mode: 'pedestrian', nearestChurchName: null })
+      expect(leadBody(1)).toMatchObject({ mode: 'transport', nearestChurchName: 'Igreja Batista Central' })
     })
 
     it('explains that no church is registered near the CEP by car, with no fallback or retry', async () => {
@@ -650,8 +659,8 @@ describe('FindNearestChurch', () => {
       await user.click(screen.getByRole('radio', { name: 'Por transporte' }))
       await search(user, '24020085', 'maria@email.com')
 
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(1))
-      expect(leadBody()).toMatchObject({ como_vai: 'por transporte', igreja_mais_proxima: 'Igreja Batista Central' })
+      await waitFor(() => expect(notifyCalls()).toHaveLength(1))
+      expect(leadBody()).toMatchObject({ mode: 'transport', nearestChurchName: 'Igreja Batista Central' })
     })
 
     it('still sends the lead, saying none was found', async () => {
@@ -661,8 +670,8 @@ describe('FindNearestChurch', () => {
       await search(user, '24020085', 'maria@email.com')
 
       await screen.findByRole('alert')
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(1))
-      expect(leadBody()).toMatchObject({ email: 'maria@email.com', igreja_mais_proxima: 'nenhuma encontrada' })
+      await waitFor(() => expect(notifyCalls()).toHaveLength(1))
+      expect(leadBody()).toMatchObject({ email: 'maria@email.com', nearestChurchName: null })
     })
 
     it('asks the backend again when a failed search is submitted again, and reports only the new answer', async () => {
@@ -671,7 +680,7 @@ describe('FindNearestChurch', () => {
 
       await search(user, '24020085')
       expect(await screen.findByRole('alert')).toHaveTextContent(NEAREST_CHURCHES_MESSAGES.unavailable)
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(1))
+      await waitFor(() => expect(notifyCalls()).toHaveLength(1))
 
       let release!: (response: Response) => void
       backend = () => new Promise<Response>((resolve) => { release = resolve })
@@ -679,14 +688,14 @@ describe('FindNearestChurch', () => {
 
       // While it is asked again, the old failure is not reported a second time.
       expect(await screen.findByRole('status')).toHaveTextContent('Buscando as igrejas mais próximas...')
-      expect(web3formsCalls()).toHaveLength(1)
+      expect(notifyCalls()).toHaveLength(1)
       release(jsonResponse(nearestResponse()))
 
       expect(await screen.findByRole('region', { name: 'Igrejas mais próximas' })).toBeInTheDocument()
       expect(backendCalls()).toHaveLength(3)
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(2))
-      expect(leadBody(0)).toMatchObject({ igreja_mais_proxima: 'nenhuma encontrada' })
-      expect(leadBody(1)).toMatchObject({ igreja_mais_proxima: 'Igreja Batista Central' })
+      await waitFor(() => expect(notifyCalls()).toHaveLength(2))
+      expect(leadBody(0)).toMatchObject({ nearestChurchName: null })
+      expect(leadBody(1)).toMatchObject({ nearestChurchName: 'Igreja Batista Central' })
     })
 
     it('asks again only for the failed search: other saved searches stay cached', async () => {
@@ -733,11 +742,11 @@ describe('FindNearestChurch', () => {
       await user.click(screen.getByRole('radio', { name: 'A pé' }))
       await screen.findByText('450 m a pé')
 
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(3))
-      expect(web3formsCalls().map((_, index) => [leadBody(index).como_vai, leadBody(index).igreja_mais_proxima])).toEqual([
-        ['a pé', 'nenhuma encontrada'],
-        ['por transporte', 'Igreja Batista Central'],
-        ['a pé', 'Igreja Batista Central'],
+      await waitFor(() => expect(notifyCalls()).toHaveLength(3))
+      expect(notifyCalls().map((_, index) => [leadBody(index).mode, leadBody(index).nearestChurchName])).toEqual([
+        ['pedestrian', null],
+        ['transport', 'Igreja Batista Central'],
+        ['pedestrian', 'Igreja Batista Central'],
       ])
     })
 
@@ -749,8 +758,8 @@ describe('FindNearestChurch', () => {
       await search(user, '24020085')
 
       expect(await screen.findByRole('region', { name: 'Igrejas mais próximas' })).toBeInTheDocument()
-      await waitFor(() => expect(web3formsCalls()).toHaveLength(1))
-      expect(leadBody()).toMatchObject({ igreja_mais_proxima: 'Igreja Batista Central' })
+      await waitFor(() => expect(notifyCalls()).toHaveLength(1))
+      expect(leadBody()).toMatchObject({ nearestChurchName: 'Igreja Batista Central' })
       expect(backendCalls()).toHaveLength(2)
     })
 
@@ -826,12 +835,12 @@ describe('FindNearestChurch phone (optional)', () => {
     expect(phoneInput()).toHaveValue('(21) 98765-4321')
     await search(user, '24020085')
     await screen.findByRole('region', { name: 'Igrejas mais próximas' })
-    await waitFor(() => expect(web3formsCalls()).toHaveLength(1))
+    await waitFor(() => expect(notifyCalls()).toHaveLength(1))
     await user.click(screen.getByRole('radio', { name: 'Por transporte' }))
 
-    await waitFor(() => expect(web3formsCalls()).toHaveLength(2))
-    expect(leadBody(0)).toMatchObject({ email: 'maria@email.com', telefone: '(21) 98765-4321', como_vai: 'a pé' })
-    expect(leadBody(1)).toMatchObject({ email: 'maria@email.com', telefone: '(21) 98765-4321', como_vai: 'por transporte' })
+    await waitFor(() => expect(notifyCalls()).toHaveLength(2))
+    expect(leadBody(0)).toMatchObject({ email: 'maria@email.com', phone: '21987654321', mode: 'pedestrian' })
+    expect(leadBody(1)).toMatchObject({ email: 'maria@email.com', phone: '21987654321', mode: 'transport' })
   })
 
   it('lays the phone out as a field with its icon', () => {
@@ -847,8 +856,8 @@ describe('FindNearestChurch phone (optional)', () => {
 
     await search(user, '24020085')
 
-    await waitFor(() => expect(web3formsCalls()).toHaveLength(1))
-    expect(leadBody()).toMatchObject({ telefone: 'não informado' })
+    await waitFor(() => expect(notifyCalls()).toHaveLength(1))
+    expect(leadBody().phone).toBeUndefined()
     expect(phoneInput()).not.toHaveAttribute('aria-invalid')
     expect(phoneInput()).not.toHaveAttribute('aria-describedby')
   })

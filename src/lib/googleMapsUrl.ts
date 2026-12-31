@@ -5,7 +5,11 @@
 export interface PublicNearbyChurch {
     publicId: string;
     name: string;
+    denomination?: string;
     address: string | null;
+    phone?: string | null;
+    email?: string | null;
+    website?: string | null;
     lat: number;
     lon: number;
     distanceKm: number;
@@ -15,7 +19,11 @@ export interface PublicNearbyChurch {
 export interface ChurchItem {
     id: string;
     name: string;
+    denomination?: string;
     address: string | null;
+    phone?: string | null;
+    email?: string | null;
+    website?: string | null;
     latitude: number;
     longitude: number;
     distanceKm: number;
@@ -46,7 +54,11 @@ export function toChurchItem(church: PublicNearbyChurch): ChurchItem {
     return {
         id: church.publicId,
         name: church.name,
+        ...(church.denomination !== undefined ? { denomination: church.denomination } : {}),
         address: church.address,
+        ...(church.phone !== undefined ? { phone: church.phone } : {}),
+        ...(church.email !== undefined ? { email: church.email } : {}),
+        ...(church.website !== undefined ? { website: church.website } : {}),
         latitude: church.lat,
         longitude: church.lon,
         distanceKm: church.distanceKm,

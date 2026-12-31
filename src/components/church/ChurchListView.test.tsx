@@ -157,4 +157,41 @@ describe('ChurchListView', () => {
 
     expect(screen.getByText('CEP 2402')).toBeInTheDocument()
   })
+
+  it('displays denomination badge (hiding OTHER), formatted phone, and website without nesting links', () => {
+    const enriched = [
+      toChurchItem(
+        backendChurch({
+          publicId: 'ipb-1',
+          name: '1ª Igreja Presbiteriana de Barretos',
+          denomination: 'IPB',
+          phone: '1733222729',
+          email: 'contato@ipbarretos.com.br',
+          website: 'https://www.ipbarretos.com.br',
+        }),
+      ),
+      toChurchItem(
+        backendChurch({
+          publicId: 'other-1',
+          name: 'Igreja Local',
+          denomination: 'OTHER',
+          phone: null,
+          website: null,
+          distanceKm: 1.2,
+          distanceMeters: 1200,
+        }),
+      ),
+    ]
+
+    const { container } = renderList(enriched)
+
+    expect(container.querySelectorAll('a a')).toHaveLength(0)
+    expect(within(stops()[0]).getByText('IPB')).toBeInTheDocument()
+    expect(within(stops()[0]).getByRole('link', { name: /\(17\) 3322-2729/ })).toHaveAttribute('href', 'tel:1733222729')
+    expect(within(stops()[0]).getByRole('link', { name: /ipbarretos\.com\.br/ })).toHaveAttribute(
+      'href',
+      'https://www.ipbarretos.com.br',
+    )
+    expect(within(stops()[1]).queryByText('OTHER')).not.toBeInTheDocument()
+  })
 })

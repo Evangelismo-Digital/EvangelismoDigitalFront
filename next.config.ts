@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   env: {
     CONFIG_API_URL: process.env.CONFIG_API_URL ?? '',
     CONFIG_WEB3FORMS_ACCESS_KEY: process.env.CONFIG_WEB3FORMS_ACCESS_KEY ?? '',
+    CONFIG_WEB3FORMS_CONTACT_FORM_ENABLED: process.env.CONFIG_WEB3FORMS_CONTACT_FORM_ENABLED ?? 'false',
   },
   // E2E builds go to their own folder (fake backend URLs are inlined at build time), never over `.next`.
   distDir: process.env.NEXT_DIST_DIR || '.next',

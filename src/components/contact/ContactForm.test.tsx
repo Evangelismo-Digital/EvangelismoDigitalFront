@@ -5,7 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ContactForm as FormContato } from '@/components/contact/ContactForm'
 import { track } from '@/lib/analytics/analytics'
 
-vi.mock('@/lib/env', () => ({ API_URL: 'http://api.test', WEB3FORMS_ACCESS_KEY: 'test-key' }))
+vi.mock('@/lib/env', () => ({
+  API_URL: 'http://api.test',
+  WEB3FORMS_ACCESS_KEY: 'test-key',
+  WEB3FORMS_CONTACT_FORM_ENABLED: false,
+}))
 vi.mock('@/lib/analytics/analytics', () => ({ track: vi.fn() }))
 
 const formEvents = () => vi.mocked(track).mock.calls.map(([event]) => event)
@@ -65,7 +69,7 @@ describe('FormContato analytics (only reaches the backend with consent)', () => 
 
   it('records a failed send as an error, and does not count a retry as a new start', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ success: false, message: 'falhou' }), { status: 400 }))
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ message: 'falhou' }), { status: 400 }))
     const user = renderForm()
 
     await fillAndSend(user)
@@ -79,6 +83,19 @@ describe('FormContato analytics (only reaches the backend with consent)', () => 
       { eventType: 'form_start', path: '/artigo/oMal', payload: { form: 'contato-artigo' } },
       { eventType: 'form_submit', path: '/artigo/oMal', payload: { form: 'contato-artigo', result: 'error' } },
     ])
+  })
+
+  it('shows a friendly confirmation dialog when the backend answers 409 (already submitted)', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ message: 'Formulário já existe' }), { status: 409 }),
+    )
+    const user = renderForm()
+
+    await fillAndSend(user)
+
+    expect(await screen.findByRole('dialog', { name: 'Contato já recebido!' })).toHaveAccessibleDescription(
+      'Já recebemos seu contato com este e-mail! Nossa equipe entrará em contato em breve.',
+    )
   })
 })
 
@@ -102,8 +119,8 @@ describe('FormContato phone (optional)', () => {
     for (const box of boxes) expect(box).not.toBeChecked()
   })
 
-  it('masks the phone while typing and sends it formatted', async () => {
-    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ success: true, message: 'ok' }), { status: 200 }))
+  it('masks the phone while typing and sends it to the backend', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ sanitizedFormSubmission: {} }), { status: 201 }))
     const user = renderForm()
     const phone = screen.getByLabelText(/Telefone \(opcional\):/)
 
@@ -112,17 +129,17 @@ describe('FormContato phone (optional)', () => {
     await fillAndSend(user)
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalled())
-    expect(sentBody(fetchMock)).toMatchObject({ telefone: '(21) 98765-4321' })
+    expect(sentBody(fetchMock)).toMatchObject({ phone: '21987654321' })
   })
 
   it('sends without a phone', async () => {
-    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ success: true, message: 'ok' }), { status: 200 }))
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ sanitizedFormSubmission: {} }), { status: 201 }))
     const user = renderForm()
 
     await fillAndSend(user)
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalled())
-    expect(sentBody(fetchMock)).toMatchObject({ telefone: 'Não informado' })
+    expect(sentBody(fetchMock)).not.toHaveProperty('phone')
   })
 
   it('blocks an invalid phone with a message', async () => {
@@ -249,7 +266,7 @@ describe('FormContato consent for the religious information (LGPD, art. 11)', ()
     expect(screen.getByText('Digite um nome.')).toBeInTheDocument()
   })
 
-  it('sends the decision and the consent, to the team and to the backend, when both are ticked', async () => {
+  it('sends the decision and the consent to the backend when both are ticked', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(ok)
     const user = renderForm()
     await user.click(screen.getByRole('checkbox', { name: DECISION }))
@@ -257,10 +274,8 @@ describe('FormContato consent for the religious information (LGPD, art. 11)', ()
 
     await fillAndSend(user)
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
-    const [team, backend] = bodies(fetchMock)
-    expect(team).toMatchObject({ decisao_por_cristo: 'Sim', maior_de_18_e_autoriza_uso: 'Sim' })
-    expect(backend).toMatchObject({ decisaoPorCristo: true, religiousDataConsent: true })
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
+    expect(bodies(fetchMock)[0]).toMatchObject({ decisaoPorCristo: true, religiousDataConsent: true })
   })
 
   it('never sends a consent for a decision that was unticked, and asks again if it is ticked back', async () => {
@@ -276,9 +291,9 @@ describe('FormContato consent for the religious information (LGPD, art. 11)', ()
 
     await fillAndSend(user)
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
-    expect(bodies(fetchMock)[1]).toMatchObject({ decisaoPorCristo: false })
-    expect(bodies(fetchMock)[1]).not.toHaveProperty('religiousDataConsent')
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
+    expect(bodies(fetchMock)[0]).toMatchObject({ decisaoPorCristo: false })
+    expect(bodies(fetchMock)[0]).not.toHaveProperty('religiousDataConsent')
   })
 
   it('goes away with the decision after a successful send', async () => {

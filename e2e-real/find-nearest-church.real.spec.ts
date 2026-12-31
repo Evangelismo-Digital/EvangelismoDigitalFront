@@ -22,22 +22,22 @@ const apiNearest = async (request: APIRequestContext, cep: string, mode: Mode): 
   return response.json()
 }
 
-/** Leads must never reach the real Web3Forms; Google Maps popups get a stub page. */
+/** Leads are intercepted so real E2E tests do not spam staff emails; Google Maps popups get a stub page. */
 const stubThirdParties = async (page: Page) => {
-  const leads: Record<string, string>[] = []
-  await page.route('https://api.web3forms.com/**', async (route) => {
+  const leads: Record<string, unknown>[] = []
+  await page.route(`${REAL_API_URL}/churches/search-leads`, async (route) => {
     if (route.request().method() === 'OPTIONS') {
       return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } })
     }
     leads.push(route.request().postDataJSON())
-    return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"success":true,"message":"ok"}' })
+    return route.fulfill({ status: 202, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' })
   })
   await page.context().route('https://www.google.com/maps/**', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Google Maps (stub)</title>' })
   )
   const backendCalls: string[] = []
   page.on('request', (req) => {
-    if (req.url().startsWith(`${REAL_API_URL}/`)) backendCalls.push(req.url())
+    if (req.url().startsWith(`${REAL_API_URL}/churches/nearest`)) backendCalls.push(req.url())
   })
   return { leads, backendCalls }
 }
@@ -192,9 +192,9 @@ test.describe('Find nearest church — real backend', () => {
     await expect.poll(() => leads.length).toBe(1)
     expect(leads[0]).toMatchObject({
       email: 'teste.e2e@example.com',
-      cep: '24020-085',
-      como_vai: 'a pé',
-      igreja_mais_proxima: api.nearestChurchesInfo[0].name,
+      cep: '24020085',
+      mode: 'pedestrian',
+      nearestChurchName: api.nearestChurchesInfo[0].name,
     })
     expect(backendCalls).toHaveLength(1)
   })
@@ -209,7 +209,7 @@ test.describe('Find nearest church — real backend', () => {
 
     await expect(stops(page).first()).toBeVisible()
     await expect.poll(() => leads.length).toBe(1)
-    expect(leads[0]).toMatchObject({ email: 'teste.e2e@example.com', cep: '24230-100', como_vai: 'por transporte', igreja_mais_proxima: api.nearestChurchesInfo[0].name })
+    expect(leads[0]).toMatchObject({ email: 'teste.e2e@example.com', cep: '24230100', mode: 'transport', nearestChurchName: api.nearestChurchesInfo[0].name })
     expect(backendCalls).toHaveLength(1)
   })
 

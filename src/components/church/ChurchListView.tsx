@@ -1,6 +1,7 @@
-import { ArrowRight, MapPin } from 'lucide-react'
+import { ArrowRight, Globe, MapPin, Phone } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { buildGoogleMapsUrl, formatDistancePtBr, type ChurchItem, type Coordinates } from '@/lib/googleMapsUrl'
+import { formatPhone, normalizePhone } from '@/lib/phone'
 import { TRAVEL_MODES, type TravelMode } from '@/lib/travelMode'
 import { cn } from '@/lib/utils'
 import { MAX_CHURCHES, formatCep } from '@/services/nearestChurches.service'
@@ -13,6 +14,14 @@ interface ChurchListViewProps {
   churches: ChurchItem[]
   /** The searched CEP's point, where "Como chegar" starts; `null` leaves it to the device's location. */
   origin?: Coordinates | null
+}
+
+function formatWebsiteLabel(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return url
+  }
 }
 
 /** The nearest churches drawn as stops on a route that starts at the searched CEP. */
@@ -41,6 +50,10 @@ function ChurchListView({ userCep, mode, churches, origin = null }: ChurchListVi
             const isNearest = index === 0
             const distance = `${formatDistancePtBr(church.distanceKm)} ${travel.distanceSuffix}`
             const address = church.address ?? MISSING_ADDRESS_TEXT
+            const denomination = church.denomination && church.denomination !== 'OTHER' ? church.denomination : null
+            const phoneDigits = church.phone ? normalizePhone(church.phone) : ''
+            const formattedPhone = phoneDigits ? formatPhone(phoneDigits) : null
+            const website = church.website ?? null
 
             return (
               <li key={church.id} data-nearest={isNearest || undefined} className="relative flex gap-3">
@@ -62,12 +75,37 @@ function ChurchListView({ userCep, mode, churches, origin = null }: ChurchListVi
                   <p className="flex flex-wrap items-center gap-2 text-sm">
                     <span className="font-semibold text-brand">{distance}</span>
                     {isNearest && <Badge className="bg-brand-soft text-brand-strong">Mais próxima</Badge>}
+                    {denomination && <Badge variant="outline">{denomination}</Badge>}
                   </p>
                   <h4 className="mt-1 text-base font-semibold text-foreground">{church.name}</h4>
                   <p className="mt-1 flex gap-1.5 text-sm text-muted-foreground">
                     <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                     <span>{address}</span>
                   </p>
+                  {(formattedPhone || website) && (
+                    <div className="relative z-10 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                      {formattedPhone && (
+                        <a
+                          href={`tel:${phoneDigits}`}
+                          className="inline-flex items-center gap-1.5 hover:text-primary hover:underline"
+                        >
+                          <Phone className="size-3.5 shrink-0" aria-hidden="true" />
+                          <span>{formattedPhone}</span>
+                        </a>
+                      )}
+                      {website && (
+                        <a
+                          href={website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 hover:text-primary hover:underline"
+                        >
+                          <Globe className="size-3.5 shrink-0" aria-hidden="true" />
+                          <span>{formatWebsiteLabel(website)}</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                   <a
                     className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-primary underline-offset-4 after:absolute after:inset-0 after:rounded-xl hover:text-brand hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
                     href={buildGoogleMapsUrl(church, 'directions', travel.googleTravelMode, origin)}
